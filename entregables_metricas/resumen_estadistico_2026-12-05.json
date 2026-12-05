@@ -1,0 +1,553 @@
+{
+  "cutoff_timestamp": "2026-12-05 19:08 -04:00",
+  "iddp_c_official_7_modules": 17.43,
+  "iddp_c_raw_8_components": 15.25,
+  "total_weighted_points": 122,
+  "pareto_7_modules": [
+    {
+      "Modulo_Oficial_7": "Préstamo",
+      "Frecuencia": 7,
+      "Puntos_Ponderados": 35,
+      "Pct_Puntos": 0.28688524590163933,
+      "Pct_Acum_Puntos": 0.28688524590163933,
+      "Pct_Frecuencia": 0.23333333333333334,
+      "Pct_Acum_Frecuencia": 0.23333333333333334,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Modulo_Oficial_7": "Libro",
+      "Frecuencia": 6,
+      "Puntos_Ponderados": 22,
+      "Pct_Puntos": 0.18032786885245902,
+      "Pct_Acum_Puntos": 0.4672131147540983,
+      "Pct_Frecuencia": 0.2,
+      "Pct_Acum_Frecuencia": 0.43333333333333335,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Modulo_Oficial_7": "Usuario",
+      "Frecuencia": 5,
+      "Puntos_Ponderados": 19,
+      "Pct_Puntos": 0.1557377049180328,
+      "Pct_Acum_Puntos": 0.6229508196721312,
+      "Pct_Frecuencia": 0.16666666666666666,
+      "Pct_Acum_Frecuencia": 0.6,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Modulo_Oficial_7": "Frontend",
+      "Frecuencia": 5,
+      "Puntos_Ponderados": 17,
+      "Pct_Puntos": 0.13934426229508196,
+      "Pct_Acum_Puntos": 0.7622950819672132,
+      "Pct_Frecuencia": 0.16666666666666666,
+      "Pct_Acum_Frecuencia": 0.7666666666666666,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Modulo_Oficial_7": "Editorial",
+      "Frecuencia": 2,
+      "Puntos_Ponderados": 10,
+      "Pct_Puntos": 0.08196721311475409,
+      "Pct_Acum_Puntos": 0.8442622950819673,
+      "Pct_Frecuencia": 0.06666666666666667,
+      "Pct_Acum_Frecuencia": 0.8333333333333333,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Modulo_Oficial_7": "Seguridad/Dashboard/Advice",
+      "Frecuencia": 2,
+      "Puntos_Ponderados": 10,
+      "Pct_Puntos": 0.08196721311475409,
+      "Pct_Acum_Puntos": 0.9262295081967213,
+      "Pct_Frecuencia": 0.06666666666666667,
+      "Pct_Acum_Frecuencia": 0.8999999999999999,
+      "Zona_Pareto": "Resto (20%)"
+    },
+    {
+      "Modulo_Oficial_7": "Autor",
+      "Frecuencia": 3,
+      "Puntos_Ponderados": 9,
+      "Pct_Puntos": 0.07377049180327869,
+      "Pct_Acum_Puntos": 1.0,
+      "Pct_Frecuencia": 0.1,
+      "Pct_Acum_Frecuencia": 0.9999999999999999,
+      "Zona_Pareto": "Resto (20%)"
+    }
+  ],
+  "pareto_8_components": [
+    {
+      "Components": "Préstamo",
+      "Frecuencia": 7,
+      "Puntos_Ponderados": 35,
+      "Pct_Puntos": 0.28688524590163933,
+      "Pct_Acum_Puntos": 0.28688524590163933,
+      "Pct_Frecuencia": 0.23333333333333334,
+      "Pct_Acum_Frecuencia": 0.23333333333333334,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Components": "Libro",
+      "Frecuencia": 6,
+      "Puntos_Ponderados": 22,
+      "Pct_Puntos": 0.18032786885245902,
+      "Pct_Acum_Puntos": 0.4672131147540983,
+      "Pct_Frecuencia": 0.2,
+      "Pct_Acum_Frecuencia": 0.43333333333333335,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Components": "Usuario",
+      "Frecuencia": 5,
+      "Puntos_Ponderados": 19,
+      "Pct_Puntos": 0.1557377049180328,
+      "Pct_Acum_Puntos": 0.6229508196721312,
+      "Pct_Frecuencia": 0.16666666666666666,
+      "Pct_Acum_Frecuencia": 0.6,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Components": "Frontend",
+      "Frecuencia": 5,
+      "Puntos_Ponderados": 17,
+      "Pct_Puntos": 0.13934426229508196,
+      "Pct_Acum_Puntos": 0.7622950819672132,
+      "Pct_Frecuencia": 0.16666666666666666,
+      "Pct_Acum_Frecuencia": 0.7666666666666666,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Components": "Editorial",
+      "Frecuencia": 2,
+      "Puntos_Ponderados": 10,
+      "Pct_Puntos": 0.08196721311475409,
+      "Pct_Acum_Puntos": 0.8442622950819673,
+      "Pct_Frecuencia": 0.06666666666666667,
+      "Pct_Acum_Frecuencia": 0.8333333333333333,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Components": "Autor",
+      "Frecuencia": 3,
+      "Puntos_Ponderados": 9,
+      "Pct_Puntos": 0.07377049180327869,
+      "Pct_Acum_Puntos": 0.9180327868852459,
+      "Pct_Frecuencia": 0.1,
+      "Pct_Acum_Frecuencia": 0.9333333333333332,
+      "Zona_Pareto": "Resto (20%)"
+    },
+    {
+      "Components": "GlobalExceptionHandler",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 5,
+      "Pct_Puntos": 0.040983606557377046,
+      "Pct_Acum_Puntos": 0.959016393442623,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.9666666666666666,
+      "Zona_Pareto": "Resto (20%)"
+    },
+    {
+      "Components": "Seguridad",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 5,
+      "Pct_Puntos": 0.040983606557377046,
+      "Pct_Acum_Puntos": 1.0,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.9999999999999999,
+      "Zona_Pareto": "Resto (20%)"
+    }
+  ],
+  "pareto_criteria": [
+    {
+      "Criterio_Principal": "AF-03",
+      "Frecuencia": 8,
+      "Puntos_Ponderados": 36,
+      "Pct_Puntos": 0.29508196721311475,
+      "Pct_Acum_Puntos": 0.29508196721311475,
+      "Pct_Frecuencia": 0.26666666666666666,
+      "Pct_Acum_Frecuencia": 0.26666666666666666,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Criterio_Principal": "AF-02",
+      "Frecuencia": 6,
+      "Puntos_Ponderados": 26,
+      "Pct_Puntos": 0.21311475409836064,
+      "Pct_Acum_Puntos": 0.5081967213114754,
+      "Pct_Frecuencia": 0.2,
+      "Pct_Acum_Frecuencia": 0.4666666666666667,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Criterio_Principal": "AF-04",
+      "Frecuencia": 3,
+      "Puntos_Ponderados": 11,
+      "Pct_Puntos": 0.09016393442622951,
+      "Pct_Acum_Puntos": 0.5983606557377049,
+      "Pct_Frecuencia": 0.1,
+      "Pct_Acum_Frecuencia": 0.5666666666666667,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Criterio_Principal": "TF-01",
+      "Frecuencia": 3,
+      "Puntos_Ponderados": 11,
+      "Pct_Puntos": 0.09016393442622951,
+      "Pct_Acum_Puntos": 0.6885245901639344,
+      "Pct_Frecuencia": 0.1,
+      "Pct_Acum_Frecuencia": 0.6666666666666666,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Criterio_Principal": "DI-01",
+      "Frecuencia": 2,
+      "Puntos_Ponderados": 6,
+      "Pct_Puntos": 0.04918032786885246,
+      "Pct_Acum_Puntos": 0.7377049180327868,
+      "Pct_Frecuencia": 0.06666666666666667,
+      "Pct_Acum_Frecuencia": 0.7333333333333333,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Criterio_Principal": "AF-05",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 5,
+      "Pct_Puntos": 0.040983606557377046,
+      "Pct_Acum_Puntos": 0.7786885245901639,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.7666666666666666,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Criterio_Principal": "AF-06",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 5,
+      "Pct_Puntos": 0.040983606557377046,
+      "Pct_Acum_Puntos": 0.819672131147541,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.7999999999999999,
+      "Zona_Pareto": "Vital Few (80%)"
+    },
+    {
+      "Criterio_Principal": "RE-01",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 5,
+      "Pct_Puntos": 0.040983606557377046,
+      "Pct_Acum_Puntos": 0.8606557377049181,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.8333333333333333,
+      "Zona_Pareto": "Resto (20%)"
+    },
+    {
+      "Criterio_Principal": "TF-06",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 5,
+      "Pct_Puntos": 0.040983606557377046,
+      "Pct_Acum_Puntos": 0.9016393442622952,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.8666666666666666,
+      "Zona_Pareto": "Resto (20%)"
+    },
+    {
+      "Criterio_Principal": "DI-02",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 3,
+      "Pct_Puntos": 0.02459016393442623,
+      "Pct_Acum_Puntos": 0.9262295081967215,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.8999999999999999,
+      "Zona_Pareto": "Resto (20%)"
+    },
+    {
+      "Criterio_Principal": "RE-03",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 3,
+      "Pct_Puntos": 0.02459016393442623,
+      "Pct_Acum_Puntos": 0.9508196721311477,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.9333333333333332,
+      "Zona_Pareto": "Resto (20%)"
+    },
+    {
+      "Criterio_Principal": "TF-04",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 3,
+      "Pct_Puntos": 0.02459016393442623,
+      "Pct_Acum_Puntos": 0.975409836065574,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.9666666666666666,
+      "Zona_Pareto": "Resto (20%)"
+    },
+    {
+      "Criterio_Principal": "TF-07",
+      "Frecuencia": 1,
+      "Puntos_Ponderados": 3,
+      "Pct_Puntos": 0.02459016393442623,
+      "Pct_Acum_Puntos": 1.0000000000000002,
+      "Pct_Frecuencia": 0.03333333333333333,
+      "Pct_Acum_Frecuencia": 0.9999999999999999,
+      "Zona_Pareto": "Resto (20%)"
+    }
+  ],
+  "p_chart_units": {
+    "p_bar": 0.5455,
+    "rows": [
+      {
+        "Unidad": "UsuarioServiceImplTest",
+        "n": 10,
+        "defectos": 2,
+        "p_j": 0.2,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.1574591643244434,
+        "LCI_3sigma": 0.07307705248121521,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.2305362168056586,
+        "LCS_2sigma": 0.8603728741034322,
+        "Estado_Control": "Alerta (zona 2σ–3σ)"
+      },
+      {
+        "Unidad": "PrestamoServiceImplTest",
+        "n": 16,
+        "defectos": 7,
+        "p_j": 0.4375,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.1244823994329923,
+        "LCI_3sigma": 0.17200734715556854,
+        "LCS_3sigma": 0.9189017437535223,
+        "LCI_2sigma": 0.2964897465885608,
+        "LCS_2sigma": 0.7944193443205301,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Unidad": "LibroServiceImplTest",
+        "n": 10,
+        "defectos": 5,
+        "p_j": 0.5,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.1574591643244434,
+        "LCI_3sigma": 0.07307705248121521,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.2305362168056586,
+        "LCS_2sigma": 0.8603728741034322,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Unidad": "AutorServiceImplTest",
+        "n": 4,
+        "defectos": 2,
+        "p_j": 0.5,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.2489647988659846,
+        "LCI_3sigma": 0.0,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.047524947722576205,
+        "LCS_2sigma": 1.0,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Unidad": "EditorialServiceImplTest",
+        "n": 2,
+        "defectos": 1,
+        "p_j": 0.5,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.35208939510976517,
+        "LCI_3sigma": 0.0,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.0,
+        "LCS_2sigma": 1.0,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Unidad": "DtoBeanValidationUnitTest",
+        "n": 2,
+        "defectos": 2,
+        "p_j": 1.0,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.35208939510976517,
+        "LCI_3sigma": 0.0,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.0,
+        "LCS_2sigma": 1.0,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Unidad": "Controladores/Advice (@WebMvcTest)",
+        "n": 6,
+        "defectos": 6,
+        "p_j": 1.0,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.20327890704543544,
+        "LCI_3sigma": 0.0,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.13889673136367453,
+        "LCS_2sigma": 0.9520123595454163,
+        "Estado_Control": "Alerta (zona 2σ–3σ)"
+      },
+      {
+        "Unidad": "Frontend React (Jest)",
+        "n": 5,
+        "defectos": 5,
+        "p_j": 1.0,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.22268088570756164,
+        "LCI_3sigma": 0.0,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.10009277403942213,
+        "LCS_2sigma": 0.9908163168696686,
+        "Estado_Control": "Alerta (zona 2σ–3σ)"
+      }
+    ]
+  },
+  "p_chart_subcharacteristics_pu": {
+    "p_bar": 0.5455,
+    "rows": [
+      {
+        "Subcaracteristica": "Madurez / Ausencia de fallos",
+        "n": 26,
+        "defectos": 12,
+        "p_j": 0.46153846153846156,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.09765202827810449,
+        "LCI_3sigma": 0.25249846062023196,
+        "LCS_3sigma": 0.8384106302888589,
+        "LCI_2sigma": 0.35015048889833644,
+        "LCS_2sigma": 0.7407586020107544,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Subcaracteristica": "Disponibilidad",
+        "n": 4,
+        "defectos": 4,
+        "p_j": 1.0,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.2489647988659846,
+        "LCI_3sigma": 0.0,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.047524947722576205,
+        "LCS_2sigma": 1.0,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Subcaracteristica": "Tolerancia a fallos",
+        "n": 19,
+        "defectos": 9,
+        "p_j": 0.47368421052631576,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.11423288407955333,
+        "LCI_3sigma": 0.20275589321588544,
+        "LCS_3sigma": 0.8881531976932053,
+        "LCI_2sigma": 0.31698877729543873,
+        "LCS_2sigma": 0.7739203136136521,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Subcaracteristica": "Recuperabilidad",
+        "n": 6,
+        "defectos": 5,
+        "p_j": 0.8333333333333334,
+        "p_bar": 0.5454545454545454,
+        "sigma_j": 0.20327890704543544,
+        "LCI_3sigma": 0.0,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.13889673136367453,
+        "LCS_2sigma": 0.9520123595454163,
+        "Estado_Control": "Bajo control estadístico"
+      }
+    ]
+  },
+  "p_chart_walkthrough": {
+    "p_bar": 0.8049,
+    "rows": [
+      {
+        "Subcaracteristica": "Madurez / Ausencia de fallos",
+        "Evaluables": 11,
+        "Falla": 9,
+        "p_j": 0.8181818181818182,
+        "p_bar": 0.8048780487804879,
+        "sigma_j": 0.11948730452600868,
+        "LCI_3sigma": 0.4464161352024618,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.5659034397284705,
+        "LCS_2sigma": 1.0,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Subcaracteristica": "Disponibilidad",
+        "Evaluables": 8,
+        "Falla": 7,
+        "p_j": 0.875,
+        "p_bar": 0.8048780487804879,
+        "sigma_j": 0.14011128406190312,
+        "LCI_3sigma": 0.38454419659477845,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.5246554806566817,
+        "LCS_2sigma": 1.0,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Subcaracteristica": "Tolerancia a fallos",
+        "Evaluables": 11,
+        "Falla": 8,
+        "p_j": 0.7272727272727273,
+        "p_bar": 0.8048780487804879,
+        "sigma_j": 0.11948730452600868,
+        "LCI_3sigma": 0.4464161352024618,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.5659034397284705,
+        "LCS_2sigma": 1.0,
+        "Estado_Control": "Bajo control estadístico"
+      },
+      {
+        "Subcaracteristica": "Recuperabilidad",
+        "Evaluables": 11,
+        "Falla": 9,
+        "p_j": 0.8181818181818182,
+        "p_bar": 0.8048780487804879,
+        "sigma_j": 0.11948730452600868,
+        "LCI_3sigma": 0.4464161352024618,
+        "LCS_3sigma": 1.0,
+        "LCI_2sigma": 0.5659034397284705,
+        "LCS_2sigma": 1.0,
+        "Estado_Control": "Bajo control estadístico"
+      }
+    ]
+  },
+  "correlations": {
+    "pearson_e1_edge_case": {
+      "x_hours": [
+        1.5,
+        1.5,
+        1.5,
+        1.5,
+        1.5
+      ],
+      "mean_x": 1.5,
+      "var_x": 0.0,
+      "sd_x": 0.0,
+      "r": null,
+      "status": "No calculable (Varianza de X = 0; esfuerzo constante 1.5 h por los 5 integrantes)"
+    },
+    "pearson_e2_status": "Pendiente / En seguimiento (0s registrados en Worklogs de Jira SCRUM al corte 05/12/2026)",
+    "exploratory_suite_size_vs_defects": {
+      "n_units": 8,
+      "pearson_r": 0.6674,
+      "pearson_p_value": 0.0706,
+      "spearman_rho": 0.7268,
+      "spearman_p_value": 0.0411
+    },
+    "exploratory_suite_size_vs_fail_rate": {
+      "pearson_r": -0.5047,
+      "pearson_p_value": 0.2021,
+      "spearman_rho": -0.5574,
+      "spearman_p_value": 0.1512
+    }
+  },
+  "generated_files": {
+    "excel": "C:\\Users\\Asus\\Downloads\\sistema-kalamo-sqa-git\\entregables_metricas\\Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx",
+    "charts": {
+      "pareto": "C:\\Users\\Asus\\Downloads\\sistema-kalamo-sqa-git\\entregables_metricas\\graficos\\pareto_modulos_2026-12-05.png",
+      "pchart": "C:\\Users\\Asus\\Downloads\\sistema-kalamo-sqa-git\\entregables_metricas\\graficos\\grafico_p_confiabilidad_2026-12-05.png",
+      "comparativa": "C:\\Users\\Asus\\Downloads\\sistema-kalamo-sqa-git\\entregables_metricas\\graficos\\comparativa_subcaracteristicas_2026-12-05.png"
+    }
+  }
+}
