@@ -1,0 +1,152 @@
+name: SQA — Pruebas Unitarias de Confiabilidad (ISO/IEC 25010)
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+      - 'feature/sqa-*'
+      - 'bugfix/*'
+  pull_request:
+    branches:
+      - develop
+      - main
+      - 'feature/sqa-*'
+      - 'bugfix/*'
+  workflow_dispatch:
+    inputs:
+      sut_repo_url:
+        description: 'URL del repositorio Git de Sistema Kálamo (sobrescribe vars.SUT_REPO_URL)'
+        required: false
+        type: string
+      sut_ref:
+        description: 'Rama, tag o commit de Sistema Kálamo a auditar (opcional)'
+        required: false
+        type: string
+
+jobs:
+  sqa-unit-tests:
+    name: Ejecutar 55 Pruebas Unitarias (Ambientes A, B y C) + Métricas ISO 25010
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio SQA (pruebas, parser y evidencias)
+        uses: actions/checkout@v4
+
+      - name: Clonar Sistema Kálamo (SUT) en ./sut
+        env:
+          SUT_REPO_URL: ${{ inputs.sut_repo_url || vars.SUT_REPO_URL }}
+          SUT_REF: ${{ inputs.sut_ref || vars.SUT_REF }}
+          SUT_TOKEN: ${{ secrets.SUT_TOKEN }}
+        run: |
+          if [ -z "$SUT_REPO_URL" ]; then
+            echo "::error::Falta configurar la URL del repositorio de Sistema Kálamo. Define la variable de repositorio vars.SUT_REPO_URL (Settings > Secrets and variables > Actions > Variables) o pásala en workflow_dispatch (sut_repo_url)."
+            exit 1
+          fi
+
+          CLONE_URL="$SUT_REPO_URL"
+          if [ -n "$SUT_TOKEN" ] && echo "$SUT_REPO_URL" | grep -q '^https://'; then
+            CLONE_URL=$(echo "$SUT_REPO_URL" | sed "s#^https://#https://x-access-token:${SUT_TOKEN}@#")
+          fi
+
+          rm -rf sut
+          git clone "$CLONE_URL" sut
+          if [ -n "$SUT_REF" ]; then
+            git -C sut checkout "$SUT_REF"
+          fi
+
+      - name: Inyectar únicamente archivos de prueba SQA sobre el SUT (sin modificar producción)
+        run: |
+          mkdir -p sut/backend/src/test/java/org/kalamo/backend/service
+          mkdir -p sut/backend/src/test/java/org/kalamo/backend/validation
+          mkdir -p sut/backend/src/test/java/org/kalamo/backend/controller
+          mkdir -p sut/frontend/src/__tests__
+
+          cp backend/src/test/java/org/kalamo/backend/service/*ServiceImplTest.java \
+             sut/backend/src/test/java/org/kalamo/backend/service/
+          cp backend/src/test/java/org/kalamo/backend/validation/DtoBeanValidationUnitTest.java \
+             sut/backend/src/test/java/org/kalamo/backend/validation/
+          cp backend/src/test/java/org/kalamo/backend/controller/*ControllerUnitTest.java \
+             sut/backend/src/test/java/org/kalamo/backend/controller/
+          cp frontend/src/__tests__/confiabilidad.test.js \
+             sut/frontend/src/__tests__/confiabilidad.test.js
+
+      - name: Configurar Java 21 (Temurin) con caché de Maven
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+          cache-dependency-path: sut/backend/pom.xml
+
+      - name: Configurar Node.js 20 con caché de npm
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: sut/frontend/package-lock.json
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Habilitar permisos de ejecución en Maven Wrapper
+        run: chmod +x sut/backend/mvnw
+
+      - name: Ambiente A — Backend Unitario Puro (Servicios y Bean Validation, 44 pruebas)
+        working-directory: sut/backend
+        continue-on-error: true
+        run: ./mvnw test -Dtest="*ServiceImplTest,*ValidationUnitTest" -Duser.timezone=UTC
+
+      - name: Ambiente B — Backend Capa Web / Slice (@WebMvcTest, 6 pruebas)
+        working-directory: sut/backend
+        continue-on-error: true
+        run: ./mvnw test -Dtest="*ControllerUnitTest" -Duser.timezone=UTC
+
+      - name: Ambiente C — Instalar dependencias Frontend (frontend/package-lock.json)
+        working-directory: sut/frontend
+        run: npm ci
+
+      - name: Ambiente C — Frontend Unitario (Jest + React Testing Library, 5 pruebas)
+        working-directory: sut/frontend
+        continue-on-error: true
+        run: |
+          mkdir -p coverage
+          npm test -- --watchAll=false --coverage --coverageReporters=json-summary --coverageReporters=text --json --outputFile=coverage/jest-results.json
+
+      - name: Generar métricas automáticas ISO/IEC 25010 y publicar Step Summary
+        if: always()
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          python3 scripts/sqa/generate_metrics.py \
+            --surefire-dir sut/backend/target/surefire-reports \
+            --jest-results sut/frontend/coverage/jest-results.json \
+            --coverage-summary sut/frontend/coverage/coverage-summary.json \
+            --output sqa-metrics-summary.json
+
+      - name: Publicar Artifact — Reportes XML de Maven Surefire
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqa-surefire-reports
+          path: sut/backend/target/surefire-reports/*.xml
+          if-no-files-found: warn
+
+      - name: Publicar Artifact — Cobertura y Resultados Jest Frontend
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqa-frontend-coverage
+          path: sut/frontend/coverage/**
+          if-no-files-found: warn
+
+      - name: Publicar Artifact — Resumen de Métricas ISO/IEC 25010
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqa-metrics-iso25010
+          path: sqa-metrics-summary.json
+          if-no-files-found: warn

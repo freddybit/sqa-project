@@ -1,0 +1,19 @@
+# Artefactos de compilación y pruebas Backend (Maven)
+backend/target/
+
+# Dependencias y artefactos generados Frontend (Node / Jest / CRA)
+frontend/node_modules/
+frontend/coverage/
+frontend/build/
+
+# Clon local temporal del Sistema Bajo Prueba (SUT) en CI/local
+sut/
+
+# Reportes generados y binarios no versionables
+*.pdf
+sqa-metrics-summary.json
+jest-results.json
+
+# Python cache
+__pycache__/
+*.py[cod]
