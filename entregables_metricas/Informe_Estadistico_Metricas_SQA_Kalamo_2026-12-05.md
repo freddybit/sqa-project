@@ -14,7 +14,7 @@
 | **Característica ISO/IEC 25010** | Confiabilidad (*Madurez / Ausencia de fallos*, *Disponibilidad*, *Tolerancia a fallos*, *Recuperabilidad*) |
 | **Marco Normativo** | IEEE Std 730-2014, ISO/IEC 25010:2023, ISO/IEC/IEEE 29119-1:2022, ISO/IEC/IEEE 29148:2018, ISO/IEC/IEEE 42010:2022, ISO/IEC/IEEE 12207, ISO/IEC/IEEE 15289:2019, ISO/IEC 25059:2023, ISO/IEC 42001:2023 e IEEE Std 1061 |
 | **Fuentes Versionadas Procesadas** | `scripts_metricas/datos/defectos_pruebas_dinamicas.csv` (`32` DEF), `criterios_inspeccion_codigo.csv` (`22` criterios), `worklogs_jira_scrum.json` (`53.5 h`), `jacoco_backend_*.csv`, `e2e/e2e-results.json`, `Informe_Auditoria_ISO_y_IA_Kalamo.md` |
-| **Proyecto Jira (`SCRUM`)** | [`Equipo 11 SQA (SCRUM)`](https://freddyfernandezat.atlassian.net/jira/software/projects/SCRUM/boards/1) — `96` ítems (`SCRUM-3`..`SCRUM-96`), `18` worklogs (`53.5 h`), `38` enlaces `Relates` |
+| **Proyecto Jira (`SCRUM`)** | [`Equipo 11 SQA (SCRUM)`](https://freddyfernandezat.atlassian.net/jira/software/projects/SCRUM/boards/1) — `92` ítems totales (`89` activos `SCRUM-8..96` + `3` rechazados `SCRUM-3/4/7`), `18` worklogs (`53.5 h`), `43` enlaces `Relates` criterios↔defectos (`89` enlaces totales) |
 | **Dashboard en Vivo (GitHub Pages)** | [https://freddybit.github.io/sqa-project/](https://freddybit.github.io/sqa-project/) |
 | **Autor / Rol Responsable** | **Cristian Alejandro Barrios Arnedo** (Rol: **Líder de Métricas** \| Apoyo agéntico: `agente-metricas`) |
 
@@ -161,7 +161,7 @@
 
 ## 5. Estado de Sincronización en Jira (`SCRUM`) y Automatización en Tiempo Real
 
-* **Inventario Jira `SCRUM` verificado en vivo:** `92` ítems activos (`SCRUM-8..96` + `3` plantilla `SCRUM-3/4/7` cerrados como `Rechazado`), **`54` defectos/criterios tipo `Error`** (`DEF-01..30` en `SCRUM-43..72`, `AF-01..RE-04` en `SCRUM-73..94`, `DEF-31` en `SCRUM-95`, `DEF-32` en `SCRUM-96`), `38` enlaces `Relates`, `5` responsables balanceados y `53.5 h` registradas.
+* **Inventario Jira `SCRUM` verificado en vivo:** `92` ítems totales (`89` activos `SCRUM-8..96` + `3` plantilla `SCRUM-3/4/7` cerrados como `Rechazado`), **`54` defectos/criterios tipo `Error`** (`DEF-01..30` en `SCRUM-43..72`, `AF-01..RE-04` en `SCRUM-73..94`, `DEF-31` en `SCRUM-95`, `DEF-32` en `SCRUM-96`), `43` enlaces `Relates` criterios↔defectos (`89` enlaces totales), `5` responsables balanceados y `53.5 h` registradas.
 * **Automatización CI/CD:** El pipeline `.github/workflows/sqa-unit-tests.yml` ejecuta las 85 pruebas (`PU + PI + PS`), recalcula automáticamente `entregables_metricas/`, despliega este Dashboard en GitHub Pages y notifica vía Adaptive Card a Microsoft Teams.
 
 ### Historial de Cambios

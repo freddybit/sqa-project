@@ -1,7 +1,7 @@
 # Estado de Línea Base — Bloque 1 (Proyecto Final SQA 2026-2)
 
 * **Repositorio SQA:** `freddybit/sqa-project`
-* **Sistema Bajo Prueba (SUT):** `freddybit/Sistema-Kalamo` *(intacto — cero modificaciones al código de producción)*
+* **Sistema Bajo Prueba (SUT):** `freddybit/Sistema-Kalamo` *(commit `39a059c` intacto — cero modificaciones al código de producción)*
 * **Fecha de Corte:** `2026-12-06`
 * **Característica ISO/IEC 25010:** Confiabilidad (*Madurez/Ausencia de fallos, Disponibilidad, Tolerancia a fallos y Recuperabilidad*)
 * **Estándares Aplicados:** IEEE Std 730-2014, ISO/IEC/IEEE 29119-1:2022, ISO/IEC/IEEE 15289:2019, ISO/IEC/IEEE 29148:2018, ISO/IEC/IEEE 42010:2022 e ISO/IEC 25010.
@@ -44,12 +44,12 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 
 > **Sincronización ejecutada y verificada en vivo el `2026-12-06` vía API REST v3 de Jira** (cuenta vinculada `freddyfernandez.at@gmail.com`). *Incluye registro de 18 Worklogs estimados por rol (`53.5 h` totales) a solicitud del Líder General para destrabar `PEARSON-E2`.*
 
-* **Inventario actualizado en vivo en Jira `SCRUM`:** **`90` ítems** (`SCRUM-3`, `SCRUM-4`, `SCRUM-7` a `SCRUM-94`):
+* **Inventario actualizado en vivo en Jira `SCRUM`:** **`92` ítems totales** (`89` activos `SCRUM-8..96` + `3` ítems plantilla `SCRUM-3, SCRUM-4, SCRUM-7` en estado `Rechazado`; `54` tipo `Error`):
   * **Limpieza previa:** `SCRUM-3`, `SCRUM-4` y `SCRUM-7` en estado `Rechazado`.
   * **30 Defectos de Pruebas Unitarias (`DEF-01` a `DEF-30`):** Creados como tipo `Error` en **`SCRUM-43` a `SCRUM-72`**, redistribuidos entre los 5 roles y etiquetados con **`sin-remediar-linea-base`**.
     * **Nota de flujo de trabajo Jira:** El estado `Aprobado` en el workflow Team-Managed de `SCRUM` no tiene transiciones salientes (`transitions: []`), por lo que la API no permite reabrir `SCRUM-43..72` sin agregar primero una transición global/de reapertura en *Configuración del proyecto → Flujo de trabajo*. La etiqueta `sin-remediar-linea-base` permite filtrar con exactitud los 30 defectos abiertos por JQL para `TERN-G`.
     * **Trazabilidad `DEF-07` (`SCRUM-49`):** **Auditada y depurada** por Escriba-Auditor (`Informe_Auditoria_ISO_y_IA_Kalamo.md` §4.2 y `Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md` §5 `BT-01`): verificado en vivo que `SCRUM-49` está libre de `NC-09` (rechazada en E1, `#12`) y trazado correctamente a `H-05 / AF-03 / RE-01 / NC-16 / NC-21`.
-  * **22 Criterios de Inspección de Código (`AF-01` a `RE-04`):** **CREADOS** en Jira como tipo `Error` en **`SCRUM-73` a `SCRUM-94`** (estado inicial `Por hacer`, sprint `Fase dinamica`, prioridades según severidad) con **`38` enlaces de trazabilidad (`Relates`)** hacia `SCRUM-43`..`SCRUM-72`:
+  * **22 Criterios de Inspección de Código (`AF-01` a `RE-04`):** **CREADOS** en Jira como tipo `Error` en **`SCRUM-73` a `SCRUM-94`** (estado inicial `Por hacer`, sprint `Fase dinamica`, prioridades según severidad) con **`43` enlaces de trazabilidad (`Relates`)** criterios↔defectos (`38` iniciales hacia `SCRUM-43..72` + `5` hacia `SCRUM-95/96`; `89` enlaces totales en `SCRUM`):
     * `AF-01..AF-06` → `SCRUM-73`..`SCRUM-78`
     * `DI-01..DI-04` → `SCRUM-79`..`SCRUM-82`
     * `TF-01..TF-08` → `SCRUM-83`..`SCRUM-90`
@@ -57,11 +57,11 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
   * **29 Hallazgos Estáticos (`H-01` a `H-29`):** Catálogo completo `H-01..H-29` y los `22` criterios diligenciados ya consolidados y verificados línea por línea en `docs/sqa/Informe_Inspeccion_Codigo_Kalamo.md` y enlazados bidireccionalmente en `docs/sqa/Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`, cubiertos en Jira mediante `SCRUM-73..94` ↔ `SCRUM-43..72, 95, 96`.
 
 * **Redistribución aplicada entre los 5 roles + Worklogs registrados (`53.5 h` totales) — `PEARSON-E2` DESTRABADO:**
-  1. **Analista de Pruebas y Tester — `Carlos Enrique Pinto Abreu`:** `22` tickets (`8` tareas + `11` DEF + `3` criterios) — **`14.5 h`** registradas (`SCRUM-11`: 3h, `SCRUM-12`: 4.5h, `SCRUM-31`: 4h, `SCRUM-32`: 3h).
-  2. **Líder de Métricas — `Cristian Alejandro Barrios Arnedo`:** `12` tickets (`5` tareas + `5` DEF + `2` criterios) — **`11.0 h`** registradas (`SCRUM-14`: 3h, `SCRUM-37`: 3.5h, `SCRUM-38`: 4.5h).
-  3. **DevOp — `Leonardo Enrique Chacón Agraz`:** `18` tickets (`5` tareas + `5` DEF + `8` criterios) — **`10.0 h`** registradas (`SCRUM-13`: 3h, `SCRUM-34`: 3.5h, `SCRUM-35`: 3.5h).
-  4. **Escriba y Auditor — `Naykarid Villegas`:** `19` tickets (`11` tareas + `4` DEF + `4` criterios) — **`9.5 h`** registradas (`SCRUM-9`: 3h, `SCRUM-10`: 2.5h, `SCRUM-24`: 2h, `SCRUM-26`: 2h).
-  5. **Líder General — `Freddy Alejandro Fernández Tovar`:** `16` tickets (`6` tareas + `5` DEF + `5` criterios) — **`8.5 h`** registradas (`SCRUM-8`: 2.5h, `SCRUM-16`: 3h, `SCRUM-17`: 1.5h, `SCRUM-21`: 1.5h).
+  1. **Analista de Pruebas y Tester — `Carlos Enrique Pinto Abreu`:** `23` tickets activos (`9` tareas + `11` DEF PU + `DEF-31` `SCRUM-95` + `2` criterios; `12` DEF totales) — **`14.5 h`** registradas (`SCRUM-11`: 3h, `SCRUM-12`: 4.5h, `SCRUM-31`: 4h, `SCRUM-32`: 3h).
+  2. **Líder de Métricas — `Cristian Alejandro Barrios Arnedo`:** `12` tickets activos (`5` tareas + `5` DEF + `2` criterios) — **`11.0 h`** registradas (`SCRUM-14`: 3h, `SCRUM-37`: 3.5h, `SCRUM-38`: 4.5h).
+  3. **DevOp — `Leonardo Enrique Chacón Agraz`:** `19` tickets activos (`5` tareas + `5` DEF PU + `DEF-32` `SCRUM-96` + `8` criterios; `6` DEF totales) — **`10.0 h`** registradas (`SCRUM-13`: 3h, `SCRUM-34`: 3.5h, `SCRUM-35`: 3.5h).
+  4. **Escriba y Auditor — `Naykarid Villegas`:** `19` tickets activos (`11` tareas + `4` DEF + `4` criterios) — **`9.5 h`** registradas (`SCRUM-9`: 3h, `SCRUM-10`: 2.5h, `SCRUM-24`: 2h, `SCRUM-26`: 2h).
+  5. **Líder General — `Freddy Alejandro Fernández Tovar`:** `16` tickets activos (`6` tareas + `5` DEF + `5` criterios) — **`8.5 h`** registradas (`SCRUM-8`: 2.5h, `SCRUM-16`: 3h, `SCRUM-17`: 1.5h, `SCRUM-21`: 1.5h).
   * **Resultado `PEARSON-E2`:** Media $= 10.70\text{ h}$, $\text{Var}(X) = 5.3250 > 0$, $s_X = 2.3076$; correlación Horas ($X$) vs. Defectos `DEF-01..30` ($Y$): **$r = 0.9193$** (**Verde**, meta $\ge 0.70$).
 
 ---
@@ -71,9 +71,9 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 ### 3.1 Líder General — *Freddy Alejandro Fernández Tovar*
 - [x] Unificación controlada de ramas `main` y `develop` en `freddybit/sqa-project` sin conflictos.
 - [x] Plan de Aseguramiento de la Calidad base (`Plantilla PAC - Equipo 11 v4.0`) y objetivos SMART de Confiabilidad.
-- [x] Limpieza de tickets plantilla (`SCRUM-3/4/7`), carga de `DEF-01..30` (`SCRUM-43..72`) + `AF-01..RE-04` (`SCRUM-73..94`, 38 enlaces), redistribución entre los 5 roles y carga de Worklogs (`8.5 h` propias / `53.5 h` totales → `PEARSON-E2 = 0.9193`).
+- [x] Limpieza de tickets plantilla (`SCRUM-3/4/7`), carga de `DEF-01..30` (`SCRUM-43..72`) + `AF-01..RE-04` (`SCRUM-73..94`, 38 enlaces iniciales + 5 hacia `SCRUM-95/96`), redistribución entre los 5 roles y carga de Worklogs (`8.5 h` propias / `53.5 h` totales → `PEARSON-E2 = 0.9193`).
 - [ ] Habilitar transición de reapertura en el workflow de Jira `SCRUM` para pasar `SCRUM-43..72` de `Aprobado` a `Por hacer` (y añadir `Components` + `Due Dates`).
-- [ ] Consolidar el PACS final (IEEE 730, máx. 30 páginas) integrando Primer Avance, Fase Estática, Fase Dinámica, Métricas y Autoevaluación ISO 25010.
+- [x] Consolidar el PACS final (IEEE 730, **`16` páginas ≤ 30**) en `docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md` / `.pdf` integrando Primer Avance, Fase Estática, Fase Dinámica, Arquitectura UML, Métricas, Autoevaluación ISO 25010/IA, `docs/sqa/Guia_Exposicion_60min_Equipo11.md` y `docs/sqa/Informe_Auditoria_PreEntrega_Rubrica_30_30.md`.
 
 ### 3.2 Analista de Pruebas y Tester — *Carlos Enrique Pinto Abreu*
 - [x] Suite automatizada de **55 pruebas unitarias** de Confiabilidad (`PU-01` a `PU-55`) en Ambientes A (44), B (6) y C (5).
@@ -86,7 +86,7 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 - [x] Instrumentos estáticos de Entrega 1 (`Kalamo_SQA_Fase_Estatica.xlsx`, Apéndice 1) y Entrega 2 (`docs/apendices/Walkthrough.pdf`, `docs/apendices/Instrumento de inspección de código — Confiabilidad (Sistema Kálamo).pdf`).
 - [x] Tickets asignados (`19` ítems) y Worklogs registrados (`9.5 h`) en Jira `SCRUM`.
 - [x] Auditar la referencia `NC-09` en `DEF-07` (`SCRUM-49`), consolidar el informe completo de inspección (`docs/sqa/Informe_Inspeccion_Codigo_Kalamo.md`), la matriz de trazabilidad bidireccional (`docs/sqa/Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`) y el informe de auditoría ISO 29119 / ISO 15289 / ISO 25059 / ISO 42001 (`docs/sqa/Informe_Auditoria_ISO_y_IA_Kalamo.md`) validando formalmente la bitácora `TR-IA-E2 = 21.05%` (`8/38`).
-- [x] Publicar todos los anexos verificables completos en Confluence (`3670018` v4): Anexo A (`3702785`), Anexo B (`3735553`), Anexo C (`3768321`), Anexo D integral (`3801089` v3), Anexo E métricas v2.0 con 5 gráficos (`3833857` v2) y Anexo F Arquitectura UML + Autoevaluación (`4259841` v1), consolidados en `docs/sqa/Indice_Anexos_Verificables.md`.
+- [x] Publicar todos los anexos verificables completos en Confluence (`3670018` v5): Anexo A (`3702785` v2), Anexo B (`3735553` v3), Anexo C (`3768321` v3), Anexo D integral (`3801089` v3), Anexo E métricas v2.0 con 5 gráficos (`3833857` v2) y Anexo F Arquitectura UML + Autoevaluación (`4259841` v1), consolidados en `docs/sqa/Indice_Anexos_Verificables.md`.
 
 ### 3.4 Líder de Métricas — *Cristian Alejandro Barrios Arnedo*
 - [x] Pipeline reproducible en Python (`scripts_metricas/procesar_metricas_sqa.py`, `generar_dashboard_sqa.py`, `scripts_metricas/datos/`) integrado en `main` sin dependencias de rutas locales externas.
@@ -96,9 +96,9 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 - [ ] Configurar el Dashboard SQA en vivo en la UI de Jira `SCRUM` (7 widgets JQL ajustando `KAL` → `SCRUM`).
 
 ### 3.5 DevOp — *Leonardo Enrique Chacón Agraz*
-- [x] Pipeline CI/CD integral de 5 jobs en `.github/workflows/sqa-unit-tests.yml` (50 PU + 20 PI PostgreSQL 16 + JaCoCo + 5 FE + 10 E2E Playwright Chrome + recálculo automático de `entregables_metricas/` + despliegue continuo en GitHub Pages `https://freddybit.github.io/sqa-project/` + Adaptive Card Teams) y `.github/workflows/teams-notify.yml`.
+- [x] Pipeline CI/CD integral de 5 jobs en `.github/workflows/sqa-unit-tests.yml` — **Run `#47735393833` (`5/5` jobs en verde, `2m 59s`)**: 50 PU + 20 PI PostgreSQL 16 + JaCoCo + 5 FE + 10 E2E Playwright Chrome + recálculo automático de `entregables_metricas/` + despliegue continuo en GitHub Pages `https://freddybit.github.io/sqa-project/` + Adaptive Card Teams y `.github/workflows/teams-notify.yml`.
 - [x] Ecosistema agéntico documentado en `.agents/` (`orquestador-sqa` + 10 skills + reglas ISO/orquestación) y script `scripts/sqa/generate_metrics.py` ampliado a PU+PI+PS+JaCoCo.
-- [x] Tickets asignados (`18` ítems + `SCRUM-96`) y Worklogs registrados (`10.0 h`) en Jira `SCRUM`.
+- [x] Tickets asignados (`19` ítems activos incluyendo `SCRUM-96`) y Worklogs registrados (`10.0 h`) en Jira `SCRUM`.
 - [x] Configurar variable de repositorio `vars.SUT_REPO_URL` (`https://github.com/freddybit/Sistema-Kalamo.git`), habilitar GitHub Pages (`build_type=workflow`) y verificar corrida completa en GitHub Actions.
 - [x] Diagramas UML de arquitectura en alta resolución SVG/PNG (`docs/sqa/diagramas/`) y documentación ISO 42010 (`docs/sqa/Arquitectura_Ecosistema_UML_Kalamo.md`) articulando ecosistema agéntico, MCP, CI/CD y los **6 procesos de gestión SQA**.
 - [x] Autoevaluación crítica del ecosistema tecnológico bajo ISO/IEC 25010:2023 (`4.52/5`), ISO/IEC 25059:2023 (`4.71/5`) e ISO/IEC 42001:2023 (`4.77/5`) en `docs/sqa/Autoevaluacion_Ecosistema_ISO25010_IA.md`.

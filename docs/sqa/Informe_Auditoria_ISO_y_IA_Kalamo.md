@@ -8,7 +8,7 @@
 | :--- | :--- |
 | **Identificador del Documento** | `SQA-INF-AUD-003` |
 | **Título** | Informe Completo de Auditoría ISO/IEC/IEEE 29119, ISO/IEC/IEEE 15289, Calidad de Uso de IA (ISO/IEC 25059 / ISO/IEC 42001) y Bitácora Auditable `TR-IA-E2` |
-| **Versión / Estado** | `v1.0` — **Aprobado por Auditoría / Listo para Publicación en Anexo C (Confluence)** |
+| **Versión / Estado** | `v2.0` — **Aprobado por Auditoría / Publicado en Anexo C (Confluence `3768321`)** |
 | **Fecha de Emisión** | `2026-12-06` |
 | **Organización Emisora** | Equipo 11 SQA — UCAB 2026-2 (Proyecto Final de Aseguramiento de la Calidad del Software) |
 | **Sistema Bajo Prueba (SUT)** | Sistema Kálamo (`freddybit/Sistema-Kalamo`, commit `39a059c` — intacto, `0` modificaciones) |
@@ -30,9 +30,9 @@ En cumplimiento de **IEEE Std 730-2014 (cláusulas 4.1 y 5.3.6)** e **ISO/IEC/IE
 
 | Eje Auditado | Alcance Verificado | Dictamen Oficial | Indicador Clave |
 | :--- | :--- | :---: | :--- |
-| **1. Proceso y Documentación SQA** *(ISO 15289 / ISO 29119 / IEEE 730)* | 8 familias de artefactos SQA de E1 y E2 (`Inspección`, `Walkthrough/Trazabilidad`, `Casuística 29119`, `Unitarias`, `Dinámicas Integrales`, `Métricas`, `Línea Base`, `PAC v4.0`). | **CONFORME CON OBSERVACIONES MENORES** | `8/8` familias verificables; `4` obs. ISO 15289 y `4` obs. ISO 29119 registradas (ninguna invalidante; `2` ya cerradas/mitigadas). |
+| **1. Proceso y Documentación SQA** *(ISO 15289 / ISO 29119 / IEEE 730)* | 8 familias de artefactos SQA de E1 y E2 (`Inspección`, `Walkthrough/Trazabilidad`, `Casuística 29119`, `Unitarias`, `Dinámicas Integrales`, `Métricas`, `Línea Base`, `PACS Final`). | **CONFORME (OBSERVACIONES RESUELTAS)** | `8/8` familias verificables; `AUD-15289-02/03/04` y `AUD-29119-01/03` cerradas; `AUD-29119-02` mitigada (`sin-remediar-linea-base`). |
 | **2. Gobernanza y Calidad de Uso de IA** *(ISO/IEC 25059 / ISO/IEC 42001)* | Ecosistema agéntico (`orquestador-sqa` + 10 skills + reglas `.agents/rules/`) y **Bitácora Humana Iteración 2 (`BRH-01`–`BRH-38`)**. | **CONFORME (CONTROL HUMANO EFECTIVO)** | **`TR-IA-E2 = 21.05%` (`8 / 38`)** — **Verde** (dentro de banda `10%–30%`); intervención humana total **`31.58%` (`12 / 38`)**. |
-| **3. Producto SUT (`Sistema-Kalamo`)** *(ISO/IEC 25010 — Confiabilidad)* | 22 criterios `AF..RE`, 41 celdas Walkthrough, 85 pruebas dinámicas (`PU + PI + PS`), cobertura JaCoCo/Jest. | **NO CONFORME (RIESGO CRÍTICO)** | `ICCC-INS = 0.00%`, `ICCC-WT = 2.44%`, `TAPD = 45.45%`, Global Dinámica `43.53%`, `CCLC = 60.36%`, `32` defectos confirmados. |
+| **3. Producto SUT (`Sistema-Kalamo`)** *(ISO/IEC 25010 — Confiabilidad)* | 22 criterios `AF..RE`, 41 celdas Walkthrough, 85 pruebas dinámicas (`PU + PI + PS`), cobertura JaCoCo/Jest. | **NO CONFORME (RIESGO CRÍTICO)** | `ICCC-INS = 0.00%`, `ICCC-WT = 2.44%`, `TAPD = 43.53%` (`37/85`; Unitarias `45.45%`, Int. `35.00%`, E2E `50.00%`), `CCLC-BACKEND = 60.36%`, `32` defectos confirmados. |
 
 ---
 
@@ -42,14 +42,14 @@ La auditoría evaluó el ciclo completo de aseguramiento (Fase Estática documen
 
 | ID | Artefacto / Repositorio Auditado | Cláusula ISO 15289 Aplicable | Tickets Jira | Estado de Publicación (Confluence / Repo) |
 | :---: | :--- | :---: | :---: | :--- |
-| **`ART-01`** | [`docs/sqa/Informe_Inspeccion_Codigo_Kalamo.md`](./Informe_Inspeccion_Codigo_Kalamo.md) + [`Instrumento...pdf`](../apendices/Instrumento%20de%20inspecci%C3%B3n%20de%20c%C3%B3digo%20%E2%80%94%20Confiabilidad%20%28Sistema%20K%C3%A1lamo%29.pdf) | §7.6, §10.50 | `SCRUM-8, 17, 22, 23, 73..94` | **Aprobado** para Anexo A (`3702785`) |
-| **`ART-02`** | [`docs/sqa/Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`](./Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md) + [`Walkthrough.pdf`](../apendices/Walkthrough.pdf) | §7.6, §10.50 | `SCRUM-9, 18, 24, 25` | **Aprobado** para Anexo B (`3735553`) |
-| **`ART-03`** | [`docs/sqa/Especificacion_Casuistica_ISO29119_Kalamo.md`](./Especificacion_Casuistica_ISO29119_Kalamo.md) | §7.6, §10.62 | `SCRUM-11, 28, 29, 30` | **Aprobado** para Anexo D (`3801089`) |
-| **`ART-04`** | [`docs/sqa/evidencias/Informe_Resultados_Pruebas_Unitarias_Kalamo.md`](./evidencias/Informe_Resultados_Pruebas_Unitarias_Kalamo.md) | §7.6, §10.62, §10.74 | `SCRUM-12, 31, 43..72` | **Aprobado con Obs. (`AUD-15289-01`)** para Anexo D (`3801089`) |
-| **`ART-05`** | [`docs/sqa/evidencias/Informe_Integral_Pruebas_Dinamicas_Kalamo.md`](./evidencias/Informe_Integral_Pruebas_Dinamicas_Kalamo.md) + CSVs JaCoCo + `e2e-results.json` | §7.6, §10.62, §10.74 | `SCRUM-12, 32, 33, 95, 96` | **Aprobado** para Anexo D (`3801089`) |
-| **`ART-06`** | [`entregables_metricas/Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md`](../../entregables_metricas/Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md) + Excel `.xlsx` + JSON + HTML | §7.6, §10.17 | `SCRUM-14, 37, 38` | **Aprobado con Obs. (`AUD-15289-02`)** para Anexo E (`3833857`) |
-| **`ART-07`** | [`docs/sqa/estado_linea_base_final.md`](./estado_linea_base_final.md) + Jira `SCRUM-3..96` + GitHub Issues `#3..#36` | §7.6, §10.74 | `SCRUM-3..96` | **Aprobado** (soporte de gobernanza) |
-| **`ART-08`** | Ecosistema Agéntico (`AGENTS.md`, `.agents/rules/*.md`, `.agents/skills/*/SKILL.md`, `.github/workflows/*.yml`) + `PAC_v4.md` | §7.3, §7.6 | `SCRUM-13, 16, 20, 34..36, 41, 42` | **Aprobado con Obs. (`AUD-15289-04`)** para cierre PACS |
+| **`ART-01`** | [`docs/sqa/Informe_Inspeccion_Codigo_Kalamo.md`](./Informe_Inspeccion_Codigo_Kalamo.md) + [`Instrumento...pdf`](../apendices/Instrumento%20de%20inspecci%C3%B3n%20de%20c%C3%B3digo%20%E2%80%94%20Confiabilidad%20%28Sistema%20K%C3%A1lamo%29.pdf) | §7.6, §10.50 | `SCRUM-8, 17, 22, 23, 73..94` | **Aprobado** — Anexo A (`3702785`) |
+| **`ART-02`** | [`docs/sqa/Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`](./Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md) + [`Walkthrough.pdf`](../apendices/Walkthrough.pdf) | §7.6, §10.50 | `SCRUM-9, 18, 24, 25` | **Aprobado** — Anexo B (`3735553`) |
+| **`ART-03`** | [`docs/sqa/Especificacion_Casuistica_ISO29119_Kalamo.md`](./Especificacion_Casuistica_ISO29119_Kalamo.md) | §7.6, §10.62 | `SCRUM-11, 28, 29, 30` | **Aprobado** — Anexo D (`3801089`) |
+| **`ART-04`** | [`docs/sqa/evidencias/Informe_Resultados_Pruebas_Unitarias_Kalamo.md`](./evidencias/Informe_Resultados_Pruebas_Unitarias_Kalamo.md) | §7.6, §10.62, §10.74 | `SCRUM-12, 31, 43..72` | **Aprobado con Obs. (`AUD-15289-01`)** — Anexo D (`3801089`) |
+| **`ART-05`** | [`docs/sqa/evidencias/Informe_Integral_Pruebas_Dinamicas_Kalamo.md`](./evidencias/Informe_Integral_Pruebas_Dinamicas_Kalamo.md) + CSVs JaCoCo + `e2e-results.json` | §7.6, §10.62, §10.74 | `SCRUM-12, 32, 33, 95, 96` | **Aprobado** — Anexo D (`3801089`) |
+| **`ART-06`** | [`entregables_metricas/Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md`](../../entregables_metricas/Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md) (`v2.0`) + Excel `.xlsx` + JSON + HTML | §7.6, §10.17 | `SCRUM-14, 37, 38` | **Aprobado (`AUD-15289-02` Resuelta)** — Anexo E (`3833857`) |
+| **`ART-07`** | [`docs/sqa/estado_linea_base_final.md`](./estado_linea_base_final.md) + Jira `SCRUM-3..96` + GitHub Issues `#4..#36` | §7.6, §10.74 | `SCRUM-3..96` | **Aprobado** (soporte de gobernanza) |
+| **`ART-08`** | Ecosistema Agéntico (`AGENTS.md`, `.agents/rules/*.md`, `.agents/skills/*/SKILL.md`, `.github/workflows/*.yml`) + [`PACS_Final_Sistema_Kalamo_Equipo11.md`](./PACS_Final_Sistema_Kalamo_Equipo11.md) | §7.3, §7.6 | `SCRUM-13, 16, 20, 34..36, 41, 42` | **Aprobado (`AUD-15289-04` Resuelta)** — Raíz `3670018` & Anexo F (`4259841`) |
 
 ---
 
@@ -70,15 +70,15 @@ La auditoría evaluó el ciclo completo de aseguramiento (Fase Estática documen
 | **9. Conclusiones y recomendaciones** | Cumple | Cumple | Cumple | Cumple | Cumple | Cumple (Plan §6) | Cumple |
 | **10. Referencias y bibliografía** | Cumple | Cumple | Cumple | Cumple | Cumple | Cumple | Cumple |
 | **11. Glosario (si aplica)** | Cumple | N/A | N/A | N/A | N/A | N/A | N/A |
-| **12. Historial de cambios (*Change History*)** | Cumple | Cumple | Parcial (versión única) | Omisión (`AUD-15289-01`) | Parcial (corte único) | Parcial (corte `05/12`) | Cumple |
-| **Cláusula §10 específica (§10.17 / §10.50 / §10.62 / §10.74)** | **Cumple (§10.50)** | **Cumple (§10.50)** | **Cumple (§10.62)** | **Parcial (§10.62)** | **Cumple (§10.62/10.74)** | **Obs. corte (§10.17)** | **Cumple (§10.74)** |
+| **12. Historial de cambios (*Change History*)** | Cumple | Cumple | Parcial (versión única) | Omisión (`AUD-15289-01`) | Parcial (corte único) | Cumple (`v2.0` actualizado) | Cumple |
+| **Cláusula §10 específica (§10.17 / §10.50 / §10.62 / §10.74)** | **Cumple (§10.50)** | **Cumple (§10.50)** | **Cumple (§10.62)** | **Parcial (§10.62)** | **Cumple (§10.62/10.74)** | **Cumple (§10.17)** | **Cumple (§10.74)** |
 
 ### 3.2 Observaciones Documentales Registradas bajo ISO/IEC/IEEE 15289
 
-1. **`AUD-15289-01` (Menor — `ART-04`):** `Informe_Resultados_Pruebas_Unitarias_Kalamo.md:8-9` registra la ruta local Windows de captura (`c:\Users\Asus\Downloads\Sistema-Kalamo-main\...`) con nota `"sin directorio .git"`, y omite tabla de *Historial de cambios* y bloque formal de *Estado/Autores*. **Mitigación:** Complementado y trazado al commit oficial `39a059c` de `freddybit/Sistema-Kalamo` y a GitHub Actions run `47728760924` dentro de `ART-05` y `ART-02`.
-2. **`AUD-15289-02` (Menor — `ART-06`):** `Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md:27-31, 70, 74` y `entregables_metricas/README.md:39, 43, 93-94` reflejan la fotografía congelada del `05/12/2026` (`TR-IA-E2` y `PEARSON-E2` como *Pendiente*), mientras `resumen_estadistico_2026-12-05.json:554-592`, el libro `.xlsx` y `dashboard_metricas.html` ya fueron actualizados el `06/12/2026` (`PEARSON-E2 = 0.9193`, `TR-IA-E2 = 21.05%`, `CCLC-BACKEND = 60.36%`). **Acción:** Documentar la línea de tiempo en PACS final y Anexo E (Confluence) preservando trazabilidad histórica sin alterar el corte del 05/12.
+1. **`AUD-15289-01` (Menor — `ART-04`):** `Informe_Resultados_Pruebas_Unitarias_Kalamo.md:8-9` registra la ruta local Windows de captura (`c:\Users\Asus\Downloads\Sistema-Kalamo-main\...`) con nota `"sin directorio .git"`, y omite tabla de *Historial de cambios* y bloque formal de *Estado/Autores*. **Mitigación:** Complementado y trazado al commit oficial `39a059c` de `freddybit/Sistema-Kalamo` y a GitHub Actions runs `#47728760924` y `#47735393833` dentro de `ART-05` y `ART-02`.
+2. **`AUD-15289-02` (Resuelta — `ART-06`):** En el Corte 1 (`2026-12-05`) el informe estadístico conservó `TR-IA-E2` y `PEARSON-E2` sin cálculo hasta disponer de datos fuente verificados. **Resolución verificada (`2026-12-06`):** Emisión de `Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md v2.0`, `resumen_estadistico_2026-12-05.json`, Excel y Dashboard HTML con **23 indicadores cerrados y 0 pendientes** (`PEARSON-E2 = 0.9193`, `TR-IA-E2 = 21.05%`, `CCLC-BACKEND = 60.36%`, `TAPD = 43.53%`), publicado en Anexo E (`3833857`).
 3. **`AUD-15289-03` (Resuelta — PDFs base E2):** Los archivos `Instrumento de inspección de código — Confiabilidad (Sistema Kálamo).pdf` y `Walkthrough.pdf` constituyen instrumentos técnicos sin metadatos ISO 15289 §7.6. **Resolución:** Subsanado integralmente mediante la emisión de `ART-01` (`Informe_Inspeccion_Codigo_Kalamo.md`) y `ART-02` (`Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`).
-4. **`AUD-15289-04` (Mayor en borrador PACS — `PAC_v4.md`):** El borrador de Entrega 1 (`Plantilla PAC - Equipo 11 v4.0`, líneas `46, 74, 346-363`) contiene placeholders residuales (`<Project Name>`, `<Nombre del Sistema>`), menciona `"equipo 7"` en §2.1 y duplica la tabla de Walkthrough/RNF en §9.3–§9.4. **Acción:** Asignado a `redactor-pacs` (**Freddy Fernández** + **Naykarid Villegas**) para saneamiento obligatorio antes del ensamblaje final de máximo 30 páginas (`SCRUM-41, 42`).
+4. **`AUD-15289-04` (Resuelta — Saneamiento del borrador PACS E1 `Plantilla PAC v4.0`):** El borrador de Entrega 1 (`Plantilla PAC - Equipo 11 v4.0`, líneas `46, 74, 346-363`) presentaba marcadores de plantilla sin completar, una mención errónea de número de equipo en §2.1 y duplicación de tabla entre §9.3 y §9.4. **Resolución verificada:** Saneado íntegramente por `redactor-pacs` (**Freddy Fernández** + **Naykarid Villegas**) al ensamblar [`docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md`](./PACS_Final_Sistema_Kalamo_Equipo11.md) (`v2.0`, ≤ 30 páginas PDF, **Equipo 11** y **Prof. Ernesto Suárez**, `0` marcadores residuales).
 
 ---
 
@@ -90,17 +90,17 @@ La auditoría evaluó el ciclo completo de aseguramiento (Fase Estática documen
 | :--- | :--- | :--- | :---: |
 | **29119-1 §4.1.5 — Pruebas Estáticas vs. Dinámicas** | Separación clara y complementariedad entre inspecciones/walkthrough sin ejecución y pruebas dinámicas ejecutadas. | `Informe_Inspeccion_Codigo_Kalamo.md` + `Walkthrough.pdf` vs `Informe_Resultados_Pruebas_Unitarias_Kalamo.md` + `Informe_Integral_Pruebas_Dinamicas_Kalamo.md`. | **Cumple** |
 | **29119-1 §4.1.9–4.1.10 — *Test Basis* y *Test Oracle*** | Todo caso de prueba trazado a una base verificable y con oráculo inequívoco. | `Especificacion_Casuistica_ISO29119_Kalamo.md §2`: los `85` casos (`PU-01..PS-10`) definen precondiciones, datos, resultado esperado exacto (status HTTP/JSON/DOM) y vínculo a `AF/DI/TF/RE` y `H-xx`. | **Cumple** |
-| **29119-1 §4.2.2–4.2.3 — Estrategia Basada en Riesgos** | Priorización según criticidad de módulos y hallazgos estáticos. | Cobertura intensiva sobre `Préstamo` (`16` PU + `6` PI + `2` PS) y `Libro` (`10` PU + `6` PI + `2` PS), módulos que concentran el `46.72%` del riesgo Pareto. | **Cumple** |
-| **29119-4 — Técnicas de Diseño de Casos de Prueba** | Aplicación documentada de técnicas basadas en especificación (Caja Negra), estructura (Caja Blanca) y arquitectura (Caja Gris). | Caja Blanca (ramas, `@Transactional`, unboxing, JaCoCo `CCLC`), Caja Negra (PE, AVL `17/18` años, fechas límite, TD 6 reglas préstamos, TE 6 transiciones) y Caja Gris (`@WebMvcTest`, `information_schema`, latencia `350 ms`, `route.abort`). | **Cumple** |
-| **29119-1 §4.3.7 & 29119-3 — Control de Entorno e Informes** | Especificación exacta de ambiente, zona horaria y resultados reales. | Ambientes A/B/C aislados + PostgreSQL 16 Docker + Chrome headless, `-Duser.timezone=UTC`, logs Surefire/Playwright/JaCoCo reproducibles. | **Cumple** |
-| **29119-1 §4.7 — Gestión de Incidentes y Defectos** | Trazabilidad completa de fallos a tickets y re-ejecución/regresión. | `32` defectos (`DEF-01..32`) en `SCRUM-43..72, 95, 96`. Observaciones operativas en workflow Jira y ciclo 2 de regresión registradas abajo. | **Parcial (Obs.)** |
+| **29119-1 §4.2.2–4.2.3 — Estrategia Basada en Riesgos** | Priorización según criticidad de módulos y hallazgos estáticos. | Cobertura intensiva sobre `Préstamo` (`16` PU + `6` PI + `2` PS) y `Libro` (`10` PU + `6` PI + `2` PS), módulos que concentran el `46.72%` del riesgo Pareto unitario y `43.18%` del total (`132` pts). | **Cumple** |
+| **29119-4 — Técnicas de Diseño de Casos de Prueba** | Aplicación documentada de técnicas basadas en especificación (Caja Negra), estructura (Caja Blanca) y arquitectura (Caja Gris). | Caja Blanca (ramas, `@Transactional`, unboxing, JaCoCo `CCLC-BACKEND`), Caja Negra (PE, AVL `17/18` años, fechas límite, TD 6 reglas préstamos, TE 6 transiciones) y Caja Gris (`@WebMvcTest`, `information_schema`, latencia `350 ms`, `route.abort`). | **Cumple** |
+| **29119-1 §4.3.7 & 29119-3 — Control de Entorno e Informes** | Especificación exacta de ambiente, zona horaria y resultados reales. | Ambientes A/B/C aislados + PostgreSQL 16 Docker + Chrome headless, `-Duser.timezone=UTC`, logs Surefire/Playwright/JaCoCo reproducibles en CI/CD (`#47735393833`). | **Cumple** |
+| **29119-1 §4.7 — Gestión de Incidentes y Defectos** | Trazabilidad completa de fallos a tickets y re-ejecución/regresión. | `32` defectos (`DEF-01..32`) en `SCRUM-43..72, 95, 96`. Observación operativa en workflow Jira (`AUD-29119-02`) mitigada con etiqueta y ciclo 2 de regresión planificado tras remediación del SUT. | **Parcial (Obs.)** |
 
 ### 4.2 Hallazgos y Observaciones bajo ISO/IEC/IEEE 29119
 
 1. **`AUD-29119-01` (Cerrada — Depuración de `NC-09` en `DEF-07` / `SCRUM-49`):** El informe estadístico (`§4.4`) y `estado_linea_base_final.md:51` señalaron la inconsistencia de `NC-09` (rechazada en E1, `#12`) referenciada en el CSV fuente de `DEF-07`. **Verificación de Auditoría:** El ticket vivo `SCRUM-49` en Jira ya fue saneado (no menciona `NC-09` y enlaza a `SCRUM-75` y `SCRUM-91`), y en `Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md` queda formalmente trazado a `NC-16` y `NC-21`.
-2. **`AUD-29119-02` (Menor / Mitigada — Flujo Jira `SCRUM-43..72`):** Los 30 tickets de defectos unitarios permanecieron en estado `Aprobado` sin transición de reapertura saliente en el workflow Team-Managed de `SCRUM`. **Mitigación verificada:** Uso de la etiqueta `sin-remediar-linea-base` para garantizar consulta JQL exacta (`TERN-G = 0.00%`); pendiente que el Líder General agregue la transición global en Jira UI.
-3. **`AUD-29119-03` (Menor — Alcance CI/CD):** `.github/workflows/sqa-unit-tests.yml` ejecuta las `55` pruebas unitarias en GitHub Actions (`run #47728760924`), mientras las `20` pruebas de integración y `10` E2E corrieron localmente en copia aislada (`/tmp/kalamo-sut-run`). Se recomienda integrarlas al pipeline en Ciclo 2.
-4. **`AUD-29119-04` (Proceso / Abierta por diseño — Ciclo 2 de Regresión ISO 29119-1 §4.4.6):** Como la línea base actual audita `Sistema-Kalamo` intacto, la tasa de aprobación global es `43.53%` y `TERN-G = 0.00%`. El retesting y regresión completa de las 85 pruebas queda condicionado a la aplicación de las Olas 1 y 2 sobre el SUT.
+2. **`AUD-29119-02` (Menor / Mitigada — Flujo Jira `SCRUM-43..72`):** Los 30 tickets de defectos unitarios permanecieron en estado `Aprobado` sin transición de reapertura saliente en el workflow Team-Managed de `SCRUM`. **Mitigación verificada:** Uso de la etiqueta `sin-remediar-linea-base` para garantizar consulta JQL exacta (`TERN-G = 0.00%`); pendiente únicamente que el Líder General agregue la transición global en Jira UI.
+3. **`AUD-29119-03` (Resuelta — Alcance Integral CI/CD):** Inicialmente `.github/workflows/sqa-unit-tests.yml` ejecutaba solo las `55` pruebas unitarias. **Resolución verificada (`2026-12-07T02:24Z`):** El pipeline integral de 5 jobs en **Run `#47735393833`** ejecutó con éxito en GitHub Actions las **`50` PU Backend + `20` PI PostgreSQL 16 + JaCoCo (`60.36%`) + `5` PU Frontend + `10` PS E2E Playwright Chrome + recálculo de `23` KPIs + Pages + Teams**.
+4. **`AUD-29119-04` (Proceso / Abierta por diseño — Ciclo 2 de Regresión ISO 29119-1 §4.4.6):** Como la línea base actual audita `Sistema-Kalamo` intacto, la tasa de aprobación global es `43.53%` (`37/85`) y `TERN-G = 0.00%`. El retesting y regresión completa de las 85 pruebas queda condicionado a la aplicación de las Olas 1 y 2 sobre el SUT.
 
 ---
 
@@ -118,7 +118,7 @@ En cumplimiento de las consideraciones del proyecto UCAB 2026-2 (*"toda informac
 | **Calidad de Producto IA** | **Transparencia y Explicabilidad (*Transparency / Explainability*)** | Cada hallazgo, caso de prueba, métrica y rechazo exige cita verificable (`archivo:línea`, fórmula operacional IEEE 1061, motivo técnico del rechazo). Prohibición explícita de alucinaciones o datos inventados. | `AGENTS.md`, `Especificacion_Casuistica_ISO29119_Kalamo.md §3`, `Informe_Inspeccion_Codigo_Kalamo.md §5–6` | **Conforme** |
 | **Calidad de Producto IA** | **Robustez y Confiabilidad (*Robustness / Reliability*)** | Los scripts de métricas y parsers (`generate_metrics.py`, `procesar_metricas_sqa.py`) manejan casos borde matemáticos (varianza cero en `PEARSON-E1`, división por cero, XML ausentes) y las pruebas dinámicas fijan `-Duser.timezone=UTC` y latencia controlada (`350 ms`) para evitar *flakiness*. | `scripts/sqa/generate_metrics.py`, `scripts_metricas/procesar_metricas_sqa.py:198-237`, `e2e/tests/kalamo.e2e.spec.js` | **Conforme** |
 | **Calidad de Producto IA** | **Seguridad y Protección (*Security / Safety*)** | Credenciales nunca expuestas en prompts ni repositorios (uso de variables/secretos GitHub Actions `SUT_TOKEN`, `TEAMS_WEBHOOK_URL` y entorno `$ATLASSIAN_API_TOKEN`); cumplimiento del contrato de confidencialidad y respeto al trabajo intelectual previo. | `.github/workflows/*.yml`, `CONTRATO DE CONFIDENCIALIDAD Y USO ÉTICO DE ARTEFACTOS TÉCNICOS` | **Conforme** |
-| **Calidad en Uso IA** | **Efectividad y Eficiencia (*Effectiveness & Efficiency*)** | La colaboración humano-IA permitió diseñar y ejecutar 85 pruebas en 3 niveles, calcular 22 KPIs con gráficos y cruzar 90 ítems en Jira en una sola iteración manteniendo trazabilidad `ITBED = 100%`. | `Informe_Integral_Pruebas_Dinamicas_Kalamo.md`, `Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx` | **Conforme** |
+| **Calidad en Uso IA** | **Efectividad y Eficiencia (*Effectiveness & Efficiency*)** | La colaboración humano-IA permitió diseñar y ejecutar 85 pruebas en 3 niveles, calcular 23 KPIs con gráficos y cruzar 92 ítems Jira (`89` activos) en una sola iteración manteniendo trazabilidad `ITBED = 100%`. | `Informe_Integral_Pruebas_Dinamicas_Kalamo.md`, `Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx` | **Conforme** |
 | **Calidad en Uso IA** | **Ausencia de Riesgo (*Freedom from Risk — Automation Bias*)** | Mitigación directa del sesgo de automatización (*automation bias*) mediante revisión crítica obligatoria (`TR-IA-E1 = 21.21%` y `TR-IA-E2 = 21.05%`), evitando falsos positivos como `PI-12` y `PI-20` o pruebas de código muerto (`CP-RECH-02`). | Tabla `BRH-01..38` (§6.2) y `Registro_NC` (`Kalamo_SQA_Fase_Estatica.xlsx`) | **Conforme** |
 | **Calidad en Uso IA** | **Cobertura de Contexto (*Context Coverage*)** | Adaptación contextual precisa a las restricciones académicas (UCAB 2026-2, límite 30 págs. PACS, no modificar el SUT, entorno PostgreSQL 16 + React 19 + Java 21). | `.agents/rules/orchestration-protocol.md`, `proyecto final sqa 2026-2.docx` | **Conforme** |
 
@@ -223,7 +223,7 @@ Para transparencia total de auditoría, se documentan las **6 intervenciones hum
 | :--- | :--- | :--- |
 | **`gestor-jira` + `automatizador-pruebas`** | Depuración de la referencia anómala `NC-09` en `DEF-07` (`SCRUM-49`) detectada durante la auditoría cruzada con E1. | `SCRUM-49` en Jira vivo + `Matriz_Trazabilidad §5 (BT-01)` |
 | **`gestor-jira`** | Pausa obligatoria de escritura en Jira (`Fase 2B`) hasta aprobación del Líder General, seguida del cierre controlado de tickets plantilla `SCRUM-3/4/7` y redistribución equilibrada de worklogs (`53.5 h`, `PEARSON-E2 = 0.9193`). | `Informe_Estadistico_Metricas §5` + `estado_linea_base_final.md §2.2` |
-| **`agente-metricas`** | Decisión metodológica de usar el denominador oficial de **7 módulos** para `IDDP-C` (`122/7 = 17.43`) frente a 8 componentes literales del CSV (`15.25`), y prohibición estricta de estimar/inventar `TR-IA-E2` o `PEARSON-E2` antes de contar con evidencia real. | `entregables_metricas/README.md` + `procesar_metricas_sqa.py:68-79` |
+| **`agente-metricas`** | Decisión metodológica de usar el denominador oficial de **7 módulos** para `IDDP-C` (`132/7 = 18.86` sobre `32` DEF; `122/7 = 17.43` en base unitaria 30 DEF; frente a 8 componentes literales del CSV `16.50`), y prohibición estricta de estimar/inventar `TR-IA-E2` o `PEARSON-E2` antes de contar con evidencia real. | `entregables_metricas/README.md` + `procesar_metricas_sqa.py:68-79` |
 | **`automatizador-pruebas`** | Ejecución de JaCoCo vía CLI (`org.jacoco:jacoco-maven-plugin:0.8.12`) sin alterar `backend/pom.xml` del SUT (`0` cambios en `Sistema-Kalamo`). | `Informe_Integral_Pruebas_Dinamicas_Kalamo.md §2` |
 | **`walkthrough-trazabilidad`** | Verificación manual de las 3 celdas `No aplica` (`Atributos/Clases/Interfaces × Disponibilidad`) y de la numeración exacta `WT-01..41` frente a Jira `SCRUM-73..94`. | `Walkthrough.pdf` + `Matriz_Trazabilidad §3` |
 | **`inspector-codigo`** | Verificación directa línea a línea de cada cita en `freddybit/Sistema-Kalamo` (incluyendo confirmación de `11` DTOs en `exception/dto/`, conteos exactos de líneas y descarte de cualquier suposición no observada). | `Informe_Inspeccion_Codigo_Kalamo.md §4–6` |
@@ -243,21 +243,22 @@ Puntos clave verificables ante preguntas del profesor durante los 60 minutos de 
 
 | Anexo Confluence (`SCRUM`) | Page ID | Contenido Oficial Consolidado | Dictamen del Auditor (`auditor-iso`) |
 | :--- | :---: | :--- | :---: |
-| **Anexo A** | `3702785` | `Informe_Inspeccion_Codigo_Kalamo.md` + Instrumento 22 criterios + `H-01..H-29` | **APROBADO PARA PUBLICACIÓN** |
-| **Anexo B** | `3735553` | `Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md` + `Walkthrough.pdf` (`44` celdas) | **APROBADO PARA PUBLICACIÓN** |
-| **Anexo C** | `3768321` | `Informe_Auditoria_ISO_y_IA_Kalamo.md` (este informe + Bitácora `TR-IA-E2 = 21.05%`) | **APROBADO PARA PUBLICACIÓN** |
-| **Anexo D** | `3801089` | `Especificacion_Casuistica_ISO29119_Kalamo.md` + `Informe_Resultados_Pruebas_Unitarias_Kalamo.md` + `Informe_Integral_Pruebas_Dinamicas_Kalamo.md` | **APROBADO PARA PUBLICACIÓN** *(con nota de `AUD-15289-01`)* |
-| **Anexo E** | `3833857` | `Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md` + `Libro_Maestro...xlsx` + `resumen_estadistico...json` + 5 gráficos | **APROBADO PARA PUBLICACIÓN** *(con nota de corte `AUD-15289-02`)* |
+| **Anexo A** | `3702785` | `Informe_Inspeccion_Codigo_Kalamo.md` + Instrumento 22 criterios + `H-01..H-29` | **APROBADO Y PUBLICADO (`v2`)** |
+| **Anexo B** | `3735553` | `Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md` + `Walkthrough.pdf` (`44` celdas) | **APROBADO Y PUBLICADO (`v2`)** |
+| **Anexo C** | `3768321` | `Informe_Auditoria_ISO_y_IA_Kalamo.md` (`v2.0` + Bitácora `TR-IA-E2 = 21.05%`) | **APROBADO Y PUBLICADO (`v3`)** |
+| **Anexo D** | `3801089` | `Especificacion_Casuistica_ISO29119_Kalamo.md` + `Informe_Resultados_Pruebas_Unitarias_Kalamo.md` + `Informe_Integral_Pruebas_Dinamicas_Kalamo.md` | **APROBADO Y PUBLICADO (`v3`)** *(con nota de `AUD-15289-01`)* |
+| **Anexo E** | `3833857` | `Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md` (`v2.0`) + `Libro_Maestro...xlsx` + `resumen_estadistico...json` + 5 gráficos | **APROBADO Y PUBLICADO (`v2`)** |
+| **Anexo F** | `4259841` | `Arquitectura_Ecosistema_UML_Kalamo.md` + `Autoevaluacion_Ecosistema_ISO25010_IA.md` + 3 UML PNGs adjuntos | **APROBADO Y PUBLICADO (`v1`)** |
 
-### Acciones Correctivas Pendientes Previas a Entrega Final (`14/12/2026`)
+### Estado de Acciones Correctivas de Cierre Pre-Entrega (`14/12/2026`)
 
 | ID Acción | Origen | Responsable | Acción Requerida | Estado |
 | :---: | :---: | :--- | :--- | :---: |
-| **`AC-01`** | `AUD-15289-04` | Freddy Fernández / Naykarid Villegas (`redactor-pacs`) | Limpiar placeholders `<Project Name>`, `"equipo 7"` y duplicación §9.3–§9.4 al ensamblar el PACS final (IEEE 730, máx. 30 páginas). | Abierta (Fase PACS) |
-| **`AC-02`** | `AUD-15289-02` | Cristian Barrios (`agente-metricas`) | Incluir en el PACS final y Anexo E las cifras actualizadas al `06/12/2026` (`PEARSON-E2 = 0.9193`, `TR-IA-E2 = 21.05%`, `CCLC-BACKEND = 60.36%`). | Mitigada (en `.xlsx`/JSON/HTML) |
-| **`AC-03`** | `AUD-29119-02` | Freddy Fernández | Añadir transición global de reapertura en el workflow Team-Managed de Jira `SCRUM` para mover `SCRUM-43..72` de `Aprobado` a `Por hacer`. | Pendiente Jira UI |
-| **`AC-04`** | `AUD-29119-03` | Leonardo Chacón (`devops-cicd`) | Incorporar job de Integración (PostgreSQL 16) y E2E (Playwright) en GitHub Actions y configurar `vars.SUT_REPO_URL`. | Planificada |
-| **`AC-05`** | `SCRUM-39, 40` | Naykarid Villegas (`publicador-confluence`) | Sincronizar las versiones finales aprobadas en las páginas Confluence `3702785`–`3833857` y `3670018`. | En curso (Anexos A, B, C e índice 3670018 publicados el 2026-12-06; pendientes D integral y E) |
+| **`AC-01`** | `AUD-15289-04` | Freddy Fernández / Naykarid Villegas (`redactor-pacs`) | Saneamiento integral de marcadores de plantilla, número de equipo (`Equipo 11`), docente (**Prof. Ernesto Suárez**) y duplicación §9.3–§9.4 al ensamblar `PACS_Final_Sistema_Kalamo_Equipo11.md` y PDF `≤ 30 págs`. | **Cerrada (`v2.0`)** |
+| **`AC-02`** | `AUD-15289-02` | Cristian Barrios (`agente-metricas`) | Consolidar en PACS final y Anexo E las cifras actualizadas al `06/12/2026` (`PEARSON-E2 = 0.9193`, `TR-IA-E2 = 21.05%`, `CCLC-BACKEND = 60.36%`, `23` KPIs sin pendientes). | **Cerrada (`v2.0`)** |
+| **`AC-03`** | `AUD-29119-02` | Freddy Fernández | Añadir transición global de reapertura en el workflow Team-Managed de Jira `SCRUM` para mover `SCRUM-43..72` de `Aprobado` a `Por hacer`. *(Mitigado con etiqueta `sin-remediar-linea-base` para JQL exacto `TERN-G = 0.00%`.)* | **Pendiente Jira UI (Mitigada)** |
+| **`AC-04`** | `AUD-29119-03` | Leonardo Chacón (`devops-cicd`) | Incorporar jobs de Integración (PostgreSQL 16) y E2E (Playwright) en GitHub Actions, configurar `vars.SUT_REPO_URL` y desplegar GitHub Pages + Teams. | **Cerrada (`run #47735393833`)** |
+| **`AC-05`** | `SCRUM-39, 40` | Naykarid Villegas (`publicador-confluence`) | Sincronizar las versiones finales aprobadas en Confluence (`3670018`, Anexos A–F `3702785..4259841`). | **Cerrada (Anexos A–F publicados)** |
 
 ---
 
@@ -268,11 +269,12 @@ Puntos clave verificables ante preguntas del profesor durante los 60 minutos de 
 1. [`docs/estandares/pdf/ISO-IEC-IEEE-15289-2019-Lifecycle-Documentation.pdf`](../estandares/pdf/ISO-IEC-IEEE-15289-2019-Lifecycle-Documentation.pdf)
 2. [`docs/estandares/pdf/ISO-IEC-IEEE-29119-1-2022-Software-Testing.pdf`](../estandares/pdf/ISO-IEC-IEEE-29119-1-2022-Software-Testing.pdf)
 3. [`docs/estandares/pdf/IEEE-730-2014-SQA-Processes.pdf`](../estandares/pdf/IEEE-730-2014-SQA-Processes.pdf)
-4. [`docs/sqa/Informe_Inspeccion_Codigo_Kalamo.md`](./Informe_Inspeccion_Codigo_Kalamo.md)
-5. [`docs/sqa/Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`](./Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md)
-6. [`docs/sqa/Especificacion_Casuistica_ISO29119_Kalamo.md`](./Especificacion_Casuistica_ISO29119_Kalamo.md)
-7. [`docs/sqa/evidencias/Informe_Integral_Pruebas_Dinamicas_Kalamo.md`](./evidencias/Informe_Integral_Pruebas_Dinamicas_Kalamo.md)
-8. [`entregables_metricas/resumen_estadistico_2026-12-05.json`](../../entregables_metricas/resumen_estadistico_2026-12-05.json)
+4. [`docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md`](./PACS_Final_Sistema_Kalamo_Equipo11.md)
+5. [`docs/sqa/Informe_Inspeccion_Codigo_Kalamo.md`](./Informe_Inspeccion_Codigo_Kalamo.md)
+6. [`docs/sqa/Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`](./Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md)
+7. [`docs/sqa/Especificacion_Casuistica_ISO29119_Kalamo.md`](./Especificacion_Casuistica_ISO29119_Kalamo.md)
+8. [`docs/sqa/evidencias/Informe_Integral_Pruebas_Dinamicas_Kalamo.md`](./evidencias/Informe_Integral_Pruebas_Dinamicas_Kalamo.md)
+9. [`entregables_metricas/resumen_estadistico_2026-12-05.json`](../../entregables_metricas/resumen_estadistico_2026-12-05.json)
 
 ### 8.2 Glosario
 
@@ -285,4 +287,5 @@ Puntos clave verificables ante preguntas del profesor durante los 60 minutos de 
 
 | Versión | Fecha | Autor(a) / Rol | Descripción del Cambio |
 | :---: | :---: | :--- | :--- |
-| **`1.0`** | **`2026-12-06`** | **Naykarid Villegas (Escriba y Auditor)** | **Emisión formal de la auditoría ISO 15289 / ISO 29119 / ISO 25059 / ISO 42001 y Bitácora Auditable `BRH-01..BRH-38` validando `TR-IA-E2 = 21.05%`.** |
+| `1.0` | `2026-12-06` | Naykarid Villegas (Escriba y Auditor) | Emisión formal de la auditoría ISO 15289 / ISO 29119 / ISO 25059 / ISO 42001 y Bitácora Auditable `BRH-01..BRH-38` validando `TR-IA-E2 = 21.05%`. |
+| **`2.0`** | **`2026-12-06`** | **Naykarid Villegas (Escriba y Auditor)** | **Actualización de cierre pre-entrega: incorporación de Anexo F (`4259841`), homologación con `23` KPIs y `92` ítems Jira (`89` activos), cierre de `AUD-15289-02/04` y `AUD-29119-03` (`run #47735393833`) y verificación de `AC-01/02/04/05`.** |

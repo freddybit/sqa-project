@@ -8,7 +8,7 @@
 | :--- | :--- |
 | **Identificador del Documento** | `SQA-MTZ-TRZ-002` |
 | **Título** | Matriz de Trazabilidad Bidireccional Completa (`Primer Avance ↔ Inspección/Walkthrough ↔ Casos de Prueba ↔ Defectos/Tickets ↔ CI/CD`) |
-| **Versión / Estado** | `v2.0` — **Validado por Equipo Humano / Aprobado para Anexo B (Confluence)** |
+| **Versión / Estado** | `v2.1` — **Validado por Equipo Humano / Publicado en Anexo B (Confluence `3735553`)** |
 | **Fecha de Emisión** | `2026-12-06` |
 | **Organización Emisora** | Equipo 11 SQA — UCAB 2026-2 (Proyecto Final de Aseguramiento de la Calidad del Software) |
 | **Sistema Bajo Prueba (SUT)** | Sistema Kálamo (`freddybit/Sistema-Kalamo`, rama `main`, commit `39a059c` — **intacto**) |
@@ -197,12 +197,12 @@ Fuente verificada: [`docs/apendices/Walkthrough.pdf`](../apendices/Walkthrough.p
 
 | Artefacto / Ejecución CI/CD | Identificador / Ruta Verificable | Contenido Trazado hacia Atrás |
 | :--- | :--- | :--- |
-| **Workflow CI Pruebas Unitarias** | `.github/workflows/sqa-unit-tests.yml` — Run `#47728760924` (`success`, SHA `7182bbc`, `2026-12-07T01:23:49Z`) | Ejecuta `PU-01..PU-55` en 3 ambientes sobre copia limpia del SUT; genera 3 artifacts: `sqa-surefire-reports` (`16020124234`), `sqa-frontend-coverage` (`16020289772`) y `sqa-metrics-iso25010` (`16020203981`). |
+| **Workflow CI Integral (PU+PI+FE+E2E)** | `.github/workflows/sqa-unit-tests.yml` — **Run `#47735393833`** (`success`, `2m 59s`, `5/5` jobs en verde; superando baseline unitario `#47728760924`) | Ejecuta en copia limpia del SUT: `50 PU + 20 PI` sobre Docker PostgreSQL 16 + `JaCoCo 60.36%`, `5 FE` Jest, `10 PS` Playwright Chrome, recálculo automático de métricas, Adaptive Card Teams y despliegue a GitHub Pages. |
 | **Workflow Notificación Teams** | `.github/workflows/teams-notify.yml` — Run `#47728761018` (`success`, `2026-12-07T01:23:49Z`) | Notifica eventos de `push` a `main` e `issues` (`opened`/`closed`, `#4`–`#36`) al canal de Microsoft Teams del proyecto. |
 | **Cobertura Real Backend JaCoCo** | `docs/sqa/evidencias/jacoco_backend_unit_coverage.csv` & `jacoco_backend_total_coverage.csv` | Mide `AF-01` (`CCLC = 50.37%` solo unitarias; `60.36%` = `405/671` líneas con `PI-01..20`) y complejidad ciclomática (`H-02`, `§7.2` de inspección). |
 | **Evidencia E2E Playwright** | `e2e/e2e-results.json` (`28.6 s`, Google Chrome headless) | Captura tiempos y aserciones reales de `PS-01..PS-10` confirmando `DEF-01, 19, 25, 27, 29, 30, 31`. |
-| **Pipeline Métricas & Excel** | `entregables_metricas/Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx` & `resumen_estadistico_2026-12-05.json` | Consolida 22 KPIs, Pareto (`122 pts / 7 módulos = 17.43`), Gráfico $p$, `PEARSON-E2 = 0.9193`, `TR-IA-E2 = 21.05%` (`8/38`) y `ITBED = 100.00%`. |
-| **Páginas Confluence (`SCRUM`)** | `3670018` (Índice), `3702785` (Anexo A), `3735553` (Anexo B), `3768321` (Anexo C), `3801089` (Anexo D), `3833857` (Anexo E) | Contenedores oficiales de publicación en Confluence vinculados a `SCRUM-39` y `SCRUM-40`. |
+| **Pipeline Métricas & Excel** | `entregables_metricas/Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx` & `resumen_estadistico_2026-12-05.json` | Consolida **`23` KPIs (`0` pendientes)**, **`TAPD = 43.53% (37/85)`**, Pareto (**`132 pts / 7 módulos → IDDP-C = 18.86`**; ref. 30 DEF PU: `122 pts / 7 = 17.43`), Gráfico $p$, `PEARSON-E2 = 0.9193`, `TR-IA-E2 = 21.05%` (`8/38`) e `ITBED = 100.00%`. |
+| **Páginas Confluence (`SCRUM`)** | `3670018` (Índice), `3702785` (Anexo A), `3735553` (Anexo B), `3768321` (Anexo C), `3801089` (Anexo D), `3833857` (Anexo E), **`4259841` (Anexo F)** | Contenedores oficiales de publicación en Confluence vinculados a `SCRUM-39`, `SCRUM-40` y `SCRUM-13, 34..36`. |
 
 ---
 
@@ -216,7 +216,7 @@ Durante la auditoría del Walkthrough y la consolidación bidireccional (`SCRUM-
 | **`BT-02`** | **5 criterios sin fallo dinámico ejecutable directo (`TF-03, TF-05, TF-08, RE-02, RE-04`):** Algunos criterios de inspección evalúan propiedades estáticas de código o procesos operativos de BD. | `SCRUM-85, 87, 90, 92, 94` (sin `LINKS` a `DEF-01..30`) | Trazabilidad completada vía Walkthrough (`WT-03, WT-14, WT-15, WT-29, WT-33`) y documentada explícitamente en los rechazos justificados `CP-RECH-04, 05, 06` (`Especificacion_Casuistica_ISO29119_Kalamo.md §3.3`). | **Cerrada con justificación** |
 | **`BT-03`** | **4 NC puramente editoriales/documentales de E1 sin reflejo en código (`NC-19, 30, 33` y 7 rechazadas):** | `#22, #33, #36` y `#12, 14, 21, 29, 30, 31, 35` | Las `7` rechazadas fueron cerradas como `not planned` en GitHub; las `3` documentales abiertas se mantienen trazadas a GitHub Issues para corrección en los documentos originales de E1. | **Controlada** |
 | **`BT-04`** | **Estado `Aprobado` sin transición saliente en `SCRUM-43..72`:** Los 30 defectos de PU figuran en estado `Aprobado` por bloqueo del workflow Team-Managed de Jira `SCRUM`. | `estado_linea_base_final.md:50`, `jira_scrum_dump.json` | Mitigado operativamente mediante la etiqueta `sin-remediar-linea-base` para JQL exacto de `TERN-G = 0.00%`; pendiente que el Líder General agregue transición global de reapertura en Jira UI. | **Mitigada / Pendiente Jira UI** |
-| **`BT-05`** | **Cobertura CI/CD parcial en Fase Dinámica:** `.github/workflows/sqa-unit-tests.yml` ejecuta las `55 PU`, pero las `20 PI` y `10 PS` se ejecutaron en entorno local controlado con PostgreSQL 16 Docker y Chrome. | `.github/workflows/sqa-unit-tests.yml`, `Informe_Integral_Pruebas_Dinamicas_Kalamo.md` | Documentado como observación de auditoría (`AUD-29119-03`) para que DevOp agregue un job opcional con servicio PostgreSQL 16 + Playwright en el próximo ciclo de regresión. | **Planificada (Ciclo 2)** |
+| **`BT-05`** | **Cobertura CI/CD parcial en Fase Dinámica (Resuelta en Run `#47735393833`):** `.github/workflows/sqa-unit-tests.yml` inicialmente ejecutaba solo `55 PU` mientras `20 PI` y `10 PS` corrían localmente. | `.github/workflows/sqa-unit-tests.yml`, **Run `#47735393833`** (`5/5` jobs, `2m 59s`) | Integrados los jobs paralelos de Integración PostgreSQL 16 (`50 PU + 20 PI + JaCoCo 60.36%`), `5 FE` Jest, `10 PS` Playwright Google Chrome headless, recálculo de `entregables_metricas/` (`23` KPIs), Adaptive Card Teams y GitHub Pages. (`AUD-29119-03` cerrada.) | **Cerrada (Run `#47735393833`)** |
 
 ---
 
@@ -227,4 +227,5 @@ Durante la auditoría del Walkthrough y la consolidación bidireccional (`SCRUM-
 | Versión | Fecha | Autor(a) / Rol | Descripción del Cambio |
 | :---: | :---: | :--- | :--- |
 | `1.0` | `2026-10-24` / `2026-12-05` | Naykarid Villegas / Equipo 11 | Registro base `NC-01..33` (`Kalamo_SQA_Fase_Estatica.xlsx`) y `Walkthrough.pdf` (`44` celdas). |
-| **`2.0`** | **`2026-12-06`** | **Naykarid Villegas (Escriba y Auditor)** | **Consolidación bidireccional completa: `NC-01..33 ↔ AF-01..RE-04 ↔ H-01..H-29 ↔ WT-01..WT-41 ↔ PU-01..PS-10 (85 casos) ↔ DEF-01..DEF-32 ↔ SCRUM-43..96 ↔ Evidencias CI/CD` + cierre de brecha `NC-09`/`DEF-07`.** |
+| `2.0` | `2026-12-06` | Naykarid Villegas (Escriba y Auditor) | Consolidación bidireccional completa: `NC-01..33 ↔ AF-01..RE-04 ↔ H-01..H-29 ↔ WT-01..WT-41 ↔ PU-01..PS-10 (85 casos) ↔ DEF-01..DEF-32 ↔ SCRUM-43..96 ↔ Evidencias CI/CD` + cierre de brecha `NC-09`/`DEF-07`. |
+| **`2.1`** | **`2026-12-06`** | **Naykarid Villegas (Escriba y Auditor)** | **Homologación pre-entrega: incorporación del Run `#47735393833` (`5/5` jobs en verde), `23` KPIs (`TAPD = 43.53%`, `IDDP-C = 18.86`), Anexo F (`4259841`) y cierre formal de `BT-05` (`AUD-29119-03`).** |

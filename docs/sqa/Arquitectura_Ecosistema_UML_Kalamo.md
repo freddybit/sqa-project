@@ -176,17 +176,17 @@ Visualiza cómo el ecosistema tecnológico no opera como un conjunto de herramie
 | **2. Dinámica** | `disenador-casuistica` | Analista y Tester | `share` / `branch` | Criterios `AF..RE`, ISO 29119-4 | `Especificacion_Casuistica_ISO29119_Kalamo.md` (`85` casos) |
 | **2. Dinámica** | `automatizador-pruebas` | Analista y Tester | `share` / `branch` | JUnit 5, Jest, Playwright, JaCoCo | `55` PU + `20` PI + `10` PS + CSVs JaCoCo + `Informe_Integral...md` |
 | **2. Dinámica** | `devops-cicd` | DevOp | `share` / `branch` | GitHub Actions, MCP, Chrome/Mermaid | `sqa-unit-tests.yml`, `teams-notify.yml`, UML PNG/SVG, Autoevaluación |
-| **3. Ecosistema** | `gestor-jira` | Líder General | `inherit` (API Jira) | REST API v3 / `twg` (`SCRUM`) | `92` ítems activos, `38` enlaces `Relates`, `53.5 h` Worklogs |
+| **3. Ecosistema** | `gestor-jira` | Líder General | `inherit` (API Jira) | REST API v3 / `twg` (`SCRUM`) | `92` ítems totales (`89` activos), `43` enlaces `Relates` criterios↔defectos (`89` totales), `53.5 h` Worklogs |
 | **3. Ecosistema** | `agente-metricas` | Líder de Métricas | `inherit` | `sqa-metrics-summary`, CSVs, Jira, JaCoCo | `23` KPIs, Excel Maestro, JSON, `5` PNGs, Dashboard HTML, Informe |
 | **3. Ecosistema** | `publicador-confluence` | Escriba-Auditor + DevOp | `inherit` (API Confluence) | REST API Confluence / `twg` | `PACS (3670018)` + Anexos `A–F` con adjuntos PNG verificados |
-| **3. Ecosistema** | `redactor-pacs` | Líder General | `share` / `branch` | Anexos Confluence, Métricas, UML | PACS Final IEEE 730 (`≤ 30` páginas) |
+| **3. Ecosistema** | `redactor-pacs` | Líder General | `share` / `branch` | Anexos Confluence, Métricas, UML | PACS Final IEEE 730 (`docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md` / `.pdf`, `≤ 30` páginas) |
 
 ### 5.2 Conectores MCP, REST APIs, CLIs y Seguridad de Credenciales
 
 | Integración / Conector | Protocolo / CLI | Destino Real Conectado | Operaciones Automatizadas | Controles de Seguridad |
 | :--- | :--- | :--- | :--- | :--- |
 | **GitHub** | MCP GitHub + `gh` CLI | `freddybit/sqa-project` & `freddybit/Sistema-Kalamo` | Lectura inmutable del SUT, issues `#4–#36`, PRs, GitHub Actions, GitHub Pages | `GITHUB_TOKEN` con permisos mínimos (`contents:read`, `pages:write`, `id-token:write`) y `secrets.SUT_TOKEN` |
-| **Atlassian Jira & Confluence** | MCP Atlassian / `twg` / REST v3 | `freddyfernandezat.atlassian.net` (`SCRUM`, `3670018`) | Sincronización de `96` tickets, `38` enlaces, `18` worklogs (`53.5 h`), publicación y adjuntos de Anexos `A–F` | Autenticación vía variable de entorno `$ATLASSIAN_API_TOKEN` nunca versionada ni impresa |
+| **Atlassian Jira & Confluence** | MCP Atlassian / `twg` / REST v3 | `freddyfernandezat.atlassian.net` (`SCRUM`, `3670018`) | Sincronización de `92` ítems (`89` activos), `43` enlaces `Relates` criterios↔defectos (`89` totales), `18` worklogs (`53.5 h`), publicación y adjuntos de Anexos `A–F` | Autenticación vía variable de entorno `$ATLASSIAN_API_TOKEN` nunca versionada ni impresa |
 | **Google Drive** | MCP Drive / `gdrive` CLI | Carpeta SQA `1nhqU1CIT6JW_ZdAqCBW9SZisIUVkO9-S` | Consulta de `Plantilla PAC v4.0`, Apéndices `1–3`, `proyecto final sqa 2026-2.docx` | Acceso solo lectura (`gdrive readonly`) para preservar línea base E1 |
 | **Microsoft Teams** | Webhook HTTPS (Adaptive Card 1.4) | Canal oficial Equipo 11 SQA | Notificación automática en cada corrida de CI con KPIs calculados y enlace al Dashboard en vivo | URL almacenada exclusivamente en `secrets.TEAMS_WEBHOOK_URL` |
 
@@ -194,11 +194,11 @@ Visualiza cómo el ecosistema tecnológico no opera como un conjunto de herramie
 
 ## 6. Arquitectura del Pipeline CI/CD en Tiempo Real (`.github/workflows/sqa-unit-tests.yml`)
 
-El pipeline automatiza la ejecución integral en cada `push`, `pull_request` o `workflow_dispatch`:
+El pipeline automatiza la ejecución integral en cada `push`, `pull_request` o `workflow_dispatch` (última corrida integral verificada: **Run `#47735393833`**, `2m 59s`, `5/5` jobs en verde):
 
 1. **`backend-unit-integration`:** Levanta servicio Docker `postgres:16-alpine` (`kalamodb`), clona `Sistema-Kalamo` en `./sut`, inyecta los `14` archivos de prueba Java (`service`, `validation`, `controller`, `integration`), ejecuta las `50` pruebas unitarias + `20` de integración con `jacoco-maven-plugin:0.8.12` vía CLI y sube Surefire XMLs y CSVs JaCoCo.
 2. **`frontend-unit`:** Clona `./sut`, inyecta `confiabilidad.test.js`, ejecuta `npm ci` y Jest `--coverage` (`5` PU + cobertura React) y sube `sqa-frontend-coverage`.
-3. **`system-e2e`:** Levanta `postgres:16-alpine`, compila y arranca Spring Boot (`:8080`) + build de producción React (`:3000`), ejecuta las `10` pruebas E2E (`PS-01..PS-10`) con Playwright + Chrome headless y sube `e2e-results.json`.
+3. **`system-e2e`:** Levanta `postgres:16-alpine`, compila y arranca Spring Boot (`:8080`) + build de producción React (`:3000`, `CI=false`), ejecuta las `10` pruebas E2E (`PS-01..PS-10`) con Playwright + Chrome headless y sube `e2e-results.json`.
 4. **`metrics-and-publish`:** Descarga los artefactos de los 3 jobs paralelos, ejecuta `scripts/sqa/generate_metrics.py` (Step Summary en GitHub), recalcula `entregables_metricas/` ejecutando `procesar_metricas_sqa.py` + `generar_dashboard_sqa.py`, empaqueta `_site/` (Dashboard HTML + PNGs + Excel + JSON + Diagramas UML) y envía la **Adaptive Card con KPIs reales** a Microsoft Teams.
 5. **`deploy-pages`:** Despliega `_site/` en **GitHub Pages** (`https://freddybit.github.io/sqa-project/`) mediante `actions/deploy-pages@v4`, habilitando monitoreo continuo en línea para el Líder General y el Líder de Métricas.
 
@@ -208,11 +208,11 @@ El pipeline automatiza la ejecución integral en cada `push`, `pull_request` o `
 
 | Proceso de Gestión SQA | Rol Responsable (Rúbrica) | Agentes & Conectores Articulados | Mecanismo Operativo en el Ecosistema | Evidencia Verificable |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. Planificación** | **Líder General** (*Freddy Fernández*) | `orquestador-sqa`, `disenador-casuistica`, `gdrive`, Jira `SCRUM` | Definición de objetivos SMART de Confiabilidad, alcance `85` pruebas ISO 29119 y sprint `Fase dinamica`. | `Plantilla PAC v4.0`, `Especificacion_Casuistica_ISO29119_Kalamo.md`, `SCRUM-8..42` |
+| **1. Planificación** | **Líder General** (*Freddy Fernández*) | `orquestador-sqa`, `disenador-casuistica`, `gdrive`, Jira `SCRUM` | Definición de objetivos SMART de Confiabilidad, alcance `85` pruebas ISO 29119 y sprint `Fase dinamica`. | `PACS_Final_Sistema_Kalamo_Equipo11.md`, `Especificacion_Casuistica_ISO29119_Kalamo.md`, `SCRUM-8..42` |
 | **2. Ejecución** | **Todos los 5 Roles** (*Equipo 11*) | `inspector-codigo`, `walkthrough-trazabilidad`, `automatizador-pruebas`, `devops-cicd`, `publicador-confluence`, `redactor-pacs` | Aplicación paralela de inspección/walkthrough, ejecución de `85` pruebas en 3 ambientes + JaCoCo, publicación en Confluence. | `Informe_Inspeccion_Codigo_Kalamo.md`, `Informe_Integral_Pruebas_Dinamicas_Kalamo.md`, Anexos `A–F` |
-| **3. Dirección** | **Líder General** (*Freddy Fernández*) | `orquestador-sqa`, `gestor-jira`, `redactor-pacs` | Coordinación DAG de fases, aislamiento de workspaces (`share`/`branch`), distribución de `92` tickets y `53.5 h` entre 5 roles. | `.agents/rules/orchestration-protocol.md`, `estado_linea_base_final.md` |
+| **3. Dirección** | **Líder General** (*Freddy Fernández*) | `orquestador-sqa`, `gestor-jira`, `redactor-pacs` | Coordinación DAG de fases, aislamiento de workspaces (`share`/`branch`), distribución de `89` tickets activos (`92` totales) y `53.5 h` entre 5 roles. | `.agents/rules/orchestration-protocol.md`, `estado_linea_base_final.md` |
 | **4. Monitoreo** | **Líder General** + **Líder de Métricas** (*Cristian Barrios*) | `agente-metricas`, `devops-cicd`, GitHub Pages, Microsoft Teams | Recálculo automático en CI/CD de los `23` KPIs, publicación en vivo en GitHub Pages, Pareto, Gráfico $p$, `PEARSON-E2 = 0.9193` y alertas Teams. | `https://freddybit.github.io/sqa-project/`, `Libro_Maestro...xlsx`, `Informe_Estadistico...md` |
-| **5. Control** | **Líder General** + **DevOp** (*Leonardo Chacón*) | `devops-cicd`, `gestor-jira`, `auditor-iso`, GitHub Actions | Inmutabilidad verificada del SUT (`0` cambios), cartas de control $p$ (`2σ/3σ`), tag `sin-remediar-linea-base`, saneamiento `DEF-07` (`SCRUM-49`), gates CI. | `.github/workflows/sqa-unit-tests.yml`, `Matriz_Trazabilidad...md` |
+| **5. Control** | **Líder General** + **DevOp** (*Leonardo Chacón*) | `devops-cicd`, `gestor-jira`, `auditor-iso`, GitHub Actions | Inmutabilidad verificada del SUT (`0` cambios), cartas de control $p$ (`2σ/3σ`), tag `sin-remediar-linea-base`, saneamiento `DEF-07` (`SCRUM-49`), gates CI (`#47735393833`). | `.github/workflows/sqa-unit-tests.yml`, `Matriz_Trazabilidad...md` |
 | **6. Evaluación** | **Escriba y Auditor** (*Naykarid Villegas*) | `auditor-iso`, `agente-metricas`, `devops-cicd` | Auditoría independiente ISO 29119/15289, control humano IA bajo ISO 25059/42001 (`TR-IA-E2 = 21.05%`), autoevaluación ISO 25010 y plan de mejora. | `Informe_Auditoria_ISO_y_IA_Kalamo.md`, `Autoevaluacion_Ecosistema_ISO25010_IA.md` |
 
 ---
@@ -221,3 +221,4 @@ El pipeline automatiza la ejecución integral en cada `push`, `pull_request` o `
 | Versión | Fecha | Responsable | Descripción |
 | :---: | :---: | :--- | :--- |
 | `1.0` | `2026-12-06` | Leonardo Enrique Chacón Agraz (`devops-cicd`) | Creación de arquitectura UML completa (Componentes/Despliegue, Secuencia, 6 Procesos SQA) con exportaciones PNG/SVG y trazabilidad ISO 42010/15289. |
+| `1.1` | `2026-12-06` | Leonardo Enrique Chacón Agraz (`devops-cicd`) | Homologación de inventario Jira (`92` totales / `89` activos, `43` enlaces `Relates` criterios↔defectos) y citación del Run integral `#47735393833`. |

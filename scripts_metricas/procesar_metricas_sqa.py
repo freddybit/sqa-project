@@ -1238,7 +1238,7 @@ def build_workbook(
     style_banner(ws_res, "A1:H1", f"RESUMEN EJECUTIVO — LÍDER DE MÉTRICAS SQA (SISTEMA KÁLAMO | {cutoff_timestamp})")
 
     meta_rows = [
-        ("Último Recálculo:", cutoff_timestamp, "Proyecto Jira Auditado:", "Equipo 11 SQA (SCRUM) — 96 ítems / 53.5 h"),
+        ("Último Recálculo:", cutoff_timestamp, "Proyecto Jira Auditado:", "Equipo 11 SQA (SCRUM) — 92 ítems (89 activos) / 53.5 h"),
         ("Característica ISO 25010:", "Confiabilidad (4 Subcaracterísticas)", "Veredicto Global SUT:", "NO CONFORME (Alto Riesgo de Confiabilidad)"),
         ("Gobernanza IA & Esfuerzo:", f"TR-IA-E2 = {tr_ia_data['tr_ia_e2_pct']:.2f}% (Verde) | PEARSON-E2 = {corr_stats['pearson_e2_r']:.4f} (Verde)", "Cobertura Backend JaCoCo:", f"CCLC-BACKEND = {jacoco_total['lines_pct']:.2f}% ({jacoco_total['lines_covered']}/{jacoco_total['lines_total']})"),
     ]
