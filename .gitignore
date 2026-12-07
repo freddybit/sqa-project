@@ -17,3 +17,8 @@ jest-results.json
 # Python cache
 __pycache__/
 *.py[cod]
+
+# Playwright E2E dependencies & transient artifacts
+e2e/node_modules/
+e2e/test-results/
+

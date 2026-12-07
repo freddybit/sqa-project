@@ -1,0 +1,647 @@
+{
+  "config": {
+    "argv": [
+      "/opt/nvm/versions/node/v22.23.5/bin/node",
+      "/home/antigravity/freddybit/sqa-project/e2e/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/antigravity/freddybit/sqa-project/e2e/playwright.config.js",
+    "rootDir": "/home/antigravity/freddybit/sqa-project/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/antigravity/freddybit/sqa-project/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/antigravity/freddybit/sqa-project/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/antigravity/freddybit/sqa-project/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/antigravity/freddybit/sqa-project/e2e/tests",
+        "snapshotDir": "/home/antigravity/freddybit/sqa-project/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://localhost:3000",
+          "headless": true,
+          "launchOptions": {
+            "executablePath": "/usr/bin/google-chrome",
+            "args": [
+              "--no-sandbox",
+              "--disable-setuid-sandbox"
+            ]
+          },
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          },
+          "screenshot": "only-on-failure",
+          "trace": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "e2e-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "kalamo.e2e.spec.js",
+      "file": "kalamo.e2e.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Pruebas de Sistema (E2E) ISO/IEC/IEEE 29119 — Sistema Kálamo (PS-01 a PS-10)",
+          "file": "kalamo.e2e.spec.js",
+          "line": 13,
+          "column": 6,
+          "specs": [
+            {
+              "title": "PS-01 | Login exitoso de bibliotecario, navegación al dashboard y cierre de sesión",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1243,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:00.354Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-c3fbdf9ffb4676b2c372",
+              "file": "kalamo.e2e.spec.js",
+              "line": 15,
+              "column": 3
+            },
+            {
+              "title": "PS-02 | Login rechazado por credenciales inválidas y rol sin privilegios de bibliotecario",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1368,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:01.994Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-8257bf1a3f52656cd597",
+              "file": "kalamo.e2e.spec.js",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "PS-03 | Flujo E2E completo de Autor: crear, listar, consultar detalle y eliminar",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1592,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:03.391Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-245848292c497cddafd6",
+              "file": "kalamo.e2e.spec.js",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "PS-04 | Flujo E2E completo de Editorial y Libro: crear, listar y eliminar",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2571,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:05.033Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-2ec572047b2f3f76625f",
+              "file": "kalamo.e2e.spec.js",
+              "line": 82,
+              "column": 3
+            },
+            {
+              "title": "PS-05 | Flujo E2E completo de Préstamo: registrar desde UI, listar y marcar como devuelto",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1767,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:07.644Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-1ede3851396b174caa6f",
+              "file": "kalamo.e2e.spec.js",
+              "line": 129,
+              "column": 3
+            },
+            {
+              "title": "PS-06 | Recuperabilidad UI tras HTTP 409 al eliminar libro con préstamo activo sin perder la vista (DEF-30 / RE-03)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3880,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Lista de Libros' })\nExpected: visible\nTimeout: 2500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Lista de Libros' }) with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Lista de Libros' })\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Lista de Libros' })\nExpected: visible\nTimeout: 2500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Lista de Libros' }) with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Lista de Libros' })\u001b[22m\n\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:192:74",
+                        "location": {
+                          "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                          "column": 74,
+                          "line": 192
+                        },
+                        "snippet": "  190 |\n  191 |     // Criterio RE-03: la lista y los controles deben seguir visibles para recuperarse sin recargar\n> 192 |     await expect(page.getByRole('heading', { name: 'Lista de Libros' })).toBeVisible({ timeout: 2500 });\n      |                                                                          ^\n  193 |   });\n  194 |\n  195 |   test('PS-07 | Doble clic rápido en Guardar de FormularioPrestamo debe evitar duplicación en BD (DEF-29 / TF-07)', async ({ page, request }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                            "column": 74,
+                            "line": 192
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('heading', { name: 'Lista de Libros' })\nExpected: visible\nTimeout: 2500ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('heading', { name: 'Lista de Libros' }) with timeout 2500ms\u001b[22m\n\u001b[2m  - waiting for getByRole('heading', { name: 'Lista de Libros' })\u001b[22m\n\n\n  190 |\n  191 |     // Criterio RE-03: la lista y los controles deben seguir visibles para recuperarse sin recargar\n> 192 |     await expect(page.getByRole('heading', { name: 'Lista de Libros' })).toBeVisible({ timeout: 2500 });\n      |                                                                          ^\n  193 |   });\n  194 |\n  195 |   test('PS-07 | Doble clic rápido en Guardar de FormularioPrestamo debe evitar duplicación en BD (DEF-29 / TF-07)', async ({ page, request }) => {\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:192:74"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:09.444Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-d7b4e-rder-la-vista-DEF-30-RE-03-/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-d7b4e-rder-la-vista-DEF-30-RE-03-/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                        "column": 74,
+                        "line": 192
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-6dc6eb2e3ff2396f608c",
+              "file": "kalamo.e2e.spec.js",
+              "line": 160,
+              "column": 3
+            },
+            {
+              "title": "PS-07 | Doble clic rápido en Guardar de FormularioPrestamo debe evitar duplicación en BD (DEF-29 / TF-07)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2772,
+                      "error": {
+                        "message": "Error: El botón Guardar debía deshabilitarse tras el primer clic (TF-07 / DEF-29)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: El botón Guardar debía deshabilitarse tras el primer clic (TF-07 / DEF-29)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:234:115",
+                        "location": {
+                          "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                          "column": 115,
+                          "line": 234
+                        },
+                        "snippet": "  232 |     const prestamosDeEsteLibro = prestamosActuales.filter((p) => p.libro && p.libro.id === libro.id);\n  233 |\n> 234 |     expect(disabledAfterFirstClick, 'El botón Guardar debía deshabilitarse tras el primer clic (TF-07 / DEF-29)').toBe(true);\n      |                                                                                                                   ^\n  235 |     expect(postCount, `Se enviaron ${postCount} peticiones POST /api/v1/prestamos en lugar de 1`).toBe(1);\n  236 |     expect(prestamosDeEsteLibro.length, `Se persistieron ${prestamosDeEsteLibro.length} préstamos duplicados para el libro ${libro.id}`).toBe(1);\n  237 |   });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                            "column": 115,
+                            "line": 234
+                          },
+                          "message": "Error: El botón Guardar debía deshabilitarse tras el primer clic (TF-07 / DEF-29)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  232 |     const prestamosDeEsteLibro = prestamosActuales.filter((p) => p.libro && p.libro.id === libro.id);\n  233 |\n> 234 |     expect(disabledAfterFirstClick, 'El botón Guardar debía deshabilitarse tras el primer clic (TF-07 / DEF-29)').toBe(true);\n      |                                                                                                                   ^\n  235 |     expect(postCount, `Se enviaron ${postCount} peticiones POST /api/v1/prestamos en lugar de 1`).toBe(1);\n  236 |     expect(prestamosDeEsteLibro.length, `Se persistieron ${prestamosDeEsteLibro.length} préstamos duplicados para el libro ${libro.id}`).toBe(1);\n  237 |   });\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:234:115"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:14.172Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-75d59-icación-en-BD-DEF-29-TF-07-/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-75d59-icación-en-BD-DEF-29-TF-07-/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                        "column": 115,
+                        "line": 234
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-510b1450e17a0cbab751",
+              "file": "kalamo.e2e.spec.js",
+              "line": 195,
+              "column": 3
+            },
+            {
+              "title": "PS-08 | Error de red en /autores dentro de FormularioLibro debe permitir carga parcial y botón Reintentar (DEF-19 / DI-01 / RE-03)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1225,
+                      "error": {
+                        "message": "Error: La falla de /autores abortó la carga de /editoriales (carga secuencial sin allSettled)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m1\u001b[39m\nReceived:   \u001b[31m1\u001b[39m",
+                        "stack": "Error: La falla de /autores abortó la carga de /editoriales (carga secuencial sin allSettled)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m1\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:251:120",
+                        "location": {
+                          "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                          "column": 120,
+                          "line": 251
+                        },
+                        "snippet": "  249 |     const retryButtonCount = await page.getByRole('button', { name: /reintentar/i }).count();\n  250 |\n> 251 |     expect(editorialOptions, 'La falla de /autores abortó la carga de /editoriales (carga secuencial sin allSettled)').toBeGreaterThan(1);\n      |                                                                                                                        ^\n  252 |     expect(retryButtonCount, 'FormularioLibro no ofrece botón de Reintentar tras fallo de red (RE-03)').toBeGreaterThan(0);\n  253 |   });\n  254 |"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                            "column": 120,
+                            "line": 251
+                          },
+                          "message": "Error: La falla de /autores abortó la carga de /editoriales (carga secuencial sin allSettled)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m1\u001b[39m\nReceived:   \u001b[31m1\u001b[39m\n\n  249 |     const retryButtonCount = await page.getByRole('button', { name: /reintentar/i }).count();\n  250 |\n> 251 |     expect(editorialOptions, 'La falla de /autores abortó la carga de /editoriales (carga secuencial sin allSettled)').toBeGreaterThan(1);\n      |                                                                                                                        ^\n  252 |     expect(retryButtonCount, 'FormularioLibro no ofrece botón de Reintentar tras fallo de red (RE-03)').toBeGreaterThan(0);\n  253 |   });\n  254 |\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:251:120"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:18.173Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-4beeb-ntentar-DEF-19-DI-01-RE-03-/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-4beeb-ntentar-DEF-19-DI-01-RE-03-/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                        "column": 120,
+                        "line": 251
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-ea89e33956a2081635ec",
+              "file": "kalamo.e2e.spec.js",
+              "line": 239,
+              "column": 3
+            },
+            {
+              "title": "PS-09 | Contrato de error HTTP 409 en FormularioUsuario al crear correo duplicado debe mostrar mensaje exacto del servidor (DEF-27 / TF-06)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4339,
+                      "error": {
+                        "message": "Error: FormularioUsuario lee err.response.data.message pero el backend envía \"mensaje\" (DEF-27 / TF-06)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('El correo ya está registrado')\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - FormularioUsuario lee err.response.data.message pero el backend envía \"mensaje\" (DEF-27 / TF-06) getByText('El correo ya está registrado') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByText('El correo ya está registrado')\u001b[22m\n",
+                        "stack": "Error: FormularioUsuario lee err.response.data.message pero el backend envía \"mensaje\" (DEF-27 / TF-06)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('El correo ya está registrado')\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - FormularioUsuario lee err.response.data.message pero el backend envía \"mensaje\" (DEF-27 / TF-06) getByText('El correo ya está registrado') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByText('El correo ya está registrado')\u001b[22m\n\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:270:7",
+                        "location": {
+                          "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                          "column": 7,
+                          "line": 270
+                        },
+                        "snippet": "  268 |       page.getByText('El correo ya está registrado'),\n  269 |       'FormularioUsuario lee err.response.data.message pero el backend envía \"mensaje\" (DEF-27 / TF-06)'\n> 270 |     ).toBeVisible({ timeout: 3000 });\n      |       ^\n  271 |   });\n  272 |\n  273 |   test('PS-10 | Error HTTP 500 al eliminar usuario con préstamos activos en ListaUsuarios no debe destruir la vista (DEF-25 / RE-03)', async ({ page, request }) => {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                            "column": 7,
+                            "line": 270
+                          },
+                          "message": "Error: FormularioUsuario lee err.response.data.message pero el backend envía \"mensaje\" (DEF-27 / TF-06)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('El correo ya está registrado')\nExpected: visible\nTimeout: 3000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - FormularioUsuario lee err.response.data.message pero el backend envía \"mensaje\" (DEF-27 / TF-06) getByText('El correo ya está registrado') with timeout 3000ms\u001b[22m\n\u001b[2m  - waiting for getByText('El correo ya está registrado')\u001b[22m\n\n\n  268 |       page.getByText('El correo ya está registrado'),\n  269 |       'FormularioUsuario lee err.response.data.message pero el backend envía \"mensaje\" (DEF-27 / TF-06)'\n> 270 |     ).toBeVisible({ timeout: 3000 });\n      |       ^\n  271 |   });\n  272 |\n  273 |   test('PS-10 | Error HTTP 500 al eliminar usuario con préstamos activos en ListaUsuarios no debe destruir la vista (DEF-25 / RE-03)', async ({ page, request }) => {\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:270:7"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:20.627Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-469ee--del-servidor-DEF-27-TF-06-/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-469ee--del-servidor-DEF-27-TF-06-/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                        "column": 7,
+                        "line": 270
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-054b85be02479fcdc38e",
+              "file": "kalamo.e2e.spec.js",
+              "line": 255,
+              "column": 3
+            },
+            {
+              "title": "PS-10 | Error HTTP 500 al eliminar usuario con préstamos activos en ListaUsuarios no debe destruir la vista (DEF-25 / RE-03)",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1609,
+                      "error": {
+                        "message": "Error: Backend debía responder 409 Conflict y respondió 302 (DEF-25)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m409\u001b[39m\nReceived: \u001b[31m302\u001b[39m",
+                        "stack": "Error: Backend debía responder 409 Conflict y respondió 302 (DEF-25)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m409\u001b[39m\nReceived: \u001b[31m302\u001b[39m\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:315:125",
+                        "location": {
+                          "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                          "column": 125,
+                          "line": 315
+                        },
+                        "snippet": "  313 |     ]);\n  314 |\n> 315 |     expect(deleteResponse.status(), `Backend debía responder 409 Conflict y respondió ${deleteResponse.status()} (DEF-25)`).toBe(409);\n      |                                                                                                                             ^\n  316 |     await expect(page.getByRole('heading', { name: 'Lista de Usuarios' }), 'ListaUsuarios destruyó toda la vista tras error (RE-03)').toBeVisible({ timeout: 2500 });\n  317 |   });\n  318 | });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                            "column": 125,
+                            "line": 315
+                          },
+                          "message": "Error: Backend debía responder 409 Conflict y respondió 302 (DEF-25)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m409\u001b[39m\nReceived: \u001b[31m302\u001b[39m\n\n  313 |     ]);\n  314 |\n> 315 |     expect(deleteResponse.status(), `Backend debía responder 409 Conflict y respondió ${deleteResponse.status()} (DEF-25)`).toBe(409);\n      |                                                                                                                             ^\n  316 |     await expect(page.getByRole('heading', { name: 'Lista de Usuarios' }), 'ListaUsuarios destruyó toda la vista tras error (RE-03)').toBeVisible({ timeout: 2500 });\n  317 |   });\n  318 | });\n    at /home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js:315:125"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-07T01:15:26.145Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-7d447-ruir-la-vista-DEF-25-RE-03-/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/home/antigravity/freddybit/sqa-project/e2e/test-results/kalamo.e2e-Pruebas-de-Sist-7d447-ruir-la-vista-DEF-25-RE-03-/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/home/antigravity/freddybit/sqa-project/e2e/tests/kalamo.e2e.spec.js",
+                        "column": 125,
+                        "line": 315
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b490b1f29ac5303e0989-18f841d1d9e80b6c47c6",
+              "file": "kalamo.e2e.spec.js",
+              "line": 273,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T01:14:59.617Z",
+    "duration": 28645.029000000002,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

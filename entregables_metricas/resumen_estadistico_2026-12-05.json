@@ -527,7 +527,7 @@
       "r": null,
       "status": "No calculable (Varianza de X = 0; esfuerzo constante 1.5 h por los 5 integrantes)"
     },
-    "pearson_e2_status": "Pendiente / En seguimiento (0s registrados en Worklogs de Jira SCRUM al corte 05/12/2026)",
+    "pearson_e2_status": "Calculado (53.5 h en Worklogs Jira SCRUM; r = 0.9193 — Verde)",
     "exploratory_suite_size_vs_defects": {
       "n_units": 8,
       "pearson_r": 0.6674,
@@ -540,7 +540,8 @@
       "pearson_p_value": 0.2021,
       "spearman_rho": -0.5574,
       "spearman_p_value": 0.1512
-    }
+    },
+    "pearson_e2_r": 0.9193
   },
   "generated_files": {
     "excel": "C:\\Users\\Asus\\Downloads\\sistema-kalamo-sqa-git\\entregables_metricas\\Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx",
@@ -549,5 +550,44 @@
       "pchart": "C:\\Users\\Asus\\Downloads\\sistema-kalamo-sqa-git\\entregables_metricas\\graficos\\grafico_p_confiabilidad_2026-12-05.png",
       "comparativa": "C:\\Users\\Asus\\Downloads\\sistema-kalamo-sqa-git\\entregables_metricas\\graficos\\comparativa_subcaracteristicas_2026-12-05.png"
     }
+  },
+  "dynamic_phase_update_2026_12_06": {
+    "total_dynamic_tests": 85,
+    "unit_tests": {
+      "total": 55,
+      "pass": 25,
+      "fail": 28,
+      "error": 2,
+      "pass_rate_pct": 45.45
+    },
+    "integration_tests": {
+      "total": 20,
+      "pass": 7,
+      "fail": 13,
+      "error": 0,
+      "pass_rate_pct": 35.0
+    },
+    "system_e2e_tests": {
+      "total": 10,
+      "pass": 5,
+      "fail": 5,
+      "error": 0,
+      "pass_rate_pct": 50.0
+    },
+    "global_pass_rate_pct": 43.53,
+    "total_confirmed_defects": 32,
+    "new_defects_jira": {
+      "DEF-31": "SCRUM-95",
+      "DEF-32": "SCRUM-96"
+    },
+    "cclc_backend_jacoco_unit_pct": 50.37,
+    "cclc_backend_jacoco_total_pct": 60.36,
+    "cclc_backend_lines_covered": 405,
+    "cclc_backend_lines_total": 671,
+    "tr_ia_e2_pct": 21.05,
+    "tr_ia_e2_rejected": 8,
+    "tr_ia_e2_evaluated": 38,
+    "pearson_e2_r": 0.9193,
+    "worklogs_total_hours": 53.5
   }
 }

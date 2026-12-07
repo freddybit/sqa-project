@@ -78,21 +78,21 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 ### 3.2 Analista de Pruebas y Tester — *Carlos Enrique Pinto Abreu*
 - [x] Suite automatizada de **55 pruebas unitarias** de Confiabilidad (`PU-01` a `PU-55`) en Ambientes A (44), B (6) y C (5).
 - [x] Informe técnico de línea base (`docs/sqa/evidencias/Informe_Resultados_Pruebas_Unitarias_Kalamo.md`) con `25 PASS` (`45.45%`) y `30` defectos confirmados (`DEF-01` a `DEF-30`, trazados a `SCRUM-43..72`).
-- [x] Tickets asignados (`22` ítems) y Worklogs registrados (`14.5 h`) en Jira `SCRUM`.
-- [ ] Diseñar y ejecutar **pruebas de integración** (API REST + BD) y **pruebas de sistema / E2E** (caja negra/gris, ISO/IEC/IEEE 29119) para completar el alcance dinámico.
+- [x] Tickets asignados (`22` ítems + `SCRUM-95`) y Worklogs registrados (`14.5 h`) en Jira `SCRUM`.
+- [x] Especificación formal ISO/IEC/IEEE 29119 (`docs/sqa/Especificacion_Casuistica_ISO29119_Kalamo.md` con bitácora `TR-IA-E2 = 21.05%`), **20 pruebas de integración** (`PI-01`–`PI-20` sobre PostgreSQL 16 real), **10 pruebas de sistema E2E** (`PS-01`–`PS-10` con Playwright + Chrome), cobertura **JaCoCo Backend (`CCLC = 60.36%`)** e informe integral (`docs/sqa/evidencias/Informe_Integral_Pruebas_Dinamicas_Kalamo.md`, nuevos defectos `DEF-31`/`DEF-32` registrados en `SCRUM-95`/`SCRUM-96`).
 
 ### 3.3 Escriba y Auditor — *Naykarid Villegas*
 - [x] Cierre documentado como `not planned` de las **7 NC rechazadas de Entrega 1** en GitHub Issues (`#12, #14, #21, #29, #30, #31, #35`) con trazabilidad a la sesión del `24/10/2026`.
 - [x] Instrumentos estáticos de Entrega 1 (`Kalamo_SQA_Fase_Estatica.xlsx`, Apéndice 1) y Entrega 2 (`docs/apendices/Walkthrough.pdf`, `docs/apendices/Instrumento de inspección de código — Confiabilidad (Sistema Kálamo).pdf`).
 - [x] Tickets asignados (`19` ítems) y Worklogs registrados (`9.5 h`) en Jira `SCRUM`.
-- [ ] Auditar la referencia `NC-09` en `DEF-07` (`SCRUM-49`) y consolidar el informe de auditoría ISO 29119 / ISO 15289 junto con la bitácora de revisión humana de Iteración 2 para calcular `TR-IA-E2`.
+- [ ] Auditar la referencia `NC-09` en `DEF-07` (`SCRUM-49`) y consolidar el informe de auditoría ISO 29119 / ISO 15289 validando formalmente la bitácora `TR-IA-E2 = 21.05%` (`8/38`).
 - [ ] Publicar los anexos verificables en Confluence.
 
 ### 3.4 Líder de Métricas — *Cristian Alejandro Barrios Arnedo*
 - [x] Pipeline reproducible en Python (`scripts_metricas/procesar_metricas_sqa.py`, `generar_dashboard_sqa.py`) integrado en `main` y `develop`.
 - [x] Libro maestro Excel (`entregables_metricas/Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx`), informe estadístico (`Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md`), dashboard HTML y 5 gráficos PNG (Pareto, Gráfico $p$, Semáforo de 22 KPIs, Densidad, Subcaracterísticas).
 - [x] Tickets asignados (`12` ítems) y Worklogs registrados (`11.0 h`) en Jira `SCRUM`.
-- [ ] Actualizar en el libro Excel y dashboard el valor destrabado `PEARSON-E2 = 0.9193`, junto con `TR-IA-E2` y `CCLC` (Backend JaCoCo cuando se habilite).
+- [x] Actualizados en el libro Excel, JSON y dashboard HTML los valores reales destrabados: `PEARSON-E2 = 0.9193` (Verde), `TR-IA-E2 = 21.05%` (Verde) y `CCLC-BACKEND = 60.36%` (`405/671` líneas JaCoCo; `50.37%` unitarias).
 - [ ] Configurar el Dashboard SQA en vivo en Jira `SCRUM` (7 widgets JQL ajustando `KAL` → `SCRUM`).
 
 ### 3.5 DevOp — *Leonardo Enrique Chacón Agraz*
