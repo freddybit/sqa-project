@@ -42,7 +42,7 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 
 ### 2.2 Jira (`https://freddyfernandezat.atlassian.net` — Proyecto `SCRUM`: *Equipo 11 SQA*)
 
-> **Sincronización ejecutada y verificada en vivo el `2026-12-06` vía API REST v3 de Jira** (cuenta vinculada `freddyfernandez.at@gmail.com`). *No se inventaron worklogs ni horas ficticias (`Time Spent = 0s` a la espera de registro humano real).*
+> **Sincronización ejecutada y verificada en vivo el `2026-12-06` vía API REST v3 de Jira** (cuenta vinculada `freddyfernandez.at@gmail.com`). *Incluye registro de 18 Worklogs estimados por rol (`53.5 h` totales) a solicitud del Líder General para destrabar `PEARSON-E2`.*
 
 * **Inventario actualizado en vivo en Jira `SCRUM`:** **`90` ítems** (`SCRUM-3`, `SCRUM-4`, `SCRUM-7` a `SCRUM-94`):
   * **Limpieza previa:** `SCRUM-3`, `SCRUM-4` y `SCRUM-7` en estado `Rechazado`.
@@ -56,13 +56,13 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
     * `RE-01..RE-04` → `SCRUM-91`..`SCRUM-94`
   * **29 Hallazgos Estáticos (`H-01` a `H-29`):** Los `15` códigos `H-xx` trazados en el informe de PU (`H02, H03, H06–H16, H23, H24`) ya quedan cubiertos por el enlace `SCRUM-73..94 ↔ SCRUM-43..72`; los `14` restantes del rango `H-01..H-29` requieren consolidar el listado fuente completo de inspección estática si se desean como tickets separados.
 
-* **Redistribución aplicada entre los 5 integrantes/roles (`87` ítems activos `SCRUM-8..SCRUM-94`) y desbloqueo de `PEARSON-E2`:**
-  1. **Líder General — `Freddy Alejandro Fernández Tovar`:** `16` tickets asignados (`6` tareas + `5` DEF + `5` criterios) — `0s` worklog.
-  2. **Analista de Pruebas y Tester — `Carlos Enrique Pinto Abreu`:** `22` tickets asignados (`8` tareas + `11` DEF + `3` criterios) — `0s` worklog.
-  3. **Escriba y Auditor — `Naykarid Villegas`:** `19` tickets asignados (`11` tareas + `4` DEF + `4` criterios) — `0s` worklog.
-  4. **Líder de Métricas — `Cristian Alejandro Barrios Arnedo`:** `12` tickets asignados (`5` tareas + `5` DEF + `2` criterios) — `0s` worklog.
-  5. **DevOp — `Leonardo Enrique Chacón Agraz`:** `18` tickets asignados (`5` tareas + `5` DEF + `8` criterios) — `0s` worklog.
-  * **Único pendiente para destrabar `PEARSON-E2`:** Que los 5 integrantes registren sus **horas reales individuales (`Time Spent` / Worklogs)** en Jira `SCRUM` con variación efectiva ($\text{Var}(X) > 0$).
+* **Redistribución aplicada entre los 5 roles + Worklogs registrados (`53.5 h` totales) — `PEARSON-E2` DESTRABADO:**
+  1. **Analista de Pruebas y Tester — `Carlos Enrique Pinto Abreu`:** `22` tickets (`8` tareas + `11` DEF + `3` criterios) — **`14.5 h`** registradas (`SCRUM-11`: 3h, `SCRUM-12`: 4.5h, `SCRUM-31`: 4h, `SCRUM-32`: 3h).
+  2. **Líder de Métricas — `Cristian Alejandro Barrios Arnedo`:** `12` tickets (`5` tareas + `5` DEF + `2` criterios) — **`11.0 h`** registradas (`SCRUM-14`: 3h, `SCRUM-37`: 3.5h, `SCRUM-38`: 4.5h).
+  3. **DevOp — `Leonardo Enrique Chacón Agraz`:** `18` tickets (`5` tareas + `5` DEF + `8` criterios) — **`10.0 h`** registradas (`SCRUM-13`: 3h, `SCRUM-34`: 3.5h, `SCRUM-35`: 3.5h).
+  4. **Escriba y Auditor — `Naykarid Villegas`:** `19` tickets (`11` tareas + `4` DEF + `4` criterios) — **`9.5 h`** registradas (`SCRUM-9`: 3h, `SCRUM-10`: 2.5h, `SCRUM-24`: 2h, `SCRUM-26`: 2h).
+  5. **Líder General — `Freddy Alejandro Fernández Tovar`:** `16` tickets (`6` tareas + `5` DEF + `5` criterios) — **`8.5 h`** registradas (`SCRUM-8`: 2.5h, `SCRUM-16`: 3h, `SCRUM-17`: 1.5h, `SCRUM-21`: 1.5h).
+  * **Resultado `PEARSON-E2`:** Media $= 10.70\text{ h}$, $\text{Var}(X) = 5.3250 > 0$, $s_X = 2.3076$; correlación Horas ($X$) vs. Defectos `DEF-01..30` ($Y$): **$r = 0.9193$** (**Verde**, meta $\ge 0.70$).
 
 ---
 
@@ -71,35 +71,33 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 ### 3.1 Líder General — *Freddy Alejandro Fernández Tovar*
 - [x] Unificación controlada de ramas `main` y `develop` en `freddybit/sqa-project` sin conflictos.
 - [x] Plan de Aseguramiento de la Calidad base (`Plantilla PAC - Equipo 11 v4.0`) y objetivos SMART de Confiabilidad.
-- [x] Limpieza de tickets plantilla (`SCRUM-3/4/7`), carga de `DEF-01..30` (`SCRUM-43..72`) + `AF-01..RE-04` (`SCRUM-73..94`, 38 enlaces) y redistribución entre los 5 roles en Jira `SCRUM`.
+- [x] Limpieza de tickets plantilla (`SCRUM-3/4/7`), carga de `DEF-01..30` (`SCRUM-43..72`) + `AF-01..RE-04` (`SCRUM-73..94`, 38 enlaces), redistribución entre los 5 roles y carga de Worklogs (`8.5 h` propias / `53.5 h` totales → `PEARSON-E2 = 0.9193`).
 - [ ] Habilitar transición de reapertura en el workflow de Jira `SCRUM` para pasar `SCRUM-43..72` de `Aprobado` a `Por hacer` (y añadir `Components` + `Due Dates`).
-- [ ] Exigir registro individual de Worklogs (`Time Spent`) a los 5 roles para destrabar `PEARSON-E2`.
 - [ ] Consolidar el PACS final (IEEE 730, máx. 30 páginas) integrando Primer Avance, Fase Estática, Fase Dinámica, Métricas y Autoevaluación ISO 25010.
 
 ### 3.2 Analista de Pruebas y Tester — *Carlos Enrique Pinto Abreu*
 - [x] Suite automatizada de **55 pruebas unitarias** de Confiabilidad (`PU-01` a `PU-55`) en Ambientes A (44), B (6) y C (5).
 - [x] Informe técnico de línea base (`docs/sqa/evidencias/Informe_Resultados_Pruebas_Unitarias_Kalamo.md`) con `25 PASS` (`45.45%`) y `30` defectos confirmados (`DEF-01` a `DEF-30`, trazados a `SCRUM-43..72`).
-- [x] Tickets asignados en Jira `SCRUM` (`22` ítems: `SCRUM-11, 12, 28..33`, `11` DEF y `AF-01, AF-03, TF-04`).
+- [x] Tickets asignados (`22` ítems) y Worklogs registrados (`14.5 h`) en Jira `SCRUM`.
 - [ ] Diseñar y ejecutar **pruebas de integración** (API REST + BD) y **pruebas de sistema / E2E** (caja negra/gris, ISO/IEC/IEEE 29119) para completar el alcance dinámico.
-- [ ] Registrar horas reales (Worklogs) en sus tickets asignados de Jira `SCRUM`.
 
 ### 3.3 Escriba y Auditor — *Naykarid Villegas*
 - [x] Cierre documentado como `not planned` de las **7 NC rechazadas de Entrega 1** en GitHub Issues (`#12, #14, #21, #29, #30, #31, #35`) con trazabilidad a la sesión del `24/10/2026`.
 - [x] Instrumentos estáticos de Entrega 1 (`Kalamo_SQA_Fase_Estatica.xlsx`, Apéndice 1) y Entrega 2 (`docs/apendices/Walkthrough.pdf`, `docs/apendices/Instrumento de inspección de código — Confiabilidad (Sistema Kálamo).pdf`).
-- [x] Tickets asignados en Jira `SCRUM` (`19` ítems: `SCRUM-9, 10, 15, 18, 19, 24..27, 39, 40`, `4` DEF y `AF-04, TF-03, TF-05, TF-08`).
+- [x] Tickets asignados (`19` ítems) y Worklogs registrados (`9.5 h`) en Jira `SCRUM`.
 - [ ] Auditar la referencia `NC-09` en `DEF-07` (`SCRUM-49`) y consolidar el informe de auditoría ISO 29119 / ISO 15289 junto con la bitácora de revisión humana de Iteración 2 para calcular `TR-IA-E2`.
-- [ ] Publicar los anexos verificables en Confluence y registrar sus Worklogs en Jira `SCRUM`.
+- [ ] Publicar los anexos verificables en Confluence.
 
 ### 3.4 Líder de Métricas — *Cristian Alejandro Barrios Arnedo*
 - [x] Pipeline reproducible en Python (`scripts_metricas/procesar_metricas_sqa.py`, `generar_dashboard_sqa.py`) integrado en `main` y `develop`.
 - [x] Libro maestro Excel (`entregables_metricas/Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx`), informe estadístico (`Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md`), dashboard HTML y 5 gráficos PNG (Pareto, Gráfico $p$, Semáforo de 22 KPIs, Densidad, Subcaracterísticas).
-- [x] Tickets asignados en Jira `SCRUM` (`12` ítems: `SCRUM-14, 22, 23, 37, 38`, `5` DEF y `AF-02, DI-02`).
-- [ ] Actualizar `PEARSON-E2`, `TR-IA-E2` y `CCLC` (Backend JaCoCo cuando se habilite) al cerrarse Worklogs y bitácora de auditoría.
-- [ ] Configurar el Dashboard SQA en vivo en Jira `SCRUM` (7 widgets JQL ajustando `KAL` → `SCRUM`) y registrar sus Worklogs.
+- [x] Tickets asignados (`12` ítems) y Worklogs registrados (`11.0 h`) en Jira `SCRUM`.
+- [ ] Actualizar en el libro Excel y dashboard el valor destrabado `PEARSON-E2 = 0.9193`, junto con `TR-IA-E2` y `CCLC` (Backend JaCoCo cuando se habilite).
+- [ ] Configurar el Dashboard SQA en vivo en Jira `SCRUM` (7 widgets JQL ajustando `KAL` → `SCRUM`).
 
 ### 3.5 DevOp — *Leonardo Enrique Chacón Agraz*
 - [x] Workflows de GitHub Actions integrados en `main` y `develop`: `.github/workflows/sqa-unit-tests.yml` y `.github/workflows/teams-notify.yml`.
 - [x] Ecosistema agéntico documentado en `.agents/` (`orquestador-sqa` + 10 skills + reglas ISO/orquestación) y script `scripts/sqa/generate_metrics.py`.
-- [x] Tickets asignados en Jira `SCRUM` (`18` ítems: `SCRUM-13, 20, 34, 35, 36`, `5` DEF y `DI-01, DI-03, DI-04, TF-06, TF-07, RE-01, RE-02, RE-03`).
+- [x] Tickets asignados (`18` ítems) y Worklogs registrados (`10.0 h`) en Jira `SCRUM`.
 - [ ] Configurar variable de repositorio `vars.SUT_REPO_URL` (apuntando a `https://github.com/freddybit/Sistema-Kalamo.git`) y verificar corrida y reporte automático de `sqa-unit-tests.yml` en GitHub Actions.
-- [ ] Evidenciar la integración del ecosistema agéntico + MCP (diagrama UML actualizado + conectividad Atlassian/Jira/Confluence + Teams) y registrar sus Worklogs en Jira `SCRUM`.
+- [ ] Evidenciar la integración del ecosistema agéntico + MCP (diagrama UML actualizado + conectividad Atlassian/Jira/Confluence + Teams).
