@@ -40,22 +40,31 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 * **NC confirmadas de Entrega 1:** Permanecen **`26` issues abiertas (`OPEN`)** (`#4`–`#11`, `#13`, `#15`–`#20`, `#22`–`#28`, `#32`–`#34`, `#36`), todas sin responsable asignado (`assignees: []`).
 * **Hallazgos y defectos de Entrega 2 en GitHub:** `0` issues creados para `DEF-01`..`DEF-30`, `H-01`..`H-29` ni `AF-01`..`RE-04`.
 
-### 2.2 Jira (`https://freddyfernandezat.atlassian.net` — Proyecto `SCRUM`)
+### 2.2 Jira (`https://freddyfernandezat.atlassian.net` — Proyecto `SCRUM`: *Equipo 11 SQA*)
 
-> **Nota de conectividad en este entorno:** El CLI `twg` no está instalado en la VM y la consulta directa a la API REST de Jira con `$ATLASSIAN_API_TOKEN` devolvió `HTTP 401/403` (requiere el correo de cuenta Atlassian vinculado al token o sesión autenticada de `twg`). En cumplimiento de la regla de no inventar datos ni IDs, el estado de Jira se respalda en la auditoría verificada en vivo del `05/12/2026` documentada en `entregables_metricas/Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md`.
+> **Auditoría en vivo verificada el `2026-12-06` vía API REST v3 de Jira** (cuenta vinculada `freddyfernandez.at@gmail.com`). *Solo lectura — no se modificaron tickets en Jira.*
 
-* **Inventario actual en Jira `SCRUM`:** `38` ítems (`33 Por hacer`, `1 Generando`, `4 Aprobado`), `0` Bugs, `0` Componentes, `0` Due Dates y **`0s` registrados en Worklogs (`Time Spent`)**.
-* **Tickets faltantes por crear / importar:**
-  * **30 Defectos de Pruebas Unitarias (`DEF-01` a `DEF-30`):** `30/30` pendientes por crear como `Bug` en Jira `SCRUM` (`16` Críticos, `14` Mayores; distribución: `Préstamo: 7`, `Libro: 6`, `Usuario: 5`, `Frontend: 5`, `Autor: 3`, `Editorial: 2`, `Seguridad/Dashboard/Advice: 2`).
-    * *Anomalía previa a la importación:* `DEF-07` (`PU-29`) referencia `NC-09` en `Trazabilidad_E1`, pero `NC-09` fue rechazada en la sesión del `24/10/2026` (`#12`); el Escriba-Auditor debe corregir esa referencia antes de importar.
-  * **29 Hallazgos Estáticos (`H-01` a `H-29`) y 22 Criterios de Inspección (`AF-01` a `RE-04`):** `0/29` hallazgos `H-xx` y `0/22` criterios `AF-01..RE-04` creados como tickets individuales en `SCRUM`. En el informe de pruebas unitarias se encuentran trazados `15` códigos `H-xx` (`H02, H03, H06, H07, H08, H09, H10, H11, H12, H13, H14, H15, H16, H23, H24`) vinculados a `18/30` defectos `DEF-xx`; los `14` códigos restantes del rango `H-01..H-29` requieren consolidar el listado fuente completo de inspección estática antes de su carga en Jira.
-* **Limpieza y actualización de estado pendiente en Jira `SCRUM`:**
-  * Retirar/rechazar `3` tickets plantilla o huérfanos: `SCRUM-3` (`Tarea 3`), `SCRUM-4` (`Subtarea 2.1`, sin padre) y `SCRUM-7` (`SQA-999`, en sprint activo `Fase dinamica`).
-  * Transicionar `6` tareas de pruebas ya evidenciadas: `SCRUM-22`, `SCRUM-23`, `SCRUM-30`, `SCRUM-31`, `SCRUM-32`, `SCRUM-35`.
-  * Transicionar `3` tareas de métricas en progreso/completadas: `SCRUM-14`, `SCRUM-37`, `SCRUM-38`.
-* **Bloqueo de `PEARSON-E2` (Asignación a 5 roles + Worklogs):**
-  * Los `35` ítems operativos (`SCRUM-8` a `SCRUM-42`) figuran asignados en su totalidad a **1 solo integrante** y registran **`0s` de esfuerzo (`Time Spent`)**.
-  * **Acción para destrabar `PEARSON-E2`:** Redistribuir `SCRUM-8..SCRUM-42` (más los `DEF-01..30` y criterios/hallazgos a importar) entre los **5 integrantes/roles** y registrar **worklogs reales e individuales** con variación efectiva ($\text{Var}(X) > 0$) para evitar repetir la indeterminación matemática de `PEARSON-E1` ($X = 1.5\text{ h}$ constante).
+* **Inventario real en vivo en Jira `SCRUM`:** **`68` ítems** (`SCRUM-3`, `SCRUM-4`, `SCRUM-7` a `SCRUM-72`):
+  * **Por estado:** `65 Aprobado`, `3 Rechazado` (`SCRUM-3`, `SCRUM-4`, `SCRUM-7`).
+  * **Por tipo:** `30 Error`, `23 Subtask`, `14 Issue`, `1 Historia`.
+  * **Por asignado:** `66` asignados a **Freddy Alejandro Fernández Tovar**, `2` sin asignar (`SCRUM-3`, `SCRUM-4`) y **`0` asignados** a los otros 4 integrantes del equipo.
+  * **Worklogs (`Time Spent`), Componentes y Due Dates:** **`0s` de Time Spent en los 68 tickets**, `0` Componentes y `0` Due Dates.
+
+* **Estado verificado de defectos y hallazgos:**
+  * **30 Defectos de Pruebas Unitarias (`DEF-01` a `DEF-30`):** **YA CREADOS** en Jira como tipo `Error` en el rango **`SCRUM-43` a `SCRUM-72`** (`DEF-01` = `SCRUM-43`, …, `DEF-30` = `SCRUM-72`).
+    * **Alerta de estado:** Los 30 defectos (`SCRUM-43`..`SCRUM-72`) aparecen actualmente en estado **`Aprobado`**, a pesar de no estar corregidos en `Sistema-Kalamo` (en línea base continúan abiertos/activos). Mantenerlos en `Aprobado` distorsionaría `TERN-G` al consultar Jira por JQL; deben reflejar su estado real de defecto abierto (`Por hacer` / `En revisión`) hasta que exista remediación verificada.
+    * **Trazabilidad `DEF-07` (`SCRUM-49`):** Verificar y depurar cualquier referencia a `NC-09` (rechazada en E1, `#12`).
+  * **29 Hallazgos Estáticos (`H-01` a `H-29`) y 22 Criterios de Inspección (`AF-01` a `RE-04`):** **`0/29` hallazgos `H-xx` y `0/22` criterios `AF-01..RE-04` creados** como tickets individuales en Jira `SCRUM` (ni en GitHub Issues). En el informe de pruebas unitarias constan trazados `15` códigos `H-xx` (`H02, H03, H06, H07, H08, H09, H10, H11, H12, H13, H14, H15, H16, H23, H24`) sobre `18/30` defectos `DEF-xx`; los `14` restantes del rango `H-01..H-29` requieren consolidar el listado fuente de inspección estática antes de su carga.
+  * **Limpieza previa ya aplicada en Jira:** `SCRUM-3` (`Tarea 3`), `SCRUM-4` (`Subtarea 2.1`) y `SCRUM-7` (`SQA-999`) ya fueron transicionados a **`Rechazado`**.
+
+* **Bloqueo activo de `PEARSON-E2` (Asignación a los 5 roles + Worklogs):**
+  * Los **5 integrantes ya existen como usuarios asignables en Jira `SCRUM`**:
+    1. **Líder General:** `Freddy Alejandro Fernández Tovar` — `66` tickets asignados (`0s` worklog).
+    2. **Analista de Pruebas y Tester:** `Carlos Enrique Pinto Abreu` — `0` tickets asignados (`0s` worklog).
+    3. **Escriba y Auditor:** `Naykarid Villegas` — `0` tickets asignados (`0s` worklog).
+    4. **Líder de Métricas:** `Cristian Alejandro Barrios Arnedo` — `0` tickets asignados (`0s` worklog).
+    5. **DevOp:** `Leonardo Enrique Chacón Agraz` — `0` tickets asignados (`0s` worklog).
+  * **Acción para destrabar `PEARSON-E2`:** Redistribuir `SCRUM-8..SCRUM-42` (tareas/subtareas por rol) y `SCRUM-43..SCRUM-72` (defectos `DEF-01..30`) entre los **5 integrantes** y registrar **worklogs reales e individuales (`Time Spent`)** con variación efectiva ($\text{Var}(X) > 0$) para evitar repetir la indeterminación de `PEARSON-E1` ($X = 1.5\text{ h}$ constante).
 
 ---
 
@@ -64,31 +73,32 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 ### 3.1 Líder General — *Freddy Alejandro Fernández Tovar*
 - [x] Unificación controlada de ramas `main` y `develop` en `freddybit/sqa-project` sin conflictos.
 - [x] Plan de Aseguramiento de la Calidad base (`Plantilla PAC - Equipo 11 v4.0`) y objetivos SMART de Confiabilidad.
-- [ ] Aprobar y ejecutar la limpieza (`SCRUM-3/4/7`), actualización de estados y carga de `DEF-01..30` + `AF-01..RE-04` / `H-01..29` en Jira `SCRUM`.
-- [ ] Garantizar la redistribución de tickets a los 5 roles y el registro individual de Worklogs (`Time Spent`) para destrabar `PEARSON-E2`.
+- [x] Limpieza de tickets plantilla (`SCRUM-3`, `SCRUM-4`, `SCRUM-7` en `Rechazado`) y creación de `DEF-01..DEF-30` (`SCRUM-43`..`SCRUM-72`) en Jira `SCRUM`.
+- [ ] Corregir el estado de `SCRUM-43`..`SCRUM-72` (de `Aprobado` a estado abierto real), crear los tickets faltantes de `H-01..H-29` / `AF-01..RE-04` y añadir `Components` + `Due Dates`.
+- [ ] Redistribuir `SCRUM-8..SCRUM-72` entre los 5 integrantes y exigir registro individual de Worklogs (`Time Spent`) para destrabar `PEARSON-E2`.
 - [ ] Consolidar el PACS final (IEEE 730, máx. 30 páginas) integrando Primer Avance, Fase Estática, Fase Dinámica, Métricas y Autoevaluación ISO 25010.
 
-### 3.2 Analista de Pruebas y Tester — *Carlos Pinto*
+### 3.2 Analista de Pruebas y Tester — *Carlos Enrique Pinto Abreu*
 - [x] Suite automatizada de **55 pruebas unitarias** de Confiabilidad (`PU-01` a `PU-55`) en Ambientes A (44), B (6) y C (5).
-- [x] Informe técnico de línea base (`docs/sqa/evidencias/Informe_Resultados_Pruebas_Unitarias_Kalamo.md`) con `25 PASS` (`45.45%`) y `30` defectos confirmados (`DEF-01` a `DEF-30`).
+- [x] Informe técnico de línea base (`docs/sqa/evidencias/Informe_Resultados_Pruebas_Unitarias_Kalamo.md`) con `25 PASS` (`45.45%`) y `30` defectos confirmados (`DEF-01` a `DEF-30`, trazados a `SCRUM-43`..`SCRUM-72`).
 - [ ] Diseñar y ejecutar **pruebas de integración** (API REST + BD) y **pruebas de sistema / E2E** (caja negra/gris, ISO/IEC/IEEE 29119) para completar el alcance dinámico.
-- [ ] Registrar horas reales (Worklogs) en sus tickets asignados de Jira `SCRUM`.
+- [ ] Recibir asignación de sus tickets (`SCRUM-11, 12, 28..33` y defectos correspondientes) y registrar horas reales (Worklogs) en Jira `SCRUM`.
 
 ### 3.3 Escriba y Auditor — *Naykarid Villegas*
 - [x] Cierre documentado como `not planned` de las **7 NC rechazadas de Entrega 1** en GitHub Issues (`#12, #14, #21, #29, #30, #31, #35`) con trazabilidad a la sesión del `24/10/2026`.
 - [x] Instrumentos estáticos de Entrega 1 (`Kalamo_SQA_Fase_Estatica.xlsx`, Apéndice 1) y Entrega 2 (`docs/apendices/Walkthrough.pdf`, `docs/apendices/Instrumento de inspección de código — Confiabilidad (Sistema Kálamo).pdf`).
-- [ ] Corregir la inconsistencia de trazabilidad `NC-09` en `DEF-07` antes de importar defectos a Jira.
+- [ ] Auditar la referencia `NC-09` en `DEF-07` (`SCRUM-49`) y consolidar el listado completo `H-01..H-29` para su carga en Jira.
 - [ ] Consolidar el informe de auditoría ISO 29119 / ISO 15289 y cerrar la bitácora de revisión humana de Iteración 2 para calcular `TR-IA-E2`.
-- [ ] Publicar los anexos verificables en Confluence y registrar sus Worklogs en Jira `SCRUM`.
+- [ ] Publicar los anexos verificables en Confluence y registrar sus Worklogs en Jira `SCRUM` (`SCRUM-10, 15, 19, 26, 27, 39, 40`).
 
-### 3.4 Líder de Métricas — *Cristian Barrios*
+### 3.4 Líder de Métricas — *Cristian Alejandro Barrios Arnedo*
 - [x] Pipeline reproducible en Python (`scripts_metricas/procesar_metricas_sqa.py`, `generar_dashboard_sqa.py`) integrado en `main` y `develop`.
 - [x] Libro maestro Excel (`entregables_metricas/Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx`), informe estadístico (`Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md`), dashboard HTML y 5 gráficos PNG (Pareto, Gráfico $p$, Semáforo de 22 KPIs, Densidad, Subcaracterísticas).
 - [ ] Actualizar `PEARSON-E2`, `TR-IA-E2` y `CCLC` (Backend JaCoCo cuando se habilite) al cerrarse Worklogs y bitácora de auditoría.
-- [ ] Configurar el Dashboard SQA en vivo en Jira `SCRUM` (7 widgets JQL ajustando `KAL` → `SCRUM`) y registrar sus Worklogs.
+- [ ] Configurar el Dashboard SQA en vivo en Jira `SCRUM` (7 widgets JQL ajustando `KAL` → `SCRUM`) y registrar sus Worklogs (`SCRUM-14, 37, 38`).
 
-### 3.5 DevOp — *Leonardo Chacón*
+### 3.5 DevOp — *Leonardo Enrique Chacón Agraz*
 - [x] Workflows de GitHub Actions integrados en `main` y `develop`: `.github/workflows/sqa-unit-tests.yml` y `.github/workflows/teams-notify.yml`.
 - [x] Ecosistema agéntico documentado en `.agents/` (`orquestador-sqa` + 10 skills + reglas ISO/orquestación) y script `scripts/sqa/generate_metrics.py`.
-- [ ] Configurar variable de repositorio `vars.SUT_REPO_URL` (apuntando a `https://github.com/freddybit/Sistema-Kalamo.git`) y verificar corrida verde/reporte automático de `sqa-unit-tests.yml` en GitHub Actions.
-- [ ] Evidenciar la integración del ecosistema agéntico + MCP (diagrama UML actualizado + conectividad Atlassian/Jira/Confluence + Teams) y registrar sus Worklogs en Jira `SCRUM`.
+- [ ] Configurar variable de repositorio `vars.SUT_REPO_URL` (apuntando a `https://github.com/freddybit/Sistema-Kalamo.git`) y verificar corrida y reporte automático de `sqa-unit-tests.yml` en GitHub Actions.
+- [ ] Evidenciar la integración del ecosistema agéntico + MCP (diagrama UML actualizado + conectividad Atlassian/Jira/Confluence + Teams) y registrar sus Worklogs en Jira `SCRUM` (`SCRUM-13, 20, 34, 35, 36`).
