@@ -1,7 +1,7 @@
 # Informe de Auditoría Pre-Entrega y Cumplimiento de Rúbrica (30 / 30) — Equipo 11
 
-* **Fecha / Corte de Auditoría:** `2026-12-06 23:04 -04:00`
-* **Modo de Ejecución:** `PRE-PUSH (--allow-unpushed)`
+* **Fecha / Corte de Auditoría:** `2026-12-06 23:05 -04:00`
+* **Modo de Ejecución:** `ESTRICTO POST-PUSH (100% LIVE HTTP 200)`
 * **Proyecto / Equipo / Docente:** Sistema Kálamo (`commit 39a059c`) · **Equipo 11** · **Prof. Ernesto Suárez**
 * **Script Verificador:** [`scripts/sqa/audit_pre_entrega.py`](../../scripts/sqa/audit_pre_entrega.py)
 * **Veredicto Global Pre-Entrega:** **APROBADO — 30/30 LISTO PARA ENTREGA Y DEFENSA**
@@ -65,10 +65,10 @@
 | `PASS` | HTTP GET | `200 OK` | https://github.com/freddybit/sqa-project | — |
 | `PASS` | HTTP GET | `200 OK` | https://github.com/freddybit/sqa-project/actions | — |
 | `PASS` | HTTP GET | `200 OK` | https://github.com/freddybit/sqa-project/actions/runs/47735393833 | — |
-| `PASS` | HTTP GET | `LOCAL_PENDING_PUSH` | https://github.com/freddybit/sqa-project/blob/main/docs/sqa/Guia_Exposicion_60min_Equipo11.md | Archivo verificado localmente en docs/sqa/Guia_Exposicion_60min_Equipo11.md (pendiente de push) |
-| `PASS` | HTTP GET | `LOCAL_PENDING_PUSH` | https://github.com/freddybit/sqa-project/blob/main/docs/sqa/Informe_Auditoria_PreEntrega_Rubrica_30_30.md | Archivo verificado localmente en docs/sqa/Informe_Auditoria_PreEntrega_Rubrica_30_30.md (pendiente de push) |
-| `PASS` | HTTP GET | `LOCAL_PENDING_PUSH` | https://github.com/freddybit/sqa-project/blob/main/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md | Archivo verificado localmente en docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md (pendiente de push) |
-| `PASS` | HTTP GET | `LOCAL_PENDING_PUSH` | https://github.com/freddybit/sqa-project/blob/main/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.pdf | Archivo verificado localmente en docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.pdf (pendiente de push) |
+| `PASS` | HTTP GET | `200 OK` | https://github.com/freddybit/sqa-project/blob/main/docs/sqa/Guia_Exposicion_60min_Equipo11.md | — |
+| `PASS` | HTTP GET | `200 OK` | https://github.com/freddybit/sqa-project/blob/main/docs/sqa/Informe_Auditoria_PreEntrega_Rubrica_30_30.md | — |
+| `PASS` | HTTP GET | `200 OK` | https://github.com/freddybit/sqa-project/blob/main/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md | — |
+| `PASS` | HTTP GET | `200 OK` | https://github.com/freddybit/sqa-project/blob/main/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.pdf | — |
 | `PASS` | HTTP GET | `200 OK` | https://github.com/freddybit/sqa-project/issues | — |
 
 ---
