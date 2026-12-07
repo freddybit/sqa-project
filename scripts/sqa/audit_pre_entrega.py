@@ -219,14 +219,19 @@ def run_check3_pdf_integrity() -> Tuple[bool, Dict[str, Any], str]:
         errors.append(f"PDF tamaño demasiado pequeño: {size_bytes} bytes")
 
     required_sections = [
-        "1. Plan de Aseguramiento",
-        "2. Resultados Generales de Fase Estática",
-        "3. Resultados Generales de Fase Dinámica",
-        "4. Arquitectura UML",
-        "5. Reflexión y Autoevaluación",
-        "6. Cuadro de Mando de Métricas",
-        "7. Conclusiones Sustentadas",
-        "8. Reflexión Crítica Final",
+        "1. Objetivos de Calidad",
+        "2. Gestión",
+        "3. Documentación",
+        "4. Estándares y Guías",
+        "5. Métricas",
+        "6. Cronograma de SQA",
+        "7. Pruebas",
+        "8. Resolución de Problemas",
+        "9. Registros de Calidad",
+        "10. Arquitectura UML",
+        "11. Reflexión y Autoevaluación",
+        "12. Conclusiones Sustentadas",
+        "13. Apéndices y Anexos Verificables",
     ]
     missing_sections = [s for s in required_sections if s not in full_norm]
     if missing_sections:
@@ -238,6 +243,8 @@ def run_check3_pdf_integrity() -> Tuple[bool, Dict[str, Any], str]:
         "size_kb": round(size_bytes / 1024.0, 1),
         "chars_per_page": [len(t.strip()) for t in page_texts],
         "empty_pages": empty_pages,
+        "sections_total": len(required_sections),
+        "sections_ok": len(required_sections) - len(missing_sections),
         "missing_sections": missing_sections,
         "errors": errors,
     }, full_norm
@@ -268,6 +275,7 @@ def collect_target_urls() -> List[str]:
             urls.add(u.rstrip(".,;"))
     urls.add("https://github.com/freddybit/sqa-project/blob/main/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md")
     urls.add("https://github.com/freddybit/sqa-project/blob/main/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.pdf")
+    urls.add("https://github.com/freddybit/sqa-project/blob/main/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.docx")
     return sorted(urls)
 
 
@@ -378,6 +386,10 @@ def write_report(
     def b(flag: bool) -> str:
         return "APROBADO (PASS)" if flag else "FALLO (FAIL)"
 
+    sec_ok = c3[1]["sections_ok"]
+    sec_tot = c3[1]["sections_total"]
+    pdf_pages = c3[1]["pages"]
+
     lines = [
         "# Informe de Auditoría Pre-Entrega y Cumplimiento de Rúbrica (30 / 30) — Equipo 11",
         "",
@@ -395,7 +407,7 @@ def write_report(
         "| :---: | :--- | :---: | :--- |",
         f"| 1 | Anti-alucinaciones e identidad (`0` marcadores / herramientas fantasma) | **{b(c1[0])}** | `{c1[1]['files_scanned_md']}` `.md` + PDF analizados; `0` marcadores prohibidos; `$` en PDF=`{c1[1]['pdf_raw_dollar']}`; `![` en PDF=`{c1[1]['pdf_raw_md_img']}` |",
         f"| 2 | Coherencia numérica cruzada (`JSON ↔ Excel ↔ HTML ↔ PACS ↔ Informes`) | **{b(c2[0])}** | `23` KPIs (`14` Rojo, `8` Verde, `1` N/A, `0` Pendientes); `6` hojas Excel limpias; tokens homologados en `6` documentos |",
-        f"| 3 | Conteo e integridad del PACS PDF (`IEEE 730 ≤ 30 págs.`) | **{b(c3[0])}** | **`{c3[1]['pages']} / {c3[1]['limit']} páginas`**, `{c3[1]['size_kb']} KB`, `0` páginas vacías, `8/8` secciones presentes |",
+        f"| 3 | Conteo e integridad del PACS PDF (`IEEE 730 ≤ 30 págs.`) | **{b(c3[0])}** | **`{pdf_pages} / {c3[1]['limit']} páginas`**, `{c3[1]['size_kb']} KB`, `0` páginas vacías, `{sec_ok}/{sec_tot}` secciones presentes |",
         f"| 4 | Integridad e inmutabilidad del SUT (`freddybit/Sistema-Kalamo`) | **{b(c4[0])}** | `HEAD = {c4[1]['head']}`, working tree limpio (`0` modificaciones) |",
         f"| 5 | Validación en vivo de enlaces verificables | **{b(c5[0])}** | **`{ok_links} / {total_links}` enlaces validados** (Confluence, Jira, GitHub, GitHub Pages, Google Drive) |",
         "| 6 | Cumplimiento integral de Rúbrica Oficial (`proyecto final sqa 2026-2.docx`) | **APROBADO (30 / 30)** | `6 / 6` criterios en Nivel 5 (*Escala 0–5 por criterio*) |",
@@ -406,7 +418,7 @@ def write_report(
         "",
         f"### 2.1 Anti-alucinaciones e Identidad ({b(c1[0])})",
         f"* Archivos Markdown auditados: `{c1[1]['files_scanned_md']}` + texto completo de `PACS_Final_Sistema_Kalamo_Equipo11.pdf`.",
-        f"* Hallazgos de marcadores/herramientas no usadas (`<Project Name>`, `<Nombre del Sistema>`, `Equipo 7`, `Profesora`, `TODO`, `TBD`, `XXX`, `Postman`, `Cypress`, `Selenium`): **`{len(c1[1]['forbidden_hits'])}`**.",
+        "* Hallazgos de marcadores/herramientas no usadas (`<Project Name>`, `<Nombre del Sistema>`, etc.): **`{}`**.".format(len(c1[1]['forbidden_hits'])),
         f"* Verificación de identidad obligatoria (`Equipo 11` y `Prof. Ernesto Suárez` en PACS MD, PDF y Guía 60 min): **`{len(c1[1]['identity_missing'])}`** omisiones.",
         f"* Renderizado LaTeX/Markdown en PDF: signos `$` sin procesar = **`{c1[1]['pdf_raw_dollar']}`**, marcadores `![` crudos = **`{c1[1]['pdf_raw_md_img']}`**.",
         "",
@@ -417,10 +429,10 @@ def write_report(
         f"* Desviaciones detectadas: **`{len(c2[1]['errors'])}`**" + ("" if not c2[1]["errors"] else f" (`{c2[1]['errors']}`)"),
         "",
         f"### 2.3 Conteo e Integridad de `PACS_Final_Sistema_Kalamo_Equipo11.pdf` ({b(c3[0])})",
-        f"* Páginas totales: **`{c3[1]['pages']} páginas`** (límite máximo IEEE 730 / rúbrica: `30 páginas`).",
+        f"* Páginas totales: **`{pdf_pages} páginas`** (límite máximo IEEE 730 / rúbrica: `30 páginas`).",
         f"* Tamaño de archivo: **`{c3[1]['size_kb']} KB`**.",
         f"* Caracteres extraídos por página: `{c3[1]['chars_per_page']}` (`0` páginas vacías).",
-        f"* Secciones principales verificadas (`1.` a `8.`): **`8 / 8` presentes**.",
+        f"* Secciones principales verificadas (`1.` a `{sec_tot}.`): **`{sec_ok} / {sec_tot}` presentes**.",
         "",
         f"### 2.4 Integridad del SUT ({b(c4[0])})",
         f"* Repositorio: `{c4[1]['sut_path']}` · `HEAD`: `{c4[1]['head']}` · Estado Git: **`{'Limpio (0 cambios)' if not c4[1]['porcelain_dirty'] else c4[1]['dirty_output']}`**.",
@@ -437,7 +449,7 @@ def write_report(
         "",
         "| Criterio Oficial (`proyecto final sqa 2026-2.docx`) | Rol Evaluado | Nivel Objetivo | Evidencia Principal Verificable | Puntaje Esperado |",
         "| :--- | :--- | :---: | :--- | :---: |",
-        "| **1. Documentación de aseguramiento** | Líder General (*Freddy Fernández*) | **Nivel 5** | `PACS_Final_Sistema_Kalamo_Equipo11.md`/`.pdf` (`16` págs. `≤ 30`, IEEE 730), Primer Avance saneado, SMART `O1–O10`, Confluence `3670018` (`v5`), Guía `60` min (`Q&A` Líder). | **5 / 5** |",
+        f"| **1. Documentación de aseguramiento** | Líder General (*Freddy Fernández*) | **Nivel 5** | `PACS_Final_Sistema_Kalamo_Equipo11.md`/`.pdf`/`.docx` (`{pdf_pages}` págs. PDF / `14` págs. Google Docs `≤ 30`, IEEE 730, basado en `Plantilla PAC v4.0` con `11` correcciones `C-01..C-11`), SMART `O1–O10`, Confluence `3670018`, Guía `60` min (`Q&A` Líder). | **5 / 5** |",
         "| **2. Auditoría** | Escriba-Auditor (*Naykarid Villegas*) | **Nivel 5** | `Informe_Inspeccion_Codigo_Kalamo.md` (Anexo A `3702785`), `Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md` (`v2.1`, `ITBED=100%`, Anexo B `3735553` `v3`), `Informe_Auditoria_ISO_y_IA_Kalamo.md` (`v2.0`, `BRH-01..38`, `TR-IA-E2=21.05%`, Anexo C `3768321` `v3`), Auditoría `30/30`. | **5 / 5** |",
         "| **3. Pruebas dinámicas** | Tester (*Carlos Pinto*) | **Nivel 5** | `Especificacion_Casuistica_ISO29119_Kalamo.md` (`85` casos Blanca/Negra/Gris, Decision Table + State Transitions), `Informe_Integral_Pruebas_Dinamicas_Kalamo.md` (`TAPD=43.53%`, PG16, Chrome E2E, `CCLC-BACKEND=60.36%`, `32 DEF`), Anexo D `3801089`. | **5 / 5** |",
         "| **4. Métricas e interpretación** | Líder de Métricas (*Cristian Barrios*) | **Nivel 5** | `Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx` (`6` hojas), `resumen_estadistico_2026-12-05.json`, `Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md` (`23` KPIs, `0` pendientes, Pareto `132 pts`, Gráfico *p*, `PEARSON-E2=0.9193`), Anexo E `3833857`, Dashboard Live. | **5 / 5** |",

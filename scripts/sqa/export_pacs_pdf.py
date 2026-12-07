@@ -265,8 +265,8 @@ def resolve_images_and_captions(html_body: str, md_dir: Path) -> str:
 
     # First replace <p><img ...></p> + optional <p><em>Figura...</em></p>
     pattern_with_cap = re.compile(
-        r'<p>\s*(<img\s+[^>]+/?>)\s*</p>\s*(?:<p>\s*<em>([^<]+)</em>\s*</p>)?',
-        re.IGNORECASE,
+        r'<p>\s*(<img\s+[^>]+/?>)\s*</p>\s*(?:<p>\s*<em>(.*?)</em>\s*</p>)?',
+        re.IGNORECASE | re.DOTALL,
     )
 
     def _replace_block(match: re.Match[str]) -> str:
@@ -327,7 +327,7 @@ def build_html_document(md_text: str, md_dir: Path) -> str:
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>PACS Final — Sistema Kálamo (Equipo 11 SQA · UCAB 2026-2)</title>
+  <title>PACS Final v2.0 — Sistema Kálamo (Equipo 11 SQA · UCAB 2026-2)</title>
   <style>{CSS_TEMPLATE}</style>
 </head>
 <body>
@@ -385,7 +385,7 @@ def main() -> int:
         '<div style="width:100%;font-size:7pt;color:#64748b;padding:0 13mm;'
         'display:flex;justify-content:space-between;border-bottom:0.5px solid #cbd5e1;">'
         '<span>UCAB 2026-2 · Aseguramiento de la Calidad del Software · Equipo 11</span>'
-        '<span>PACS Final (IEEE Std 730-2014) — Sistema Kálamo</span>'
+        '<span>PACS Final v2.0 (IEEE Std 730-2014) — Sistema Kálamo</span>'
         '</div>'
     )
     footer_html = (

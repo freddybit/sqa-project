@@ -77,11 +77,13 @@ def build_pacs_root_v5_xhtml(stats: Dict[str, Any], pdf_pages: int) -> str:
 
     final_section = (
         "<h2>Entregable Principal Final y Defensa Oral (Equipo 11)</h2>"
-        "<table><thead><tr><th>Entregable Final</th><th>Alcance y Verificación</th><th>Enlace Directo (GitHub <code>main</code>)</th></tr></thead><tbody>"
-        f'<tr><td><strong>PACS Final (Markdown)</strong></td><td>Consolidado maestro IEEE Std 730-2014 (8 secciones, 23 KPIs, UML, ISO 25010/IA, Conclusiones y Anexos).</td>'
+        "<table><thead><tr><th>Entregable Final</th><th>Alcance y Verificación</th><th>Enlace Directo (GitHub <code>main</code> / Drive)</th></tr></thead><tbody>"
+        f'<tr><td><strong>PACS Final v2.0 (Markdown)</strong></td><td>Consolidado maestro IEEE Std 730-2014 basado en <code>Plantilla PAC - Equipo 11 v4.0</code> con 11 correcciones <code>C-01..C-11</code> (13 secciones, 23 KPIs, UML, ISO 25010/IA, Conclusiones y Anexos).</td>'
         f'<td><a href="{p.GITHUB_BLOB}/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md"><code>docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md</code></a></td></tr>'
-        f'<tr><td><strong>PACS Final (PDF Exportado)</strong></td><td><strong>{pdf_pages} páginas exactas (≤ 30 límite)</strong>, 0 páginas vacías, 0 marcadores, listo para entrega oficial.</td>'
-        f'<td><a href="{p.GITHUB_BLOB}/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.pdf"><code>docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.pdf</code></a></td></tr>'
+        f'<tr><td><strong>PACS Final v2.0 (PDF Exportado)</strong></td><td><strong>{pdf_pages} páginas exactas (≤ 30 límite)</strong>, 0 páginas vacías, 0 marcadores, listo para entrega oficial.</td>'
+        f'<td><a href="{p.GITHUB_BLOB}/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.pdf"><code>docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.pdf</code></a> · <a href="https://drive.google.com/file/d/19oIdmgkr4Ar6L8yqFEFoaWLjK9eekHRk/view?usp=sharing">PDF en Drive</a></td></tr>'
+        f'<tr><td><strong>PACS Final v2.0 (DOCX &amp; Google Docs)</strong></td><td>Reflejo oficial en Google Drive (<strong>14 páginas ≤ 30</strong>) preservando <code>Plantilla PAC v4.0</code> original como línea base.</td>'
+        f'<td><a href="{p.GITHUB_BLOB}/docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.docx"><code>docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.docx</code></a> · <a href="https://docs.google.com/document/d/1cJvVYwA4Exu16dOr4t9Gb7_Ix9IgNVUqWX4A_z6MIhQ/edit">Google Doc en Drive</a></td></tr>'
         f'<tr><td><strong>Guía de Exposición (60 min)</strong></td><td>Distribución cronometrada de 5 roles + guion demo en vivo (7 min) + Plan B + 35 preguntas difíciles del profesor.</td>'
         f'<td><a href="{p.GITHUB_BLOB}/docs/sqa/Guia_Exposicion_60min_Equipo11.md"><code>docs/sqa/Guia_Exposicion_60min_Equipo11.md</code></a></td></tr>'
         f'<tr><td><strong>Auditoría Pre-Entrega (30/30)</strong></td><td>Verificación automatizada anti-alucinaciones, coherencia numérica cruzada, validación de enlaces en vivo y rúbrica 30/30.</td>'
@@ -137,6 +139,11 @@ def main() -> int:
         action="store_true",
         help="Actualiza únicamente Anexo B (3735553 -> v3) sin modificar Raíz ni Anexo C",
     )
+    parser.add_argument(
+        "--root-only",
+        action="store_true",
+        help="Actualiza únicamente Raíz PACS (3670018) sin modificar Anexos A-F",
+    )
     args = parser.parse_args()
 
     token = os.environ.get("ATLASSIAN_API_TOKEN", "").strip()
@@ -159,6 +166,14 @@ def main() -> int:
             anexo_b_xhtml,
             message="Sincronización v2.1: Run #47735393833 (5/5 jobs), 23 KPIs (TAPD=43.53%, IDDP-C=18.86), Anexo F (4259841) y cierre BT-05",
         )
+    elif args.root_only:
+        pacs_root_xhtml = build_pacs_root_v5_xhtml(stats, pdf_pages)
+        client.update_page(
+            p.PAGE_PACS_ROOT,
+            "PACS — Sistema Kálamo (UCAB 2026-2)",
+            pacs_root_xhtml,
+            message="Actualización Raíz PACS Final v2.0 (13 secciones basadas en Plantilla PAC v4.0, C-01..C-11, DOCX y reflejo en Google Drive)",
+        )
     else:
         # 1. Actualizar Anexo C (3768321 -> v3)
         anexo_c_xhtml = build_anexo_c_xhtml()
@@ -169,13 +184,13 @@ def main() -> int:
             message="Sincronización v2.0: homologación 23 KPIs/92 ítems Jira, cierre AUD-15289-02/04 y AC-01/02/04/05, referencia Anexo F",
         )
 
-        # 2. Actualizar Raíz PACS (3670018 -> v5)
+        # 2. Actualizar Raíz PACS (3670018)
         pacs_root_xhtml = build_pacs_root_v5_xhtml(stats, pdf_pages)
         client.update_page(
             p.PAGE_PACS_ROOT,
             "PACS — Sistema Kálamo (UCAB 2026-2)",
             pacs_root_xhtml,
-            message="Actualización v5: enlaces PACS Final (MD/PDF), Guía Exposición 60 min, Auditoría 30/30 y cifras Jira homologadas (92/89/43 Relates)",
+            message="Actualización Raíz PACS Final v2.0 (13 secciones basadas en Plantilla PAC v4.0, C-01..C-11, DOCX y reflejo en Google Drive)",
         )
 
     # 3. Verificación de estado final de todas las páginas A-F + Raíz

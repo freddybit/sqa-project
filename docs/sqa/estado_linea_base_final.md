@@ -73,7 +73,7 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 - [x] Plan de Aseguramiento de la Calidad base (`Plantilla PAC - Equipo 11 v4.0`) y objetivos SMART de Confiabilidad.
 - [x] Limpieza de tickets plantilla (`SCRUM-3/4/7`), carga de `DEF-01..30` (`SCRUM-43..72`) + `AF-01..RE-04` (`SCRUM-73..94`, 38 enlaces iniciales + 5 hacia `SCRUM-95/96`), redistribución entre los 5 roles y carga de Worklogs (`8.5 h` propias / `53.5 h` totales → `PEARSON-E2 = 0.9193`).
 - [ ] Habilitar transición de reapertura en el workflow de Jira `SCRUM` para pasar `SCRUM-43..72` de `Aprobado` a `Por hacer` (y añadir `Components` + `Due Dates`).
-- [x] Consolidar el PACS final (IEEE 730, **`16` páginas ≤ 30**) en `docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md` / `.pdf` integrando Primer Avance, Fase Estática, Fase Dinámica, Arquitectura UML, Métricas, Autoevaluación ISO 25010/IA, `docs/sqa/Guia_Exposicion_60min_Equipo11.md` y `docs/sqa/Informe_Auditoria_PreEntrega_Rubrica_30_30.md`.
+- [x] Consolidar el PACS Final v2.0 (IEEE 730, **`18` páginas PDF / `14` páginas Google Docs ≤ 30**) basado en `Plantilla PAC - Equipo 11 v4.0` con 11 correcciones `C-01..C-11` en `docs/sqa/PACS_Final_Sistema_Kalamo_Equipo11.md` / `.pdf` / `.docx` y reflejado en Google Drive (`1cJvVYwA4Exu16dOr4t9Gb7_Ix9IgNVUqWX4A_z6MIhQ`), más `docs/sqa/Guia_Exposicion_60min_Equipo11.md` y `docs/sqa/Informe_Auditoria_PreEntrega_Rubrica_30_30.md`.
 
 ### 3.2 Analista de Pruebas y Tester — *Carlos Enrique Pinto Abreu*
 - [x] Suite automatizada de **55 pruebas unitarias** de Confiabilidad (`PU-01` a `PU-55`) en Ambientes A (44), B (6) y C (5).
