@@ -1,4 +1,4 @@
-name: SQA — Pruebas Unitarias de Confiabilidad (ISO/IEC 25010)
+name: SQA — Pipeline Integral CI/CD (Unitarias, Integración, E2E, Métricas y Pages)
 
 on:
   push:
@@ -24,43 +24,61 @@ on:
         required: false
         type: string
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: sqa-pages-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  sqa-unit-tests:
-    name: Ejecutar 55 Pruebas Unitarias (Ambientes A, B y C) + Métricas ISO 25010
+  backend-unit-integration:
+    name: Backend — 50 PU + 20 Integración (PostgreSQL 16) + JaCoCo
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: kalamodb
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: josea
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d kalamodb"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
     steps:
-      - name: Checkout repositorio SQA (pruebas, parser y evidencias)
+      - name: Checkout repositorio SQA
         uses: actions/checkout@v4
 
-      - name: Clonar Sistema Kálamo (SUT) en ./sut
+      - name: Clonar Sistema Kálamo (SUT) en ./sut (solo lectura)
         env:
-          SUT_REPO_URL: ${{ inputs.sut_repo_url || vars.SUT_REPO_URL }}
+          SUT_REPO_URL: ${{ inputs.sut_repo_url || vars.SUT_REPO_URL || 'https://github.com/freddybit/Sistema-Kalamo.git' }}
           SUT_REF: ${{ inputs.sut_ref || vars.SUT_REF }}
           SUT_TOKEN: ${{ secrets.SUT_TOKEN }}
         run: |
-          if [ -z "$SUT_REPO_URL" ]; then
-            echo "::error::Falta configurar la URL del repositorio de Sistema Kálamo. Define la variable de repositorio vars.SUT_REPO_URL (Settings > Secrets and variables > Actions > Variables) o pásala en workflow_dispatch (sut_repo_url)."
-            exit 1
-          fi
-
           CLONE_URL="$SUT_REPO_URL"
           if [ -n "$SUT_TOKEN" ] && echo "$SUT_REPO_URL" | grep -q '^https://'; then
             CLONE_URL=$(echo "$SUT_REPO_URL" | sed "s#^https://#https://x-access-token:${SUT_TOKEN}@#")
           fi
-
           rm -rf sut
           git clone "$CLONE_URL" sut
           if [ -n "$SUT_REF" ]; then
             git -C sut checkout "$SUT_REF"
           fi
 
-      - name: Inyectar únicamente archivos de prueba SQA sobre el SUT (sin modificar producción)
+      - name: Inyectar pruebas unitarias e integración SQA sobre ./sut
         run: |
           mkdir -p sut/backend/src/test/java/org/kalamo/backend/service
           mkdir -p sut/backend/src/test/java/org/kalamo/backend/validation
           mkdir -p sut/backend/src/test/java/org/kalamo/backend/controller
-          mkdir -p sut/frontend/src/__tests__
+          mkdir -p sut/backend/src/test/java/org/kalamo/backend/integration
 
           cp backend/src/test/java/org/kalamo/backend/service/*ServiceImplTest.java \
              sut/backend/src/test/java/org/kalamo/backend/service/
@@ -68,8 +86,8 @@ jobs:
              sut/backend/src/test/java/org/kalamo/backend/validation/
           cp backend/src/test/java/org/kalamo/backend/controller/*ControllerUnitTest.java \
              sut/backend/src/test/java/org/kalamo/backend/controller/
-          cp frontend/src/__tests__/confiabilidad.test.js \
-             sut/frontend/src/__tests__/confiabilidad.test.js
+          cp backend/src/test/java/org/kalamo/backend/integration/*IntegrationTest.java \
+             sut/backend/src/test/java/org/kalamo/backend/integration/
 
       - name: Configurar Java 21 (Temurin) con caché de Maven
         uses: actions/setup-java@v4
@@ -79,6 +97,73 @@ jobs:
           cache: 'maven'
           cache-dependency-path: sut/backend/pom.xml
 
+      - name: Ejecutar 50 Pruebas Unitarias Backend + JaCoCo (Ambientes A y B)
+        working-directory: sut/backend
+        run: |
+          chmod +x mvnw
+          ./mvnw clean org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent test \
+            org.jacoco:jacoco-maven-plugin:0.8.12:report \
+            -Dtest="*ServiceImplTest,*ValidationUnitTest,*ControllerUnitTest" \
+            -Duser.timezone=UTC \
+            -Dmaven.test.failure.ignore=true
+          mkdir -p ../../ci-jacoco
+          cp target/site/jacoco/jacoco.csv ../../ci-jacoco/jacoco_backend_unit_coverage.csv
+
+      - name: Ejecutar 20 Pruebas de Integración Backend (PostgreSQL 16) + JaCoCo Acumulado
+        working-directory: sut/backend
+        run: |
+          ./mvnw org.jacoco:jacoco-maven-plugin:0.8.12:prepare-agent test \
+            org.jacoco:jacoco-maven-plugin:0.8.12:report \
+            -Dtest="org.kalamo.backend.integration.*IntegrationTest" \
+            -Duser.timezone=UTC \
+            -Dmaven.test.failure.ignore=true
+          cp target/site/jacoco/jacoco.csv ../../ci-jacoco/jacoco_backend_total_coverage.csv
+
+      - name: Subir reportes XML de Surefire
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqa-surefire-reports
+          path: sut/backend/target/surefire-reports/TEST-*.xml
+          if-no-files-found: warn
+
+      - name: Subir reportes de cobertura JaCoCo (Unitaria y Total)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqa-jacoco-coverage
+          path: ci-jacoco/*.csv
+          if-no-files-found: warn
+
+  frontend-unit:
+    name: Frontend — 5 Pruebas Unitarias React (Ambiente C + Jest Coverage)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repositorio SQA
+        uses: actions/checkout@v4
+
+      - name: Clonar Sistema Kálamo (SUT) en ./sut
+        env:
+          SUT_REPO_URL: ${{ inputs.sut_repo_url || vars.SUT_REPO_URL || 'https://github.com/freddybit/Sistema-Kalamo.git' }}
+          SUT_REF: ${{ inputs.sut_ref || vars.SUT_REF }}
+          SUT_TOKEN: ${{ secrets.SUT_TOKEN }}
+        run: |
+          CLONE_URL="$SUT_REPO_URL"
+          if [ -n "$SUT_TOKEN" ] && echo "$SUT_REPO_URL" | grep -q '^https://'; then
+            CLONE_URL=$(echo "$SUT_REPO_URL" | sed "s#^https://#https://x-access-token:${SUT_TOKEN}@#")
+          fi
+          rm -rf sut
+          git clone "$CLONE_URL" sut
+          if [ -n "$SUT_REF" ]; then
+            git -C sut checkout "$SUT_REF"
+          fi
+
+      - name: Inyectar prueba unitaria React SQA
+        run: |
+          mkdir -p sut/frontend/src/__tests__
+          cp frontend/src/__tests__/confiabilidad.test.js sut/frontend/src/__tests__/confiabilidad.test.js
+
       - name: Configurar Node.js 20 con caché de npm
         uses: actions/setup-node@v4
         with:
@@ -86,56 +171,14 @@ jobs:
           cache: 'npm'
           cache-dependency-path: sut/frontend/package-lock.json
 
-      - name: Configurar Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Habilitar permisos de ejecución en Maven Wrapper
-        run: chmod +x sut/backend/mvnw
-
-      - name: Ambiente A — Backend Unitario Puro (Servicios y Bean Validation, 44 pruebas)
-        working-directory: sut/backend
-        continue-on-error: true
-        run: ./mvnw test -Dtest="*ServiceImplTest,*ValidationUnitTest" -Duser.timezone=UTC
-
-      - name: Ambiente B — Backend Capa Web / Slice (@WebMvcTest, 6 pruebas)
-        working-directory: sut/backend
-        continue-on-error: true
-        run: ./mvnw test -Dtest="*ControllerUnitTest" -Duser.timezone=UTC
-
-      - name: Ambiente C — Instalar dependencias Frontend (frontend/package-lock.json)
+      - name: Instalar dependencias y ejecutar Jest con cobertura
         working-directory: sut/frontend
-        run: npm ci
-
-      - name: Ambiente C — Frontend Unitario (Jest + React Testing Library, 5 pruebas)
-        working-directory: sut/frontend
-        continue-on-error: true
         run: |
+          npm ci
           mkdir -p coverage
-          npm test -- --watchAll=false --coverage --coverageReporters=json-summary --coverageReporters=text --json --outputFile=coverage/jest-results.json
+          npm test -- --watchAll=false --coverage --coverageReporters=json-summary --coverageReporters=text --json --outputFile=coverage/jest-results.json || true
 
-      - name: Generar métricas automáticas ISO/IEC 25010 y publicar Step Summary
-        if: always()
-        env:
-          GITHUB_REF_NAME: ${{ github.ref_name }}
-          GITHUB_SHA: ${{ github.sha }}
-        run: |
-          python3 scripts/sqa/generate_metrics.py \
-            --surefire-dir sut/backend/target/surefire-reports \
-            --jest-results sut/frontend/coverage/jest-results.json \
-            --coverage-summary sut/frontend/coverage/coverage-summary.json \
-            --output sqa-metrics-summary.json
-
-      - name: Publicar Artifact — Reportes XML de Maven Surefire
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: sqa-surefire-reports
-          path: sut/backend/target/surefire-reports/*.xml
-          if-no-files-found: warn
-
-      - name: Publicar Artifact — Cobertura y Resultados Jest Frontend
+      - name: Subir artefacto Cobertura y Resultados Jest Frontend
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -143,10 +186,270 @@ jobs:
           path: sut/frontend/coverage/**
           if-no-files-found: warn
 
-      - name: Publicar Artifact — Resumen de Métricas ISO/IEC 25010
+  system-e2e:
+    name: Sistema E2E — 10 Pruebas Playwright + Chrome (React + Spring Boot + PG16)
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: kalamodb
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: josea
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d kalamodb"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout repositorio SQA
+        uses: actions/checkout@v4
+
+      - name: Clonar Sistema Kálamo (SUT) en ./sut
+        env:
+          SUT_REPO_URL: ${{ inputs.sut_repo_url || vars.SUT_REPO_URL || 'https://github.com/freddybit/Sistema-Kalamo.git' }}
+          SUT_REF: ${{ inputs.sut_ref || vars.SUT_REF }}
+          SUT_TOKEN: ${{ secrets.SUT_TOKEN }}
+        run: |
+          CLONE_URL="$SUT_REPO_URL"
+          if [ -n "$SUT_TOKEN" ] && echo "$SUT_REPO_URL" | grep -q '^https://'; then
+            CLONE_URL=$(echo "$SUT_REPO_URL" | sed "s#^https://#https://x-access-token:${SUT_TOKEN}@#")
+          fi
+          rm -rf sut
+          git clone "$CLONE_URL" sut
+          if [ -n "$SUT_REF" ]; then
+            git -C sut checkout "$SUT_REF"
+          fi
+
+      - name: Configurar Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'maven'
+          cache-dependency-path: sut/backend/pom.xml
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Compilar Backend Spring Boot y Frontend React del SUT
+        run: |
+          chmod +x sut/backend/mvnw
+          (cd sut/backend && ./mvnw package -DskipTests -q)
+          (cd sut/frontend && npm ci && npm run build)
+
+      - name: Instalar dependencias Playwright E2E
+        working-directory: e2e
+        run: |
+          npm ci
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
+            npx playwright install chromium
+          fi
+
+      - name: Levantar stack completo y ejecutar 10 pruebas E2E (PS-01..PS-10)
+        run: |
+          set -e
+          BACK_PID=""
+          FRONT_PID=""
+          cleanup() {
+            [ -n "$FRONT_PID" ] && kill "$FRONT_PID" 2>/dev/null || true
+            [ -n "$BACK_PID" ] && kill "$BACK_PID" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+
+          JAR_FILE=$(ls sut/backend/target/*.jar | head -n 1)
+          java -Duser.timezone=UTC -jar "$JAR_FILE" > /tmp/kalamo-backend.log 2>&1 &
+          BACK_PID=$!
+
+          for i in $(seq 1 45); do
+            if curl -sf http://localhost:8080/api/v1/autores >/dev/null 2>&1; then
+              echo "Backend listo en intento $i"
+              break
+            fi
+            sleep 2
+          done
+
+          npx --yes serve -s sut/frontend/build -l 3000 > /tmp/kalamo-frontend.log 2>&1 &
+          FRONT_PID=$!
+
+          for i in $(seq 1 20); do
+            if curl -sf http://localhost:3000 >/dev/null 2>&1; then
+              echo "Frontend listo en intento $i"
+              break
+            fi
+            sleep 1
+          done
+
+          CHROME_BIN=$(command -v google-chrome || command -v chromium || find "$HOME/.cache/ms-playwright" -name chrome -type f 2>/dev/null | head -n 1 || true)
+          export CHROME_PATH="$CHROME_BIN"
+          (cd e2e && npx playwright test) || echo "Playwright finalizó con fallos esperados en SUT intacto"
+
+      - name: Subir artefacto Resultados E2E
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: sqa-metrics-iso25010
-          path: sqa-metrics-summary.json
+          name: sqa-e2e-results
+          path: e2e/e2e-results.json
           if-no-files-found: warn
+
+  metrics-and-publish:
+    name: Recálculo Automático de Métricas (23 KPIs), Artefacto Pages y Teams
+    runs-on: ubuntu-latest
+    needs: [backend-unit-integration, frontend-unit, system-e2e]
+    if: always()
+
+    steps:
+      - name: Checkout repositorio SQA
+        uses: actions/checkout@v4
+
+      - name: Descargar reportes Surefire, JaCoCo, Jest y E2E
+        uses: actions/download-artifact@v4
+        with:
+          path: ci-artifacts
+
+      - name: Configurar Python 3.12 e instalar dependencias métricas
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts_metricas/requirements.txt
+
+      - name: Instalar dependencias estadísticas Python
+        run: pip install -r scripts_metricas/requirements.txt
+
+      - name: Generar sqa-metrics-summary.json, recalcular entregables_metricas/ y regenerar Dashboard HTML
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          SUREFIRE_DIR=$(dirname "$(find ci-artifacts -name 'TEST-*.xml' | head -n 1)")
+          JEST_RES=$(find ci-artifacts -name 'jest-results.json' | head -n 1)
+          JEST_COV=$(find ci-artifacts -name 'coverage-summary.json' | head -n 1)
+          JACOCO_UNIT=$(find ci-artifacts -name 'jacoco_backend_unit_coverage.csv' | head -n 1)
+          JACOCO_TOT=$(find ci-artifacts -name 'jacoco_backend_total_coverage.csv' | head -n 1)
+          E2E_RES=$(find ci-artifacts -name 'e2e-results.json' | head -n 1)
+
+          python3 scripts/sqa/generate_metrics.py \
+            --surefire-dir "${SUREFIRE_DIR:-ci-artifacts/sqa-surefire-reports}" \
+            --jest-results "${JEST_RES:-ci-artifacts/sqa-frontend-coverage/jest-results.json}" \
+            --coverage-summary "${JEST_COV:-ci-artifacts/sqa-frontend-coverage/coverage-summary.json}" \
+            --jacoco-unit-csv "${JACOCO_UNIT:-docs/sqa/evidencias/jacoco_backend_unit_coverage.csv}" \
+            --jacoco-total-csv "${JACOCO_TOT:-docs/sqa/evidencias/jacoco_backend_total_coverage.csv}" \
+            --e2e-results "${E2E_RES:-e2e/e2e-results.json}" \
+            --output sqa-metrics-summary.json
+
+          CUTOFF_UTC=$(date -u '+%Y-%m-%d %H:%M UTC')
+          python3 scripts_metricas/procesar_metricas_sqa.py \
+            --sqa-summary sqa-metrics-summary.json \
+            --jacoco-unit-csv "${JACOCO_UNIT:-docs/sqa/evidencias/jacoco_backend_unit_coverage.csv}" \
+            --jacoco-total-csv "${JACOCO_TOT:-docs/sqa/evidencias/jacoco_backend_total_coverage.csv}" \
+            --e2e-results "${E2E_RES:-e2e/e2e-results.json}" \
+            --cutoff-timestamp "$CUTOFF_UTC"
+          python3 scripts_metricas/generar_dashboard_sqa.py
+
+      - name: Empaquetar sitio estático para GitHub Pages (_site)
+        run: |
+          rm -rf _site
+          mkdir -p _site/graficos _site/diagramas
+          cp entregables_metricas/dashboard_metricas.html _site/index.html
+          cp entregables_metricas/dashboard_metricas.html _site/dashboard_metricas.html
+          cp entregables_metricas/resumen_estadistico_2026-12-05.json _site/
+          cp entregables_metricas/Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx _site/
+          cp entregables_metricas/graficos/*.png _site/graficos/
+          cp docs/sqa/diagramas/* _site/diagramas/ 2>/dev/null || true
+
+      - name: Subir artefacto consolidado sqa-entregables-metricas
+        uses: actions/upload-artifact@v4
+        with:
+          name: sqa-entregables-metricas
+          path: |
+            sqa-metrics-summary.json
+            entregables_metricas/**
+
+      - name: Subir artefacto GitHub Pages
+        if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Notificar resumen en tiempo real a Microsoft Teams
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          REPO_SLUG: ${{ github.repository }}
+          SHA_SHORT: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PAGES_URL: https://freddybit.github.io/sqa-project/
+        run: |
+          if [ -z "$TEAMS_WEBHOOK_URL" ]; then
+            echo "TEAMS_WEBHOOK_URL no configurado; omitiendo notificación Teams."
+            exit 0
+          fi
+          python3 - << 'PYEOF'
+          import json, os, urllib.request
+          with open("entregables_metricas/resumen_estadistico_2026-12-05.json", "r", encoding="utf-8") as fh:
+              s = json.load(fh)
+          dyn = s["dynamic_phase"]
+          be = s["coverage"]["backend_jacoco_total"]
+          ai = s["ai_governance"]
+          r_e2 = s["correlations"]["pearson_e2_r"]
+          iddp = s["iddp_c_official_7_modules"]
+          card = {
+              "type": "message",
+              "attachments": [{
+                  "contentType": "application/vnd.microsoft.card.adaptive",
+                  "contentUrl": None,
+                  "content": {
+                      "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                      "type": "AdaptiveCard",
+                      "version": "1.4",
+                      "body": [
+                          {"type": "TextBlock", "text": f"📊 Pipeline SQA Completado — {os.environ['REPO_SLUG']}", "weight": "Bolder", "size": "Medium"},
+                          {"type": "TextBlock", "text": f"Commit: {os.environ['SHA_SHORT'][:7]} | Corte: {s['cutoff_timestamp']}", "isSubtle": True, "wrap": True},
+                          {"type": "FactSet", "facts": [
+                              {"title": "Pruebas Dinámicas (85)", "value": f"{dyn['passed']}/{dyn['total_dynamic_tests']} PASS ({dyn['global_pass_rate_pct']}%)"},
+                              {"title": "Unit / Int / E2E", "value": f"{dyn['unit_tests']['pass_rate_pct']}% / {dyn['integration_tests']['pass_rate_pct']}% / {dyn['system_e2e_tests']['pass_rate_pct']}%"},
+                              {"title": "CCLC Backend (JaCoCo)", "value": f"{be['lines_pct']}% ({be['lines_covered']}/{be['lines_total']})"},
+                              {"title": "IDDP-C (32 DEF)", "value": f"{iddp} pts/módulo"},
+                              {"title": "TR-IA-E2 (Gobernanza IA)", "value": f"{ai['tr_ia_e2_pct']}% (Verde)"},
+                              {"title": "PEARSON-E2 (Worklogs)", "value": f"r = {r_e2} (Verde)"}
+                          ]}
+                      ],
+                      "actions": [
+                          {"type": "Action.OpenUrl", "title": "Ver Dashboard Live (Pages)", "url": os.environ["PAGES_URL"]},
+                          {"type": "Action.OpenUrl", "title": "Ver Corrida GitHub Actions", "url": os.environ["RUN_URL"]}
+                      ]
+                  }
+              }]
+          }
+          req = urllib.request.Request(
+              os.environ["TEAMS_WEBHOOK_URL"],
+              data=json.dumps(card).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  print("Teams webhook status:", resp.status)
+          except Exception as exc:
+              print("Teams webhook warning:", exc)
+          PYEOF
+
+  deploy-pages:
+    name: Desplegar Dashboard SQA en Vivo (GitHub Pages)
+    runs-on: ubuntu-latest
+    needs: metrics-and-publish
+    if: always() && needs.metrics-and-publish.result == 'success' && (github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch')
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

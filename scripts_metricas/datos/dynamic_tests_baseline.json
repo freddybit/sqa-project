@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "normative_framework": ["ISO/IEC 25010", "IEEE 730", "ISO/IEC/IEEE 29119", "ISO/IEC/IEEE 15289"],
+    "sut": "freddybit/Sistema-Kalamo",
+    "sut_commit": "39a059c",
+    "captured_at": "2026-12-06T01:15:00Z"
+  },
+  "summary": {
+    "total": 55,
+    "passed": 25,
+    "failed": 28,
+    "errors": 2,
+    "skipped": 0,
+    "confirmed_defects": 30,
+    "pass_rate_pct": 45.45,
+    "defect_confirmation_rate_pct": 54.55
+  },
+  "integration_summary": {
+    "total": 20,
+    "passed": 7,
+    "failed": 13,
+    "errors": 0,
+    "skipped": 0,
+    "pass_rate_pct": 35.0
+  },
+  "system_e2e_summary": {
+    "total": 10,
+    "passed": 5,
+    "failed": 5,
+    "errors": 0,
+    "skipped": 0,
+    "pass_rate_pct": 50.0
+  },
+  "dynamic_summary": {
+    "total": 85,
+    "passed": 37,
+    "failed": 46,
+    "errors": 2,
+    "skipped": 0,
+    "pass_rate_pct": 43.53,
+    "defect_confirmation_rate_pct": 56.47,
+    "confirmed_defects": 32
+  },
+  "tolerance_pu": {
+    "passed": 10,
+    "total": 19,
+    "pass_rate_pct": 52.63
+  },
+  "frontend_coverage": {
+    "statements": {"total": 768, "covered": 159, "pct": 20.7},
+    "branches": {"total": 397, "covered": 38, "pct": 9.57},
+    "functions": {"total": 92, "covered": 13, "pct": 14.13},
+    "lines": {"total": 746, "covered": 154, "pct": 20.64}
+  }
+}

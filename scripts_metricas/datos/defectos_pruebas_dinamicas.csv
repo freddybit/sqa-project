@@ -1,0 +1,33 @@
+DEF_ID,Prueba_Asociada,Nivel_Origen,Ambiente,Components,Modulo_Oficial_7,Severidad,Subcaracteristica_ISO25010,Criterio_Inspeccion,Hallazgo_Inspeccion,Status,Jira_Key
+DEF-01,PU-04,Unitaria,Ambiente A,Préstamo,Préstamo,Crítica,Madurez,AF-03,H03,To Do,SCRUM-43
+DEF-02,PU-05,Unitaria,Ambiente A,Préstamo,Préstamo,Crítica,Madurez,AF-03,H03,To Do,SCRUM-44
+DEF-03,PU-06,Unitaria,Ambiente A,Préstamo,Préstamo,Crítica,Tolerancia a fallos,AF-03,H03,To Do,SCRUM-45
+DEF-04,PU-09,Unitaria,Ambiente A,Préstamo,Préstamo,Crítica,Recuperabilidad,AF-03,H03,To Do,SCRUM-46
+DEF-05,PU-17,Unitaria,Ambiente A,Libro,Libro,Crítica,Madurez,AF-02,H07,To Do,SCRUM-47
+DEF-06,PU-20,Unitaria,Ambiente A,Libro,Libro,Mayor,Tolerancia a fallos,TF-01,H13,To Do,SCRUM-48
+DEF-07,PU-29,Unitaria,Ambiente A,Usuario,Usuario,Mayor,Recuperabilidad,"AF-03, RE-01",H05,To Do,SCRUM-49
+DEF-08,PU-30,Unitaria,Ambiente A,Usuario,Usuario,Mayor,Madurez,AF-02,N/A,To Do,SCRUM-50
+DEF-09,PU-33,Unitaria,Ambiente A,Autor,Autor,Mayor,Tolerancia a fallos,"AF-02, TF-01",N/A,To Do,SCRUM-51
+DEF-10,PU-35,Unitaria,Ambiente A,Editorial,Editorial,Crítica,Madurez,AF-02,N/A,To Do,SCRUM-52
+DEF-11,PU-36,Unitaria,Ambiente A,Préstamo,Préstamo,Crítica,Madurez,AF-03,H03,To Do,SCRUM-53
+DEF-12,PU-37,Unitaria,Ambiente A,Libro,Libro,Crítica,Madurez,AF-02,H07,To Do,SCRUM-54
+DEF-13,PU-38,Unitaria,Ambiente A,Libro,Libro,Mayor,Madurez,AF-03,N/A,To Do,SCRUM-55
+DEF-14,PU-39,Unitaria,Ambiente A,Autor,Autor,Mayor,Madurez,AF-04,H16,To Do,SCRUM-56
+DEF-15,PU-40,Unitaria,Ambiente A,Usuario,Usuario,Mayor,Madurez,AF-04,H11,To Do,SCRUM-57
+DEF-16,PU-41,Unitaria,Ambiente B,Usuario,Usuario,Crítica,Madurez,AF-03,H23,To Do,SCRUM-58
+DEF-17,PU-42,Unitaria,Ambiente B,Usuario,Usuario,Crítica,Madurez,AF-06,H06,To Do,SCRUM-59
+DEF-18,PU-43,Unitaria,Ambiente C,Frontend,Frontend,Mayor,Disponibilidad,"DI-01, DI-04",N/A,To Do,SCRUM-60
+DEF-19,PU-44,Unitaria,Ambiente C,Frontend,Frontend,Mayor,Disponibilidad,"DI-01, RE-03",N/A,To Do,SCRUM-61
+DEF-20,PU-45,Unitaria,Ambiente B,Seguridad,Seguridad/Dashboard/Advice,Crítica,Disponibilidad,AF-05,H24,To Do,SCRUM-62
+DEF-21,PU-46,Unitaria,Ambiente B,Libro,Libro,Mayor,Disponibilidad,DI-02,H15,To Do,SCRUM-63
+DEF-22,PU-47,Unitaria,Ambiente A,Préstamo,Préstamo,Crítica,Tolerancia a fallos,"AF-02, AF-04",H11,To Do,SCRUM-64
+DEF-23,PU-48,Unitaria,Ambiente A,Autor,Autor,Mayor,Tolerancia a fallos,TF-01,"H10, H13",To Do,SCRUM-65
+DEF-24,PU-49,Unitaria,Ambiente A,Libro,Libro,Mayor,Tolerancia a fallos,TF-04,N/A,To Do,SCRUM-66
+DEF-25,PU-50,Unitaria,Ambiente B,GlobalExceptionHandler,Seguridad/Dashboard/Advice,Crítica,Tolerancia a fallos,"TF-01, TF-02, TF-06","H08, H09, H14",To Do,SCRUM-67
+DEF-26,PU-51,Unitaria,Ambiente B,Editorial,Editorial,Crítica,Tolerancia a fallos,AF-04,"H11, H12",To Do,SCRUM-68
+DEF-27,PU-52,Unitaria,Ambiente C,Frontend,Frontend,Crítica,Tolerancia a fallos,TF-06,N/A,To Do,SCRUM-69
+DEF-28,PU-53,Unitaria,Ambiente A,Préstamo,Préstamo,Crítica,Recuperabilidad,"RE-01, TF-04",N/A,To Do,SCRUM-70
+DEF-29,PU-54,Unitaria,Ambiente C,Frontend,Frontend,Mayor,Recuperabilidad,TF-07,N/A,To Do,SCRUM-71
+DEF-30,PU-55,Unitaria,Ambiente C,Frontend,Frontend,Mayor,Recuperabilidad,RE-03,N/A,To Do,SCRUM-72
+DEF-31,"PI-10, PI-12, PI-13, PI-19, PS-10",Integración/E2E,Integración + E2E,GlobalExceptionHandler,Seguridad/Dashboard/Advice,Crítica,Tolerancia a fallos,"TF-02, TF-06","H09, H22",To Do,SCRUM-95
+DEF-32,PI-20,Integración,Integración PostgreSQL,Seguridad,Seguridad/Dashboard/Advice,Crítica,Disponibilidad,DI-03,"H20, H22",To Do,SCRUM-96

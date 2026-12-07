@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Parser de métricas automáticas de Confiabilidad ISO/IEC 25010 para Sistema Kálamo.
 
-Lee reportes XML de Maven Surefire (Ambientes A y B) y resultados JSON/cobertura de Jest
-(Ambiente C), clasifica cada caso PU-01..PU-55 por capa arquitectónica y subcaracterística
-de Confiabilidad ISO/IEC 25010, genera `sqa-metrics-summary.json`, imprime resumen Markdown
-en consola y lo publica en `GITHUB_STEP_SUMMARY` cuando está disponible.
+Lee reportes XML de Maven Surefire (Unitarias Ambientes A/B e Integración PostgreSQL),
+resultados JSON/cobertura de Jest (Ambiente C), reportes CSV de JaCoCo (Unitario y Total)
+y resultados JSON de Playwright E2E (Sistema PS-01..PS-10).
+
+Genera `sqa-metrics-summary.json`, imprime resumen Markdown en consola y lo publica en
+`GITHUB_STEP_SUMMARY` cuando está disponible.
 
 Usa exclusivamente la librería estándar de Python 3.
 """
@@ -12,6 +14,7 @@ Usa exclusivamente la librería estándar de Python 3.
 from __future__ import annotations
 
 import argparse
+import csv
 import datetime
 import glob
 import json
@@ -108,6 +111,42 @@ for _n in [2, 3, 6, 8, 10, 11, 13, 15, 18, 19, 20, 28, 33, 47, 48, 49, 50, 51, 5
 for _n in [9, 12, 29, 53, 54, 55]:
     SUBCHAR_MAP[f"PU-{_n:02d}"] = "Recuperabilidad"
 
+PI_SUBCHAR_MAP: Dict[str, str] = {
+    "PI-01": "Madurez / Ausencia de fallos",
+    "PI-02": "Madurez / Ausencia de fallos",
+    "PI-03": "Tolerancia a fallos",
+    "PI-04": "Madurez / Ausencia de fallos",
+    "PI-05": "Recuperabilidad",
+    "PI-06": "Tolerancia a fallos",
+    "PI-07": "Madurez / Ausencia de fallos",
+    "PI-08": "Tolerancia a fallos",
+    "PI-09": "Tolerancia a fallos",
+    "PI-10": "Madurez / Ausencia de fallos",
+    "PI-11": "Tolerancia a fallos",
+    "PI-12": "Tolerancia a fallos",
+    "PI-13": "Tolerancia a fallos",
+    "PI-14": "Madurez / Ausencia de fallos",
+    "PI-15": "Madurez / Ausencia de fallos",
+    "PI-16": "Madurez / Ausencia de fallos",
+    "PI-17": "Madurez / Ausencia de fallos",
+    "PI-18": "Madurez / Ausencia de fallos",
+    "PI-19": "Tolerancia a fallos",
+    "PI-20": "Disponibilidad",
+}
+
+PS_SUBCHAR_MAP: Dict[str, str] = {
+    "PS-01": "Madurez / Ausencia de fallos",
+    "PS-02": "Tolerancia a fallos",
+    "PS-03": "Madurez / Ausencia de fallos",
+    "PS-04": "Madurez / Ausencia de fallos",
+    "PS-05": "Madurez / Ausencia de fallos",
+    "PS-06": "Recuperabilidad",
+    "PS-07": "Tolerancia a fallos",
+    "PS-08": "Disponibilidad",
+    "PS-09": "Tolerancia a fallos",
+    "PS-10": "Recuperabilidad",
+}
+
 LAYER_MAP: Dict[str, str] = {}
 for _n in list(range(1, 39)) + [47, 48, 49, 53]:
     LAYER_MAP[f"PU-{_n:02d}"] = "Servicios"
@@ -119,6 +158,8 @@ for _n in [43, 44, 52, 54, 55]:
     LAYER_MAP[f"PU-{_n:02d}"] = "Frontend React"
 
 PU_REGEX = re.compile(r"\b(PU-\d{2})\b")
+PI_REGEX = re.compile(r"\bpi(\d{2})_", re.IGNORECASE)
+PS_REGEX = re.compile(r"\b(PS-\d{2})\b")
 
 
 def get_git_info() -> Tuple[str, str]:
@@ -158,10 +199,28 @@ def clean_message(text: Optional[str], max_len: int = 500) -> str:
     return compact
 
 
-def parse_surefire(surefire_dir: str) -> List[Dict[str, Any]]:
-    results: List[Dict[str, Any]] = []
+def _extract_tc_status(tc: ET.Element) -> Tuple[str, str]:
+    failure_el = tc.find("failure")
+    error_el = tc.find("error")
+    skipped_el = tc.find("skipped")
+
+    if error_el is not None:
+        err_type = error_el.attrib.get("type", "")
+        msg = error_el.attrib.get("message") or (error_el.text or "")
+        return "ERROR", clean_message(f"{err_type}: {msg}" if err_type else msg)
+    if failure_el is not None:
+        msg = failure_el.attrib.get("message") or (failure_el.text or "")
+        return "FAIL", clean_message(msg)
+    if skipped_el is not None:
+        return "SKIPPED", clean_message(skipped_el.attrib.get("message", "Skipped"))
+    return "PASS", ""
+
+
+def parse_surefire(surefire_dir: str) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    unit_results: List[Dict[str, Any]] = []
+    integration_results: List[Dict[str, Any]] = []
     if not surefire_dir or not os.path.isdir(surefire_dir):
-        return results
+        return unit_results, integration_results
 
     pattern = os.path.join(surefire_dir, "TEST-*.xml")
     for xml_path in sorted(glob.glob(pattern)):
@@ -176,6 +235,26 @@ def parse_surefire(surefire_dir: str) -> List[Dict[str, Any]]:
             simple_class = classname.rsplit(".", 1)[-1]
             method = tc.attrib.get("name", "")
             method_clean = method.split("(")[0].strip()
+            duration_ms = round(float(tc.attrib.get("time", "0") or 0) * 1000.0, 2)
+            status, message = _extract_tc_status(tc)
+
+            pi_match = PI_REGEX.search(method_clean)
+            if "IntegrationTest" in simple_class and pi_match:
+                pi_id = f"PI-{int(pi_match.group(1)):02d}"
+                integration_results.append(
+                    {
+                        "id": pi_id,
+                        "environment": "Integración PostgreSQL 16",
+                        "suite": simple_class,
+                        "test_name": method_clean,
+                        "layer": "Integración API + BD",
+                        "iso25010_subcharacteristic": PI_SUBCHAR_MAP.get(pi_id, "Madurez / Ausencia de fallos"),
+                        "status": status,
+                        "duration_ms": duration_ms,
+                        "failure_message": message,
+                    }
+                )
+                continue
 
             match = PU_REGEX.search(method)
             if match:
@@ -185,29 +264,8 @@ def parse_surefire(surefire_dir: str) -> List[Dict[str, Any]]:
             if not pu_id:
                 continue
 
-            duration_ms = round(float(tc.attrib.get("time", "0") or 0) * 1000.0, 2)
-            failure_el = tc.find("failure")
-            error_el = tc.find("error")
-            skipped_el = tc.find("skipped")
-
-            if error_el is not None:
-                status = "ERROR"
-                err_type = error_el.attrib.get("type", "")
-                msg = error_el.attrib.get("message") or (error_el.text or "")
-                message = clean_message(f"{err_type}: {msg}" if err_type else msg)
-            elif failure_el is not None:
-                status = "FAIL"
-                msg = failure_el.attrib.get("message") or (failure_el.text or "")
-                message = clean_message(msg)
-            elif skipped_el is not None:
-                status = "SKIPPED"
-                message = clean_message(skipped_el.attrib.get("message", "Skipped"))
-            else:
-                status = "PASS"
-                message = ""
-
             env_name = "Ambiente B" if "ControllerUnitTest" in simple_class else "Ambiente A"
-            results.append(
+            unit_results.append(
                 {
                     "id": pu_id,
                     "environment": env_name,
@@ -220,7 +278,7 @@ def parse_surefire(surefire_dir: str) -> List[Dict[str, Any]]:
                     "failure_message": message,
                 }
             )
-    return results
+    return unit_results, integration_results
 
 
 def parse_jest(jest_results_path: str) -> List[Dict[str, Any]]:
@@ -270,6 +328,57 @@ def parse_jest(jest_results_path: str) -> List[Dict[str, Any]]:
     return results
 
 
+def parse_playwright_e2e(e2e_results_path: str) -> List[Dict[str, Any]]:
+    results: List[Dict[str, Any]] = []
+    if not e2e_results_path or not os.path.isfile(e2e_results_path):
+        return results
+
+    with open(e2e_results_path, "r", encoding="utf-8") as fh:
+        data = json.load(fh)
+
+    def walk_suites(suites: List[Dict[str, Any]]) -> None:
+        for suite in suites:
+            for spec in suite.get("specs", []):
+                title = spec.get("title", "")
+                match = PS_REGEX.search(title)
+                if not match:
+                    continue
+                ps_id = match.group(1)
+                test_entry = (spec.get("tests") or [{}])[0]
+                res_entry = (test_entry.get("results") or [{}])[0]
+                raw_status = (res_entry.get("status") or ("passed" if spec.get("ok") else "failed")).lower()
+                if raw_status == "passed":
+                    status = "PASS"
+                elif raw_status in ("skipped", "interrupted"):
+                    status = "SKIPPED"
+                elif raw_status in ("timedout", "failed"):
+                    status = "FAIL"
+                else:
+                    status = "ERROR"
+
+                duration_ms = round(float(res_entry.get("duration") or 0.0), 2)
+                err_obj = res_entry.get("error") or {}
+                err_msg = err_obj.get("message") or ""
+                results.append(
+                    {
+                        "id": ps_id,
+                        "environment": "Sistema E2E (Chrome + React + Spring + PG16)",
+                        "suite": os.path.basename(spec.get("file", "kalamo.e2e.spec.js")),
+                        "test_name": title,
+                        "layer": "Sistema E2E",
+                        "iso25010_subcharacteristic": PS_SUBCHAR_MAP.get(ps_id, "Madurez / Ausencia de fallos"),
+                        "status": status,
+                        "duration_ms": duration_ms,
+                        "failure_message": clean_message(err_msg),
+                    }
+                )
+            walk_suites(suite.get("suites", []))
+
+    walk_suites(data.get("suites", []))
+    results.sort(key=lambda c: int(c["id"].split("-")[1]))
+    return results
+
+
 def parse_frontend_coverage(coverage_summary_path: str) -> Optional[Dict[str, Any]]:
     if not coverage_summary_path or not os.path.isfile(coverage_summary_path):
         return None
@@ -289,32 +398,128 @@ def parse_frontend_coverage(coverage_summary_path: str) -> Optional[Dict[str, An
     return out
 
 
+def parse_jacoco_csv(csv_path: str) -> Optional[Dict[str, Any]]:
+    if not csv_path or not os.path.isfile(csv_path):
+        return None
+
+    totals = {
+        "instructions_missed": 0,
+        "instructions_covered": 0,
+        "branches_missed": 0,
+        "branches_covered": 0,
+        "lines_missed": 0,
+        "lines_covered": 0,
+        "methods_missed": 0,
+        "methods_covered": 0,
+        "classes": 0,
+    }
+    packages: Dict[str, Dict[str, int]] = {}
+
+    with open(csv_path, "r", encoding="utf-8") as fh:
+        reader = csv.DictReader(fh)
+        for row in reader:
+            pkg = row.get("PACKAGE", "").strip()
+            im = int(row.get("INSTRUCTION_MISSED", 0) or 0)
+            ic = int(row.get("INSTRUCTION_COVERED", 0) or 0)
+            bm = int(row.get("BRANCH_MISSED", 0) or 0)
+            bc = int(row.get("BRANCH_COVERED", 0) or 0)
+            lm = int(row.get("LINE_MISSED", 0) or 0)
+            lc = int(row.get("LINE_COVERED", 0) or 0)
+            mm = int(row.get("METHOD_MISSED", 0) or 0)
+            mc = int(row.get("METHOD_COVERED", 0) or 0)
+
+            totals["instructions_missed"] += im
+            totals["instructions_covered"] += ic
+            totals["branches_missed"] += bm
+            totals["branches_covered"] += bc
+            totals["lines_missed"] += lm
+            totals["lines_covered"] += lc
+            totals["methods_missed"] += mm
+            totals["methods_covered"] += mc
+            totals["classes"] += 1
+
+            p = packages.setdefault(
+                pkg,
+                {"lines_covered": 0, "lines_missed": 0, "branches_covered": 0, "branches_missed": 0, "classes": 0},
+            )
+            p["lines_covered"] += lc
+            p["lines_missed"] += lm
+            p["branches_covered"] += bc
+            p["branches_missed"] += bm
+            p["classes"] += 1
+
+    lines_total = totals["lines_covered"] + totals["lines_missed"]
+    branches_total = totals["branches_covered"] + totals["branches_missed"]
+    instr_total = totals["instructions_covered"] + totals["instructions_missed"]
+    methods_total = totals["methods_covered"] + totals["methods_missed"]
+
+    pkg_list = []
+    for pkg_name in sorted(packages.keys()):
+        p = packages[pkg_name]
+        lt = p["lines_covered"] + p["lines_missed"]
+        bt = p["branches_covered"] + p["branches_missed"]
+        pkg_list.append(
+            {
+                "package": pkg_name,
+                "classes": p["classes"],
+                "lines_covered": p["lines_covered"],
+                "lines_total": lt,
+                "lines_pct": pct(p["lines_covered"], lt),
+                "branches_covered": p["branches_covered"],
+                "branches_total": bt,
+                "branches_pct": pct(p["branches_covered"], bt) if bt > 0 else None,
+            }
+        )
+
+    return {
+        "classes": totals["classes"],
+        "lines_covered": totals["lines_covered"],
+        "lines_total": lines_total,
+        "lines_pct": pct(totals["lines_covered"], lines_total),
+        "branches_covered": totals["branches_covered"],
+        "branches_total": branches_total,
+        "branches_pct": pct(totals["branches_covered"], branches_total),
+        "instructions_covered": totals["instructions_covered"],
+        "instructions_total": instr_total,
+        "instructions_pct": pct(totals["instructions_covered"], instr_total),
+        "methods_covered": totals["methods_covered"],
+        "methods_total": methods_total,
+        "methods_pct": pct(totals["methods_covered"], methods_total),
+        "by_package": pkg_list,
+    }
+
+
+def summarize_cases(cases: List[Dict[str, Any]]) -> Dict[str, Any]:
+    total = len(cases)
+    passed = sum(1 for c in cases if c["status"] == "PASS")
+    failed = sum(1 for c in cases if c["status"] == "FAIL")
+    errors = sum(1 for c in cases if c["status"] == "ERROR")
+    skipped = sum(1 for c in cases if c["status"] == "SKIPPED")
+    defects = failed + errors
+    return {
+        "total": total,
+        "passed": passed,
+        "failed": failed,
+        "errors": errors,
+        "skipped": skipped,
+        "confirmed_defects": defects,
+        "pass_rate_pct": pct(passed, total),
+        "defect_confirmation_rate_pct": pct(defects, total),
+    }
+
+
 def aggregate_group(cases: List[Dict[str, Any]], key: str, order: List[str]) -> Dict[str, Dict[str, Any]]:
     grouped: Dict[str, Dict[str, Any]] = {}
     for name in order:
         subset = [c for c in cases if c.get(key) == name]
-        total = len(subset)
-        passed = sum(1 for c in subset if c["status"] == "PASS")
-        failed = sum(1 for c in subset if c["status"] == "FAIL")
-        errors = sum(1 for c in subset if c["status"] == "ERROR")
-        skipped = sum(1 for c in subset if c["status"] == "SKIPPED")
-        defects = failed + errors
-        grouped[name] = {
-            "total": total,
-            "passed": passed,
-            "failed": failed,
-            "errors": errors,
-            "skipped": skipped,
-            "confirmed_defects": defects,
-            "pass_rate_pct": pct(passed, total),
-            "defect_confirmation_rate_pct": pct(defects, total),
-        }
+        grouped[name] = summarize_cases(subset)
     return grouped
 
 
 def build_markdown(summary_data: Dict[str, Any]) -> str:
     meta = summary_data["metadata"]
     s = summary_data["summary"]
+    dyn = summary_data.get("dynamic_summary", {})
     lines: List[str] = [
         "## Métricas Automáticas SQA — Confiabilidad ISO/IEC 25010 (Sistema Kálamo)",
         "",
@@ -322,17 +527,37 @@ def build_markdown(summary_data: Dict[str, Any]) -> str:
         f"- **Rama:** `{meta['branch']}` | **Commit:** `{meta['commit_sha']}`",
         f"- **Marco Normativo:** {', '.join(meta['normative_framework'])}",
         "",
-        "### Resumen General",
+        "### Consolidado Dinámico por Nivel (ISO/IEC/IEEE 29119)",
         "",
-        "| Total | PASS | FAIL | ERROR | SKIPPED | Tasa Aprobación (%) | Defectos Confirmados (%) |",
-        "| :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
-        f"| **{s['total']}** | **{s['passed']}** | **{s['failed']}** | **{s['errors']}** | {s['skipped']} | **{s['pass_rate_pct']}%** | **{s['defect_confirmation_rate_pct']}%** |",
-        "",
-        "### Desglose por Capa Arquitectónica",
-        "",
-        "| Capa | Total | PASS | FAIL | ERROR | Aprobación (%) | Defectos (%) |",
-        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+        "| Nivel | Total | PASS | FAIL | ERROR | SKIPPED | Tasa Aprobación (%) | Tasa Fallo (%) |",
+        "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
+        f"| **Pruebas Unitarias (PU-01..55)** | {s['total']} | {s['passed']} | {s['failed']} | {s['errors']} | {s['skipped']} | **{s['pass_rate_pct']}%** | {s['defect_confirmation_rate_pct']}% |",
     ]
+
+    int_s = summary_data.get("integration_summary") or {}
+    if int_s.get("total", 0) > 0:
+        lines.append(
+            f"| **Pruebas de Integración (PI-01..20)** | {int_s['total']} | {int_s['passed']} | {int_s['failed']} | {int_s['errors']} | {int_s['skipped']} | **{int_s['pass_rate_pct']}%** | {int_s['defect_confirmation_rate_pct']}% |"
+        )
+    e2e_s = summary_data.get("system_e2e_summary") or {}
+    if e2e_s.get("total", 0) > 0:
+        lines.append(
+            f"| **Pruebas de Sistema E2E (PS-01..10)** | {e2e_s['total']} | {e2e_s['passed']} | {e2e_s['failed']} | {e2e_s['errors']} | {e2e_s['skipped']} | **{e2e_s['pass_rate_pct']}%** | {e2e_s['defect_confirmation_rate_pct']}% |"
+        )
+    if dyn.get("total", 0) > 0:
+        lines.append(
+            f"| **TOTAL FASE DINÁMICA** | **{dyn['total']}** | **{dyn['passed']}** | **{dyn['failed']}** | **{dyn['errors']}** | {dyn['skipped']} | **{dyn['pass_rate_pct']}%** | **{dyn['defect_confirmation_rate_pct']}%** |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "### Desglose Unitario por Capa Arquitectónica",
+            "",
+            "| Capa | Total | PASS | FAIL | ERROR | Aprobación (%) | Defectos (%) |",
+            "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+        ]
+    )
     for layer, vals in summary_data["by_layer"].items():
         lines.append(
             f"| {layer} | {vals['total']} | {vals['passed']} | {vals['failed']} | {vals['errors']} | {vals['pass_rate_pct']}% | {vals['defect_confirmation_rate_pct']}% |"
@@ -341,7 +566,7 @@ def build_markdown(summary_data: Dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "### Desglose por Subcaracterística de Confiabilidad (ISO/IEC 25010)",
+            "### Desglose Unitario por Subcaracterística de Confiabilidad (ISO/IEC 25010)",
             "",
             "| Subcaracterística ISO/IEC 25010 | Total | PASS | FAIL | ERROR | Aprobación (%) | Defectos (%) |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
@@ -351,6 +576,20 @@ def build_markdown(summary_data: Dict[str, Any]) -> str:
         lines.append(
             f"| {sub} | {vals['total']} | {vals['passed']} | {vals['failed']} | {vals['errors']} | {vals['pass_rate_pct']}% | {vals['defect_confirmation_rate_pct']}% |"
         )
+
+    be_cov = summary_data.get("backend_coverage") or {}
+    if be_cov:
+        lines.extend(["", "### Cobertura Backend JaCoCo (`CCLC-BACKEND`)"])
+        if be_cov.get("unit"):
+            u = be_cov["unit"]
+            lines.append(
+                f"- **Solo Unitarias:** `{u['lines_pct']}%` líneas (`{u['lines_covered']}/{u['lines_total']}`), `{u['branches_pct']}%` ramas (`{u['branches_covered']}/{u['branches_total']}`)"
+            )
+        if be_cov.get("total"):
+            t = be_cov["total"]
+            lines.append(
+                f"- **Unitarias + Integración:** `{t['lines_pct']}%` líneas (`{t['lines_covered']}/{t['lines_total']}`), `{t['branches_pct']}%` ramas (`{t['branches_covered']}/{t['branches_total']}`)"
+            )
 
     cov = summary_data.get("frontend_coverage")
     if cov:
@@ -371,7 +610,7 @@ def build_markdown(summary_data: Dict[str, Any]) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Genera métricas SQA ISO/IEC 25010 desde Surefire y Jest.")
+    parser = argparse.ArgumentParser(description="Genera métricas SQA ISO/IEC 25010 desde Surefire, JaCoCo, Jest y Playwright.")
     parser.add_argument(
         "--surefire-dir",
         default=os.environ.get("SQA_SUREFIRE_DIR", os.path.join("backend", "target", "surefire-reports")),
@@ -388,21 +627,38 @@ def main() -> int:
         help="Ruta al archivo coverage-summary.json generado por Jest",
     )
     parser.add_argument(
+        "--jacoco-unit-csv",
+        default=os.environ.get("SQA_JACOCO_UNIT_CSV", ""),
+        help="Ruta opcional al jacoco.csv de pruebas unitarias backend",
+    )
+    parser.add_argument(
+        "--jacoco-total-csv",
+        default=os.environ.get("SQA_JACOCO_TOTAL_CSV", ""),
+        help="Ruta opcional al jacoco.csv consolidado (unitarias + integración) backend",
+    )
+    parser.add_argument(
+        "--e2e-results",
+        default=os.environ.get("SQA_E2E_RESULTS", ""),
+        help="Ruta opcional a e2e-results.json de Playwright",
+    )
+    parser.add_argument(
         "--output",
         default="sqa-metrics-summary.json",
         help="Ruta del JSON consolidado de salida",
     )
     args = parser.parse_args()
 
-    cases = parse_surefire(args.surefire_dir) + parse_jest(args.jest_results)
-    cases.sort(key=lambda c: int(c["id"].split("-")[1]))
+    backend_unit, integration_cases = parse_surefire(args.surefire_dir)
+    unit_cases = backend_unit + parse_jest(args.jest_results)
+    unit_cases.sort(key=lambda c: int(c["id"].split("-")[1]))
+    integration_cases.sort(key=lambda c: int(c["id"].split("-")[1]))
+    e2e_cases = parse_playwright_e2e(args.e2e_results)
 
-    total = len(cases)
-    passed = sum(1 for c in cases if c["status"] == "PASS")
-    failed = sum(1 for c in cases if c["status"] == "FAIL")
-    errors = sum(1 for c in cases if c["status"] == "ERROR")
-    skipped = sum(1 for c in cases if c["status"] == "SKIPPED")
-    confirmed_defects_count = failed + errors
+    unit_summary = summarize_cases(unit_cases)
+    int_summary = summarize_cases(integration_cases)
+    e2e_summary = summarize_cases(e2e_cases)
+    all_dynamic = unit_cases + integration_cases + e2e_cases
+    dyn_summary = summarize_cases(all_dynamic)
 
     branch, commit_sha = get_git_info()
     timestamp_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -419,32 +675,38 @@ def main() -> int:
             "duration_ms": c["duration_ms"],
             "message": c["failure_message"],
         }
-        for c in cases
+        for c in unit_cases
         if c["status"] in ("FAIL", "ERROR")
     ]
+
+    backend_coverage: Dict[str, Any] = {}
+    jacoco_unit = parse_jacoco_csv(args.jacoco_unit_csv)
+    jacoco_total = parse_jacoco_csv(args.jacoco_total_csv)
+    if jacoco_unit:
+        backend_coverage["unit"] = jacoco_unit
+    if jacoco_total:
+        backend_coverage["total"] = jacoco_total
 
     summary_data: Dict[str, Any] = {
         "metadata": {
             "timestamp_utc": timestamp_utc,
             "branch": branch,
             "commit_sha": commit_sha,
-            "normative_framework": ["ISO/IEC 25010", "IEEE 730", "ISO/IEC/IEEE 29119"],
+            "normative_framework": ["ISO/IEC 25010", "IEEE 730", "ISO/IEC/IEEE 29119", "ISO/IEC/IEEE 15289"],
         },
-        "summary": {
-            "total": total,
-            "passed": passed,
-            "failed": failed,
-            "errors": errors,
-            "skipped": skipped,
-            "confirmed_defects": confirmed_defects_count,
-            "pass_rate_pct": pct(passed, total),
-            "defect_confirmation_rate_pct": pct(confirmed_defects_count, total),
-        },
-        "by_layer": aggregate_group(cases, "layer", LAYER_ORDER),
-        "by_iso25010_subcharacteristic": aggregate_group(cases, "iso25010_subcharacteristic", SUBCHAR_ORDER),
+        "summary": unit_summary,
+        "integration_summary": int_summary,
+        "system_e2e_summary": e2e_summary,
+        "dynamic_summary": dyn_summary,
+        "by_layer": aggregate_group(unit_cases, "layer", LAYER_ORDER),
+        "by_iso25010_subcharacteristic": aggregate_group(unit_cases, "iso25010_subcharacteristic", SUBCHAR_ORDER),
+        "dynamic_by_iso25010_subcharacteristic": aggregate_group(all_dynamic, "iso25010_subcharacteristic", SUBCHAR_ORDER),
+        "backend_coverage": backend_coverage or None,
         "frontend_coverage": parse_frontend_coverage(args.coverage_summary),
         "confirmed_defects": confirmed_defects,
-        "cases": cases,
+        "cases": unit_cases,
+        "integration_cases": integration_cases,
+        "system_e2e_cases": e2e_cases,
     }
 
     with open(args.output, "w", encoding="utf-8") as fh:

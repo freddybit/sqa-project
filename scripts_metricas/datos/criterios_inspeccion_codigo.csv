@@ -1,0 +1,23 @@
+Criterio_ID,Subcaracteristica_ISO25010,Atributo,Components,Severidad,Resultado_Auditoria,Confirmado_En_PU,Defectos_PU_Asociados,Status,Jira_Key
+AF-01,Madurez,Cobertura de pruebas,Librerías,Crítica,No cumple,Sí,AF-01 (4 stubs vacíos en src/test y ausencia de jacoco-maven-plugin en pom.xml),To Do,SCRUM-73
+AF-02,Madurez,Seguridad ante nulos,Variables,Crítica,No cumple,Sí,"DEF-05, DEF-08, DEF-09, DEF-10, DEF-12, DEF-22",To Do,SCRUM-74
+AF-03,Madurez,Completitud de reglas de negocio,Lógica,Crítica,No cumple,Sí,"DEF-01, DEF-02, DEF-03, DEF-04, DEF-07, DEF-11, DEF-13, DEF-16",To Do,SCRUM-75
+AF-04,Madurez,Validación de entradas,APIs,Crítica,No cumple,Sí,"DEF-14, DEF-15, DEF-22, DEF-26",To Do,SCRUM-76
+AF-05,Madurez,Ausencia de código muerto o roto,Sintaxis,Crítica,No cumple,Sí,"DEF-20, src/page/common.js, src/page/prestamos.js",To Do,SCRUM-77
+AF-06,Madurez,Conformidad con la especificación de la API,APIs,Crítica,No cumple,Sí,"DEF-17 (exposición password/mutación entidad) y rutas /api/v1 vs /api",To Do,SCRUM-78
+DI-01,Disponibilidad,Control de tiempos de espera,Librerías,Mayor,No cumple,Sí,"DEF-18, DEF-19",To Do,SCRUM-79
+DI-02,Disponibilidad,Acotamiento de consultas,Estructuras BD,Mayor,No cumple,Sí,DEF-21,To Do,SCRUM-80
+DI-03,Disponibilidad,Monitoreo del estado,Librerías,Mayor,No cumple,No (Estática/WT),"WT-27, WT-39 (sin spring-boot-starter-actuator en pom.xml)",To Do,SCRUM-81
+DI-04,Disponibilidad,Configuración externalizada,Variables,Mayor,No cumple,Sí,"DEF-18 (baseURL fija en api.js y credenciales en application.yml)",To Do,SCRUM-82
+TF-01,Tolerancia a fallos,Cobertura del manejo de excepciones,Clases,Crítica,No cumple,Sí,"DEF-06, DEF-09, DEF-23, DEF-25",To Do,SCRUM-83
+TF-02,Tolerancia a fallos,Cobertura del manejo de excepciones,Clases,Crítica,No cumple,Sí,"DEF-25 (handleUnexpected sin @ExceptionHandler en GlobalExceptionHandler.java)",To Do,SCRUM-84
+TF-03,Tolerancia a fallos,Tratamiento adecuado de excepciones,Funciones,Mayor,No cumple,No (Estática/WT),WT-03 (catch (Exception) responde 500 sin registrar causa en logs),To Do,SCRUM-85
+TF-04,Tolerancia a fallos,Atomicidad e integridad de datos,Estructuras BD,Crítica,No cumple,Sí,"DEF-24, DEF-28 (ausencia @Transactional en PrestamoServiceImpl y UNIQUE en autores.nombre)",To Do,SCRUM-86
+TF-05,Tolerancia a fallos,Control de concurrencia,Atributos,Mayor,No cumple,No (Estática/WT),WT-14 (entidad Usuario y entidades editables sin @Version para bloqueo optimista),To Do,SCRUM-87
+TF-06,Tolerancia a fallos,Consistencia del contrato de errores,Interfaces,Crítica,No cumple,Sí,"DEF-25, DEF-27 (backend devuelve 'mensaje' pero FormularioUsuario lee 'message')",To Do,SCRUM-88
+TF-07,Tolerancia a fallos,Robustez de la interfaz,APIs,Mayor,No cumple,Sí,DEF-29 (doble clic en FormularioPrestamo invoca crearPrestamo 2 veces),To Do,SCRUM-89
+TF-08,Tolerancia a fallos,Manejo de fechas independiente de la zona horaria,Variables,Menor,No cumple,No (Estática/WT),Construcción de fechas en formularios React usando new Date().toISOString() local,To Do,SCRUM-90
+RE-01,Recuperabilidad,Trazabilidad de errores,Librerías,Crítica,No cumple,Sí,"DEF-07, DEF-28, WT-03, WT-29 (sin logger SLF4J configurado en backend)",To Do,SCRUM-91
+RE-02,Recuperabilidad,Reproducibilidad del esquema de BD,Librerías,Mayor,No cumple,No (Estática/WT),"WT-29, WT-33 (ddl-auto: update deja columnas huérfanas sin Flyway/Liquibase)",To Do,SCRUM-92
+RE-03,Recuperabilidad,Recuperación desde la interfaz,Funciones,Mayor,No cumple,Sí,"DEF-19, DEF-30 (sin botón de reintento ni ErrorBoundary en vistas React)",To Do,SCRUM-93
+RE-04,Recuperabilidad,Respaldo y restauración,Estructuras BD,Mayor,No cumple,No (Estática/WT),WT-33 (ausencia de procedimiento documentado de respaldo/restauración de kalamodb),To Do,SCRUM-94

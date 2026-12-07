@@ -86,18 +86,19 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 - [x] Instrumentos estáticos de Entrega 1 (`Kalamo_SQA_Fase_Estatica.xlsx`, Apéndice 1) y Entrega 2 (`docs/apendices/Walkthrough.pdf`, `docs/apendices/Instrumento de inspección de código — Confiabilidad (Sistema Kálamo).pdf`).
 - [x] Tickets asignados (`19` ítems) y Worklogs registrados (`9.5 h`) en Jira `SCRUM`.
 - [x] Auditar la referencia `NC-09` en `DEF-07` (`SCRUM-49`), consolidar el informe completo de inspección (`docs/sqa/Informe_Inspeccion_Codigo_Kalamo.md`), la matriz de trazabilidad bidireccional (`docs/sqa/Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`) y el informe de auditoría ISO 29119 / ISO 15289 / ISO 25059 / ISO 42001 (`docs/sqa/Informe_Auditoria_ISO_y_IA_Kalamo.md`) validando formalmente la bitácora `TR-IA-E2 = 21.05%` (`8/38`).
-- [x] Publicar los anexos verificables de Fase Estática y Auditoría en Confluence: Anexo A (`3702785`), Anexo B (`3735553`), Anexo C (`3768321`) e índice PACS (`3670018`). *(Pendiente sincronización final de Anexo D integral y Anexo E métricas)*
+- [x] Publicar todos los anexos verificables completos en Confluence (`3670018` v4): Anexo A (`3702785`), Anexo B (`3735553`), Anexo C (`3768321`), Anexo D integral (`3801089` v3), Anexo E métricas v2.0 con 5 gráficos (`3833857` v2) y Anexo F Arquitectura UML + Autoevaluación (`4259841` v1), consolidados en `docs/sqa/Indice_Anexos_Verificables.md`.
 
 ### 3.4 Líder de Métricas — *Cristian Alejandro Barrios Arnedo*
-- [x] Pipeline reproducible en Python (`scripts_metricas/procesar_metricas_sqa.py`, `generar_dashboard_sqa.py`) integrado en `main` y `develop`.
-- [x] Libro maestro Excel (`entregables_metricas/Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx`), informe estadístico (`Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md`), dashboard HTML y 5 gráficos PNG (Pareto, Gráfico $p$, Semáforo de 22 KPIs, Densidad, Subcaracterísticas).
+- [x] Pipeline reproducible en Python (`scripts_metricas/procesar_metricas_sqa.py`, `generar_dashboard_sqa.py`, `scripts_metricas/datos/`) integrado en `main` sin dependencias de rutas locales externas.
+- [x] Libro maestro Excel (`entregables_metricas/Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx` con 6 hojas y fórmulas dinámicas), informe estadístico (`Informe_Estadistico_Metricas_SQA_Kalamo_2026-12-05.md` v2.0), dashboard HTML (`dashboard_metricas.html`) y 5 gráficos PNG (Pareto, Gráfico $p$, Semáforo de 23 KPIs, Densidad, Subcaracterísticas).
 - [x] Tickets asignados (`12` ítems) y Worklogs registrados (`11.0 h`) en Jira `SCRUM`.
-- [x] Actualizados en el libro Excel, JSON y dashboard HTML los valores reales destrabados: `PEARSON-E2 = 0.9193` (Verde), `TR-IA-E2 = 21.05%` (Verde) y `CCLC-BACKEND = 60.36%` (`405/671` líneas JaCoCo; `50.37%` unitarias).
-- [ ] Configurar el Dashboard SQA en vivo en Jira `SCRUM` (7 widgets JQL ajustando `KAL` → `SCRUM`).
+- [x] Recalculados integralmente todos los entregables con `0` pendientes: 85 pruebas (`43.53%`), 32 defectos (`IDDP-C = 18.86`), `CCLC-BACKEND = 60.36%` (`405/671` líneas JaCoCo; `50.37%` unitarias), `TR-IA-E2 = 21.05%` (`8/38`, Verde) y `PEARSON-E2 = 0.9193` ($p=0.0272$, Verde, `53.5 h` Worklogs Jira).
+- [ ] Configurar el Dashboard SQA en vivo en la UI de Jira `SCRUM` (7 widgets JQL ajustando `KAL` → `SCRUM`).
 
 ### 3.5 DevOp — *Leonardo Enrique Chacón Agraz*
-- [x] Workflows de GitHub Actions integrados en `main` y `develop`: `.github/workflows/sqa-unit-tests.yml` y `.github/workflows/teams-notify.yml`.
-- [x] Ecosistema agéntico documentado en `.agents/` (`orquestador-sqa` + 10 skills + reglas ISO/orquestación) y script `scripts/sqa/generate_metrics.py`.
-- [x] Tickets asignados (`18` ítems) y Worklogs registrados (`10.0 h`) en Jira `SCRUM`.
-- [ ] Configurar variable de repositorio `vars.SUT_REPO_URL` (apuntando a `https://github.com/freddybit/Sistema-Kalamo.git`) y verificar corrida y reporte automático de `sqa-unit-tests.yml` en GitHub Actions.
-- [ ] Evidenciar la integración del ecosistema agéntico + MCP (diagrama UML actualizado + conectividad Atlassian/Jira/Confluence + Teams).
+- [x] Pipeline CI/CD integral de 5 jobs en `.github/workflows/sqa-unit-tests.yml` (50 PU + 20 PI PostgreSQL 16 + JaCoCo + 5 FE + 10 E2E Playwright Chrome + recálculo automático de `entregables_metricas/` + despliegue continuo en GitHub Pages `https://freddybit.github.io/sqa-project/` + Adaptive Card Teams) y `.github/workflows/teams-notify.yml`.
+- [x] Ecosistema agéntico documentado en `.agents/` (`orquestador-sqa` + 10 skills + reglas ISO/orquestación) y script `scripts/sqa/generate_metrics.py` ampliado a PU+PI+PS+JaCoCo.
+- [x] Tickets asignados (`18` ítems + `SCRUM-96`) y Worklogs registrados (`10.0 h`) en Jira `SCRUM`.
+- [x] Configurar variable de repositorio `vars.SUT_REPO_URL` (`https://github.com/freddybit/Sistema-Kalamo.git`), habilitar GitHub Pages (`build_type=workflow`) y verificar corrida completa en GitHub Actions.
+- [x] Diagramas UML de arquitectura en alta resolución SVG/PNG (`docs/sqa/diagramas/`) y documentación ISO 42010 (`docs/sqa/Arquitectura_Ecosistema_UML_Kalamo.md`) articulando ecosistema agéntico, MCP, CI/CD y los **6 procesos de gestión SQA**.
+- [x] Autoevaluación crítica del ecosistema tecnológico bajo ISO/IEC 25010:2023 (`4.52/5`), ISO/IEC 25059:2023 (`4.71/5`) e ISO/IEC 42001:2023 (`4.77/5`) en `docs/sqa/Autoevaluacion_Ecosistema_ISO25010_IA.md`.

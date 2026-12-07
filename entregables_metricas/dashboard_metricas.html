@@ -31,6 +31,8 @@
       color: var(--text);
       line-height: 1.5;
     }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
     header {
       background: linear-gradient(135deg, #0b1325 0%, #1e3a5f 100%);
       border-bottom: 1px solid var(--border);
@@ -63,13 +65,28 @@
       color: #cbd5e1;
     }
     .meta-pill {
-      background: rgba(15, 23, 42, 0.65);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid var(--border);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
     }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .nav-btn {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
     main {
-      max-width: 1400px;
+      max-width: 1420px;
       margin: 0 auto;
       padding: 24px 24px 48px;
     }
@@ -83,7 +100,7 @@
     }
     .summary-strip {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -94,8 +111,8 @@
       padding: 14px 16px;
     }
     .stat-box .label { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-box .val { font-size: 1.65rem; font-weight: 800; margin-top: 4px; }
-    .stat-box .sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .stat-box .val { font-size: 1.58rem; font-weight: 800; margin-top: 4px; }
+    .stat-box .sub { font-size: 0.79rem; color: var(--muted); margin-top: 3px; }
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -134,7 +151,7 @@
     .kpi-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .kpi-id { font-weight: 800; color: var(--blue); font-size: 0.9rem; }
     .kpi-name { font-size: 0.85rem; color: #e2e8f0; min-height: 36px; }
-    .kpi-val { font-size: 1.25rem; font-weight: 800; }
+    .kpi-val { font-size: 1.22rem; font-weight: 800; }
     .kpi-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
     .kpi-note { font-size: 0.76rem; color: #94a3b8; border-top: 1px dashed var(--border); padding-top: 6px; }
     .badge {
@@ -173,7 +190,7 @@
     .canvas-wrap { position: relative; height: 320px; width: 100%; }
     .note-box {
       background: var(--surface-alt);
-      border-left: 3px solid var(--yellow);
+      border-left: 3px solid var(--blue);
       padding: 10px 14px;
       border-radius: 6px;
       font-size: 0.83rem;
@@ -182,9 +199,9 @@
     }
     .corr-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
     }
     table {
       width: 100%;
@@ -219,15 +236,25 @@
     <div class="header-top">
       <div>
         <h1>Dashboard de Métricas SQA — Sistema Kálamo</h1>
-        <div class="subtitle">Evaluación Cuantitativa de Confiabilidad (ISO/IEC 25010) · IEEE 730 · ISO/IEC/IEEE 29119 · IEEE 1061</div>
+        <div class="subtitle">Monitor en Tiempo Real · Confiabilidad (ISO/IEC 25010) · ISO/IEC/IEEE 29119 · ISO/IEC 25059 &amp; 42001 · IEEE 730</div>
       </div>
-      <div class="verdict">VEREDICTO: NO CONFORME (ALTO RIESGO DE CONFIABILIDAD)</div>
+      <div class="verdict">VEREDICTO SUT: NO CONFORME · ECOSISTEMA SQA: 100% OPERATIVO</div>
     </div>
     <div class="meta-strip">
-      <span class="meta-pill">Corte: 2026-12-05 19:08 -04:00</span>
-      <span class="meta-pill">Jira: Equipo 11 SQA (SCRUM) — Sin modificar</span>
-      <span class="meta-pill">IDDP-C Oficial: 17.43 (7 módulos) · 8 comp. CSV: 15.25</span>
-      <span class="meta-pill">PEARSON-E2 &amp; TR-IA-E2: Pendiente / En seguimiento</span>
+      <span class="meta-pill">Actualizado: 2026-12-06 20:30 -04:00</span>
+      <span class="meta-pill">85 Pruebas Dinámicas (37 PASS / 46 FAIL / 2 ERR)</span>
+      <span class="meta-pill">CCLC Backend JaCoCo: 60.36% (405/671)</span>
+      <span class="meta-pill">TR-IA-E2: 21.05% (8/38) · Verde</span>
+      <span class="meta-pill">PEARSON-E2: r = 0.9193 (53.5 h) · Verde</span>
+      <span class="meta-pill">IDDP-C (32 DEF): 18.86</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-btn" href="https://github.com/freddybit/sqa-project" target="_blank" rel="noopener">GitHub Repo SQA</a>
+      <a class="nav-btn" href="https://github.com/freddybit/sqa-project/actions" target="_blank" rel="noopener">GitHub Actions CI/CD</a>
+      <a class="nav-btn" href="https://freddyfernandezat.atlassian.net/jira/software/projects/SCRUM/boards/1" target="_blank" rel="noopener">Tablero Jira SCRUM</a>
+      <a class="nav-btn" href="https://freddyfernandezat.atlassian.net/wiki/spaces/SCRUM/pages/3670018" target="_blank" rel="noopener">Confluence PACS (Anexos A–F)</a>
+      <a class="nav-btn" href="./resumen_estadistico_2026-12-05.json" target="_blank" rel="noopener">JSON Estadístico</a>
+      <a class="nav-btn" href="./Libro_Maestro_Metricas_SQA_Kalamo_2026-12-05.xlsx" target="_blank" rel="noopener">Excel Maestro (.xlsx)</a>
     </div>
   </header>
 
@@ -237,12 +264,12 @@
     </section>
 
     <section>
-      <h2>1. Cuadro de Mando de KPIs con Semáforos y Brecha vs. Umbral</h2>
+      <h2>1. Cuadro de Mando de KPIs con Semáforos y Brecha vs. Umbral (23 Indicadores)</h2>
       <div class="filters">
         <select id="f-entrega">
-          <option value="ALL">Todas las Entregas (22)</option>
+          <option value="ALL">Todas las Entregas (23)</option>
           <option value="Entrega 1">Entrega 1 — Fase Estática (9)</option>
-          <option value="Entrega 2">Entrega 2 — Código y Dinámica (13)</option>
+          <option value="Entrega 2">Entrega 2 — Código, Dinámica e IA (14)</option>
         </select>
         <select id="f-tipo">
           <option value="ALL">Todos los Tipos</option>
@@ -254,7 +281,7 @@
           <option value="ALL">Todos los Semáforos</option>
           <option value="Rojo">Rojo</option>
           <option value="Verde">Verde</option>
-          <option value="Pendiente / En seguimiento">Pendiente / En seguimiento</option>
+          <option value="Amarillo">Amarillo</option>
           <option value="N/A">N/A</option>
         </select>
       </div>
@@ -262,14 +289,67 @@
     </section>
 
     <section>
-      <h2>2. Análisis Estadístico Visual (Pareto 80/20, Control p y Densidad de Defectos)</h2>
+      <h2>2. Fase Dinámica Integral (85 Casos) y Cobertura JaCoCo / Jest</h2>
+      <div class="charts-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Resultados por Nivel de Prueba ISO/IEC/IEEE 29119 (85 Casos)</h3>
+          </div>
+          <div class="canvas-wrap" style="height:260px;"><canvas id="chart-levels"></canvas></div>
+          <div style="overflow-x:auto;margin-top:12px;">
+            <table>
+              <thead><tr><th>Nivel</th><th>Ejecutadas</th><th>PASS</th><th>FAIL</th><th>ERROR</th><th>Aprobación</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Unitarias (PU-01..55)</strong></td><td>55</td><td>25</td><td>28</td><td>2</td><td><strong>45.45%</strong></td></tr>
+                <tr><td><strong>Integración PostgreSQL (PI-01..20)</strong></td><td>20</td><td>7</td><td>13</td><td>0</td><td><strong>35.00%</strong></td></tr>
+                <tr><td><strong>Sistema E2E Playwright (PS-01..10)</strong></td><td>10</td><td>5</td><td>5</td><td>0</td><td><strong>50.00%</strong></td></tr>
+                <tr style="background:rgba(56,189,248,0.12);"><td><strong>TOTAL FASE DINÁMICA</strong></td><td><strong>85</strong></td><td><strong>37</strong></td><td><strong>46</strong></td><td><strong>2</strong></td><td><strong>43.53%</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Cobertura Real Backend (JaCoCo) y Frontend (Jest)</h3>
+          </div>
+          <div class="corr-grid">
+            <div class="stat-box">
+              <div class="label">CCLC-BACKEND (Unit + Int)</div>
+              <div class="val" style="color:#f97316;">60.36%</div>
+              <div class="sub">405/671 líneas · 40.76% ramas (PU solas: 50.37%)</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">CCLC Frontend (Jest)</div>
+              <div class="val" style="color:#ef4444;">20.70%</div>
+              <div class="sub">159/768 Stmts · 9.57% Branches</div>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr><th>Paquete Backend (JaCoCo)</th><th>Clases</th><th>Líneas</th><th>% CCLC</th><th>Ramas</th></tr></thead>
+              <tbody><tr><td><code>org.kalamo.backend</code></td><td>1</td><td>1 / 3</td><td><strong>33.33%</strong></td><td>0 / 0 (—)</td></tr>
+<tr><td><code>org.kalamo.backend.config</code></td><td>3</td><td>36 / 66</td><td><strong>54.55%</strong></td><td>3 / 6 (50.00%)</td></tr>
+<tr><td><code>org.kalamo.backend.controller</code></td><td>7</td><td>52 / 107</td><td><strong>48.60%</strong></td><td>4 / 10 (40.00%)</td></tr>
+<tr><td><code>org.kalamo.backend.entity</code></td><td>4</td><td>65 / 65</td><td><strong>100.00%</strong></td><td>0 / 0 (—)</td></tr>
+<tr><td><code>org.kalamo.backend.exception</code></td><td>17</td><td>40 / 74</td><td><strong>54.05%</strong></td><td>0 / 0 (—)</td></tr>
+<tr><td><code>org.kalamo.backend.exception.dto</code></td><td>4</td><td>18 / 28</td><td><strong>64.29%</strong></td><td>0 / 0 (—)</td></tr>
+<tr><td><code>org.kalamo.backend.service</code></td><td>8</td><td>193 / 328</td><td><strong>58.84%</strong></td><td>79 / 195 (40.51%)</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Análisis Estadístico Visual (Pareto 80/20, Control p, Densidad y PEARSON-E2 / IA)</h2>
       <div id="offline-banner" class="note-box" style="display:none;">
-        Chart.js no pudo cargarse (modo sin conexión). Los datos numéricos exactos siguen visibles en las tarjetas, la tabla maestra y los gráficos PNG en <code>entregables_metricas/graficos/</code>.
+        Chart.js no pudo cargarse (modo sin conexión). Los datos numéricos exactos siguen visibles en las tarjetas, tablas y gráficos PNG en <code>entregables_metricas/graficos/</code>.
       </div>
       <div class="charts-grid">
         <div class="panel">
           <div class="panel-header">
-            <h3>Análisis de Pareto (80/20) — Riesgo Ponderado (122 pts)</h3>
+            <h3>Análisis de Pareto (80/20) — Riesgo Ponderado (132 pts / 32 DEF)</h3>
             <div>
               <button class="toggle-btn active" id="btn-par-mod" onclick="renderPareto('modules')">7 Módulos Oficiales</button>
               <button class="toggle-btn" id="btn-par-crit" onclick="renderPareto('criteria')">Criterios AF/DI/TF/RE</button>
@@ -277,17 +357,17 @@
           </div>
           <div class="canvas-wrap"><canvas id="chart-pareto"></canvas></div>
           <div class="note-box">
-            <strong>Lectura 80/20:</strong> Los 4 módulos principales (<em>Préstamo, Libro, Usuario, Frontend</em>) concentran <strong>76.23%</strong> (93/122 pts), y al incluir <em>Editorial</em> alcanzan <strong>84.43%</strong>. Por criterio, solo <code>AF-03</code> + <code>AF-02</code> explican el <strong>50.82%</strong> del riesgo.
+            <strong>Lectura 80/20 (32 DEF):</strong> Al integrar <code>DEF-31</code> y <code>DEF-32</code> (ambos críticos), <em>Seguridad/Dashboard/Advice</em> asciende al 3.er lugar (20 pts). Junto a <em>Préstamo</em> (35), <em>Libro</em> (22), <em>Usuario</em> (19) y <em>Frontend</em> (17) concentran el <strong>85.61%</strong> del riesgo ponderado.
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h3>Gráfico de Control p — Proporción de Fallo por Unidad (N = 55, p̄ = 54.55%)</h3>
+            <h3>Gráfico de Control p Consolidado (N = 85 pruebas, p̄ = 56.47%)</h3>
           </div>
           <div class="canvas-wrap"><canvas id="chart-p"></canvas></div>
           <div class="note-box">
-            <strong>Control Estadístico:</strong> <code>0</code> puntos exceden 3σ (inmadurez sistémica centrada en 54.55%), pero <strong>3 unidades activan alerta 2σ–3σ</strong>: <em>Controladores/Advice</em> (100%) y <em>Frontend React</em> (100%) en límite superior crítico, y <em>UsuarioServiceImplTest</em> (20%) en límite inferior positivo.
+            <strong>Control Estadístico:</strong> Ningún punto rompe 3σ (inmadurez sistémica centrada en 56.47%). Las capas frontera <em>WebSlice</em> (100%), <em>Frontend</em> (100%) e <em>Integración PI</em> (65%) permanecen sobre la línea central, mientras <em>UsuarioServiceImplTest</em> (20%) destaca en alerta inferior positiva (&lt; 2σ).
           </div>
         </div>
 
@@ -297,36 +377,40 @@
           </div>
           <div class="canvas-wrap"><canvas id="chart-density"></canvas></div>
           <div class="note-box">
-            <strong>Nota Técnica IDDP-C:</strong> El indicador oficial usa <strong>7 módulos</strong> agrupando <code>Seguridad</code> + <code>GlobalExceptionHandler</code> en <em>Seguridad/Dashboard/Advice</em> (<strong>122 / 7 = 17.43</strong>; 6.05× vs. IDDP E1 = 2.88). Desagregando los 8 componentes del CSV resulta <strong>122 / 8 = 15.25</strong> (igualmente Rojo &gt; 2.50).
+            <strong>Evolución IDDP-C:</strong> De <strong>2.88</strong> en DAS (E1) a <strong>17.43</strong> en línea base PU (30 DEF) y <strong>18.86</strong> al incorporar los 2 defectos arquitectónicos de integración (<strong>132 pts / 7 módulos</strong>; 8 componentes CSV: 16.50).
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h3>Correlación — Panel Metodológico (PEARSON-E1/E2) y Exploratorio Real</h3>
+            <h3>Correlación Real PEARSON-E2 (r = 0.9193) &amp; Gobernanza IA (TR-IA-E2 = 21.05%)</h3>
+            <div>
+              <button class="toggle-btn active" id="btn-corr-jira" onclick="renderCorr('jira')">Worklogs Jira (53.5 h)</button>
+              <button class="toggle-btn" id="btn-corr-units" onclick="renderCorr('units')">Suites PU (n vs d)</button>
+            </div>
           </div>
           <div class="corr-grid">
             <div class="stat-box">
-              <div class="label">PEARSON-E1 (Histórico)</div>
-              <div class="val" style="font-size:1.1rem;color:#cbd5e1;">No calculable (Var = 0)</div>
-              <div class="sub">X = 1.5 h constantes en los 5 roles → s_X = 0 (indeterminado).</div>
+              <div class="label">PEARSON-E2 (Worklogs Jira)</div>
+              <div class="val" style="font-size:1.15rem;color:#4ade80;">r = 0.9193 (Verde)</div>
+              <div class="sub">53.5 h / 5 roles · p = 0.0272 · Var(X) = 5.33</div>
             </div>
             <div class="stat-box">
-              <div class="label">PEARSON-E2 &amp; TR-IA-E2 (Actualizado 2026-12-06)</div>
-              <div class="val" style="font-size:1.1rem;color:#4ade80;">r = 0.9193 · TR-IA = 21.05% (Verde)</div>
-              <div class="sub">53.5 h en Worklogs Jira SCRUM · 8/38 casos IA rechazados en Fase Dinámica.</div>
+              <div class="label">TR-IA-E2 (Auditoría IA)</div>
+              <div class="val" style="font-size:1.15rem;color:#4ade80;">21.05% (8/38)</div>
+              <div class="sub">Banda 10%–30% · TIH-IA: 31.58% (4 mod. + 8 rech.)</div>
             </div>
           </div>
           <div class="canvas-wrap" style="height:215px;"><canvas id="chart-corr"></canvas></div>
           <div class="note-box">
-            <strong>Exploratorio Real (8 unidades PU, n vs. d):</strong> Pearson <strong>r = 0.6674</strong> (p = 0.0706) · Spearman <strong>ρ = 0.7268</strong> (p = 0.0411, significativo α = 0.05). No sustituye a <code>PEARSON-E2</code>.
+            <strong>Validación Estadística y Humana:</strong> <code>PEARSON-E2</code> supera el umbral <code>&gt;= 0.70</code> (<code>r = 0.9193</code>; sensibilidad 32 DEF: <code>r = 0.9148</code>) frente a <code>PEARSON-E1</code> indeterminado (Var=0). En gobernanza IA, <code>TR-IA-E2 = 21.05%</code> mantiene consistencia con E1 (<code>21.21%</code>) evitando <em>automation bias</em>.
           </div>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>3. Tabla Maestra de los 22 Indicadores (Gobernanza y Brechas)</h2>
+      <h2>4. Tabla Maestra de los 23 Indicadores (Gobernanza y Brechas)</h2>
       <div style="overflow-x:auto;">
         <table>
           <thead>
@@ -349,11 +433,11 @@
   </main>
 
   <footer>
-    Generado por <code>scripts_metricas/generar_dashboard_sqa.py</code> · Datos auditados sin modificaciones al código productivo del SUT · Actualizado 2026-12-06 (JaCoCo CCLC, TR-IA-E2, PEARSON-E2 y Jira SCRUM-95/96)
+    Generado automáticamente por <code>scripts_metricas/generar_dashboard_sqa.py</code> · Datos auditados (0 cambios al SUT) · Corte 2026-12-06 20:30 -04:00
   </footer>
 
   <script>
-    const SQA_DATA = {"cutoff_timestamp": "2026-12-06 (Fase Dinámica Completa)", "jira_project": "Equipo 11 SQA (SCRUM) — Sincronizado (SCRUM-3..96, 43 enlaces)", "iddp_c_official": 17.43, "iddp_c_raw_8": 15.25, "total_weighted_points": 122, "metrics": [{"entrega": "Entrega 1", "id": "CEE", "nombre": "Cobertura de Escenarios de Error", "tipo": "Producto", "valor": "40.00% (2/5)", "umbral": ">= 90.00%", "brecha": "-50.00 pp", "semaforo": "Rojo", "valor_num": 40.0, "umbral_num": 90.0, "nota": "60% de HU sin escenarios de error"}, {"entrega": "Entrega 1", "id": "IDDP", "nombre": "Densidad de Defectos Ponderada (DAS)", "tipo": "Producto", "valor": "2.88 (23/8)", "umbral": "<= 0.50", "brecha": "+2.38", "semaforo": "Rojo", "valor_num": 2.88, "umbral_num": 0.5, "nota": "2 Crít, 4 May, 1 Men en 8 vistas"}, {"entrega": "Entrega 1", "id": "INAR", "nombre": "Índice de No Ambigüedad de Requisitos", "tipo": "Producto", "valor": "25.00% (1/4)", "umbral": ">= 95.00%", "brecha": "-70.00 pp", "semaforo": "Rojo", "valor_num": 25.0, "umbral_num": 95.0, "nota": "75% de RS ambiguos/inverificables"}, {"entrega": "Entrega 1", "id": "CTF", "nombre": "Criterios de Tolerancia a Fallos (DAS)", "tipo": "Producto", "valor": "0.00% (0/4)", "umbral": "100.00%", "brecha": "-100.00 pp", "semaforo": "Rojo", "valor_num": 0.0, "umbral_num": 100.0, "nota": "0 de 4 criterios TF conformes en DAS"}, {"entrega": "Entrega 1", "id": "TERN-E1", "nombre": "Eficacia en Resolución de NC (E1)", "tipo": "Proceso", "valor": "0.00% (0/26)", "umbral": "100.00%", "brecha": "-100.00 pp", "semaforo": "Rojo", "valor_num": 0.0, "umbral_num": 100.0, "nota": "Excluye 7 NC rechazadas en sesión"}, {"entrega": "Entrega 1", "id": "TR-IA-E1", "nombre": "Tasa de Rechazo de Hallazgos (E1)", "tipo": "Proceso", "valor": "21.21% (7/33)", "umbral": "10% - 30%", "brecha": "0.00 pp", "semaforo": "Verde", "valor_num": 21.21, "umbral_num": 20.0, "nota": "Filtro crítico humano activo"}, {"entrega": "Entrega 1", "id": "DENS-NC", "nombre": "Densidad de NC Documental (Global)", "tipo": "Proceso", "valor": "0.76 NC/pág.", "umbral": "<= 0.50", "brecha": "+0.26", "semaforo": "Rojo", "valor_num": 0.76, "umbral_num": 0.5, "nota": "Brief 0.50 | ERS 2.00 | DAS 0.35"}, {"entrega": "Entrega 1", "id": "SPI-SQA-E1", "nombre": "Desempeño del Cronograma SQA (Iter. 1)", "tipo": "Proyecto", "valor": "1.00 (13/13)", "umbral": ">= 1.00", "brecha": "0.00", "semaforo": "Verde", "valor_num": 1.0, "umbral_num": 1.0, "nota": "100% hitos E1 en plazo"}, {"entrega": "Entrega 1", "id": "PEARSON-E1", "nombre": "Correlación Esfuerzo vs. NC (Iter. 1)", "tipo": "Proyecto", "valor": "No calculable", "umbral": ">= 0.70", "brecha": "N/A", "semaforo": "N/A", "valor_num": null, "umbral_num": 0.7, "nota": "Caso borde Var(X)=0 (X=1.5h cte.)"}, {"entrega": "Entrega 2", "id": "ICCC-WT", "nombre": "Cumplimiento Confiabilidad Walkthrough", "tipo": "Producto", "valor": "2.44% (1/41)", "umbral": ">= 85.00%", "brecha": "-82.56 pp", "semaforo": "Rojo", "valor_num": 2.44, "umbral_num": 85.0, "nota": "Sin falla: 19.51% | Falla: 80.49%"}, {"entrega": "Entrega 2", "id": "ICCC-INS", "nombre": "Cumplimiento Inspección de Código", "tipo": "Producto", "valor": "0.00% (0/22)", "umbral": ">= 85.00%", "brecha": "-85.00 pp", "semaforo": "Rojo", "valor_num": 0.0, "umbral_num": 85.0, "nota": "16 conf. PU + 6 estática/WT"}, {"entrega": "Entrega 2", "id": "TAPD", "nombre": "Tasa de Aprobación Pruebas Dinámicas", "tipo": "Producto", "valor": "43.53% (37/85)", "umbral": ">= 95.00%", "brecha": "-51.47 pp", "semaforo": "Rojo", "valor_num": 43.53, "umbral_num": 95.0, "nota": "55 PU (45.45%) + 20 PI (35%) + 10 E2E (50%)"}, {"entrega": "Entrega 2", "id": "CCLC", "nombre": "Cobertura de Código en Lógica Crítica", "tipo": "Producto", "valor": "60.36% BE / 20.70% FE", "umbral": ">= 70.00%", "brecha": "-9.64 pp BE", "semaforo": "Rojo", "valor_num": 60.36, "umbral_num": 70.0, "nota": "JaCoCo BE: 405/671 líneas (50.37% PU); FE Jest 20.70%"}, {"entrega": "Entrega 2", "id": "TTFA", "nombre": "Tasa de Tolerancia a Fallos (Negativos)", "tipo": "Producto", "valor": "52.63% (10/19)", "umbral": "100.00%", "brecha": "-47.37 pp", "semaforo": "Rojo", "valor_num": 52.63, "umbral_num": 100.0, "nota": "Capa HTTP/UI: 0.00% (0/11)"}, {"entrega": "Entrega 2", "id": "IDDP-C", "nombre": "Densidad Ponderada de Defectos en Código", "tipo": "Producto", "valor": "17.43 (122/7)", "umbral": "<= 1.00", "brecha": "+16.43", "semaforo": "Rojo", "valor_num": 17.43, "umbral_num": 1.0, "nota": "Oficial 7 mód. (+DEF-31/32 SCRUM-95/96)"}, {"entrega": "Entrega 2", "id": "TERN-G", "nombre": "Eficacia en Resolución Global (E1+E2)", "tipo": "Proceso", "valor": "0.00% (0/91)", "umbral": "100.00%", "brecha": "-100.00 pp", "semaforo": "Rojo", "valor_num": 0.0, "umbral_num": 100.0, "nota": "26 NC + 33 WT + 32 DEF en línea base"}, {"entrega": "Entrega 2", "id": "DRE", "nombre": "Eficiencia Remoción Defectos (Pre-Sistema)", "tipo": "Proceso", "valor": "100.00% (89/89)", "umbral": ">= 85.00%", "brecha": "+15.00 pp", "semaforo": "Verde", "valor_num": 100.0, "umbral_num": 85.0, "nota": "89 defectos aislados antes de sistema"}, {"entrega": "Entrega 2", "id": "TR-IA-E2", "nombre": "Tasa de Rechazo de Salidas IA (Iter. 2)", "tipo": "Proceso", "valor": "21.05% (8/38)", "umbral": "10% - 30%", "brecha": "0.00 pp", "semaforo": "Verde", "valor_num": 21.05, "umbral_num": 20.0, "nota": "26 acept., 4 modif., 8 rech. (ISO 29119)"}, {"entrega": "Entrega 2", "id": "ITBED", "nombre": "Trazabilidad Bidireccional Estática–Dinámica", "tipo": "Proceso", "valor": "100.00% (32/32)", "umbral": "100.00%", "brecha": "0.00 pp", "semaforo": "Verde", "valor_num": 100.0, "umbral_num": 100.0, "nota": "100% criterios AF/DI/TF/RE; 43 enlaces Jira"}, {"entrega": "Entrega 2", "id": "SPI-SQA-E2", "nombre": "Desempeño del Cronograma SQA (Iter. 2)", "tipo": "Proyecto", "valor": "1.00 (2/2)", "umbral": ">= 1.00", "brecha": "0.00", "semaforo": "Verde", "valor_num": 1.0, "umbral_num": 1.0, "nota": "Entregables técnicos al día al 06/12"}, {"entrega": "Entrega 2", "id": "ICEP", "nombre": "Cobertura Ejecución Plan Pruebas (Din.)", "tipo": "Proyecto", "valor": "100.00% (85/85)", "umbral": "100.00%", "brecha": "0.00 pp", "semaforo": "Verde", "valor_num": 100.0, "umbral_num": 100.0, "nota": "55 PU + 20 PI (PostgreSQL) + 10 E2E"}, {"entrega": "Entrega 2", "id": "PEARSON-E2", "nombre": "Correlación Esfuerzo vs. Defectos (Iter. 2)", "tipo": "Proyecto", "valor": "0.9193", "umbral": ">= 0.70", "brecha": "+0.2193", "semaforo": "Verde", "valor_num": 0.9193, "umbral_num": 0.7, "nota": "53.5 h reales en Worklogs Jira SCRUM"}], "e1_density": [{"artefacto": "Brief (6 págs)", "nc": 3, "densidad": 0.5}, {"artefacto": "ERS (8 págs)", "nc": 16, "densidad": 2.0}, {"artefacto": "DAS (20 págs)", "nc": 7, "densidad": 0.35}, {"artefacto": "Global E1 (34 págs)", "nc": 26, "densidad": 0.76}], "pareto_7_modules": [{"Modulo_Oficial_7": "Préstamo", "Frecuencia": 7, "Puntos_Ponderados": 35, "Pct_Puntos": 0.28688524590163933, "Pct_Acum_Puntos": 0.28688524590163933, "Pct_Frecuencia": 0.23333333333333334, "Pct_Acum_Frecuencia": 0.23333333333333334, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Libro", "Frecuencia": 6, "Puntos_Ponderados": 22, "Pct_Puntos": 0.18032786885245902, "Pct_Acum_Puntos": 0.4672131147540983, "Pct_Frecuencia": 0.2, "Pct_Acum_Frecuencia": 0.43333333333333335, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Usuario", "Frecuencia": 5, "Puntos_Ponderados": 19, "Pct_Puntos": 0.1557377049180328, "Pct_Acum_Puntos": 0.6229508196721312, "Pct_Frecuencia": 0.16666666666666666, "Pct_Acum_Frecuencia": 0.6, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Frontend", "Frecuencia": 5, "Puntos_Ponderados": 17, "Pct_Puntos": 0.13934426229508196, "Pct_Acum_Puntos": 0.7622950819672132, "Pct_Frecuencia": 0.16666666666666666, "Pct_Acum_Frecuencia": 0.7666666666666666, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Editorial", "Frecuencia": 2, "Puntos_Ponderados": 10, "Pct_Puntos": 0.08196721311475409, "Pct_Acum_Puntos": 0.8442622950819673, "Pct_Frecuencia": 0.06666666666666667, "Pct_Acum_Frecuencia": 0.8333333333333333, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Seguridad/Dashboard/Advice", "Frecuencia": 2, "Puntos_Ponderados": 10, "Pct_Puntos": 0.08196721311475409, "Pct_Acum_Puntos": 0.9262295081967213, "Pct_Frecuencia": 0.06666666666666667, "Pct_Acum_Frecuencia": 0.8999999999999999, "Zona_Pareto": "Resto (20%)"}, {"Modulo_Oficial_7": "Autor", "Frecuencia": 3, "Puntos_Ponderados": 9, "Pct_Puntos": 0.07377049180327869, "Pct_Acum_Puntos": 1.0, "Pct_Frecuencia": 0.1, "Pct_Acum_Frecuencia": 0.9999999999999999, "Zona_Pareto": "Resto (20%)"}], "pareto_8_components": [{"Components": "Préstamo", "Frecuencia": 7, "Puntos_Ponderados": 35, "Pct_Puntos": 0.28688524590163933, "Pct_Acum_Puntos": 0.28688524590163933, "Pct_Frecuencia": 0.23333333333333334, "Pct_Acum_Frecuencia": 0.23333333333333334, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Libro", "Frecuencia": 6, "Puntos_Ponderados": 22, "Pct_Puntos": 0.18032786885245902, "Pct_Acum_Puntos": 0.4672131147540983, "Pct_Frecuencia": 0.2, "Pct_Acum_Frecuencia": 0.43333333333333335, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Usuario", "Frecuencia": 5, "Puntos_Ponderados": 19, "Pct_Puntos": 0.1557377049180328, "Pct_Acum_Puntos": 0.6229508196721312, "Pct_Frecuencia": 0.16666666666666666, "Pct_Acum_Frecuencia": 0.6, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Frontend", "Frecuencia": 5, "Puntos_Ponderados": 17, "Pct_Puntos": 0.13934426229508196, "Pct_Acum_Puntos": 0.7622950819672132, "Pct_Frecuencia": 0.16666666666666666, "Pct_Acum_Frecuencia": 0.7666666666666666, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Editorial", "Frecuencia": 2, "Puntos_Ponderados": 10, "Pct_Puntos": 0.08196721311475409, "Pct_Acum_Puntos": 0.8442622950819673, "Pct_Frecuencia": 0.06666666666666667, "Pct_Acum_Frecuencia": 0.8333333333333333, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Autor", "Frecuencia": 3, "Puntos_Ponderados": 9, "Pct_Puntos": 0.07377049180327869, "Pct_Acum_Puntos": 0.9180327868852459, "Pct_Frecuencia": 0.1, "Pct_Acum_Frecuencia": 0.9333333333333332, "Zona_Pareto": "Resto (20%)"}, {"Components": "GlobalExceptionHandler", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.040983606557377046, "Pct_Acum_Puntos": 0.959016393442623, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.9666666666666666, "Zona_Pareto": "Resto (20%)"}, {"Components": "Seguridad", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.040983606557377046, "Pct_Acum_Puntos": 1.0, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.9999999999999999, "Zona_Pareto": "Resto (20%)"}], "pareto_criteria": [{"Criterio_Principal": "AF-03", "Frecuencia": 8, "Puntos_Ponderados": 36, "Pct_Puntos": 0.29508196721311475, "Pct_Acum_Puntos": 0.29508196721311475, "Pct_Frecuencia": 0.26666666666666666, "Pct_Acum_Frecuencia": 0.26666666666666666, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "AF-02", "Frecuencia": 6, "Puntos_Ponderados": 26, "Pct_Puntos": 0.21311475409836064, "Pct_Acum_Puntos": 0.5081967213114754, "Pct_Frecuencia": 0.2, "Pct_Acum_Frecuencia": 0.4666666666666667, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "AF-04", "Frecuencia": 3, "Puntos_Ponderados": 11, "Pct_Puntos": 0.09016393442622951, "Pct_Acum_Puntos": 0.5983606557377049, "Pct_Frecuencia": 0.1, "Pct_Acum_Frecuencia": 0.5666666666666667, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "TF-01", "Frecuencia": 3, "Puntos_Ponderados": 11, "Pct_Puntos": 0.09016393442622951, "Pct_Acum_Puntos": 0.6885245901639344, "Pct_Frecuencia": 0.1, "Pct_Acum_Frecuencia": 0.6666666666666666, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "DI-01", "Frecuencia": 2, "Puntos_Ponderados": 6, "Pct_Puntos": 0.04918032786885246, "Pct_Acum_Puntos": 0.7377049180327868, "Pct_Frecuencia": 0.06666666666666667, "Pct_Acum_Frecuencia": 0.7333333333333333, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "AF-05", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.040983606557377046, "Pct_Acum_Puntos": 0.7786885245901639, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.7666666666666666, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "AF-06", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.040983606557377046, "Pct_Acum_Puntos": 0.819672131147541, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.7999999999999999, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "RE-01", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.040983606557377046, "Pct_Acum_Puntos": 0.8606557377049181, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.8333333333333333, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "TF-06", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.040983606557377046, "Pct_Acum_Puntos": 0.9016393442622952, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.8666666666666666, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "DI-02", "Frecuencia": 1, "Puntos_Ponderados": 3, "Pct_Puntos": 0.02459016393442623, "Pct_Acum_Puntos": 0.9262295081967215, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.8999999999999999, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "RE-03", "Frecuencia": 1, "Puntos_Ponderados": 3, "Pct_Puntos": 0.02459016393442623, "Pct_Acum_Puntos": 0.9508196721311477, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.9333333333333332, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "TF-04", "Frecuencia": 1, "Puntos_Ponderados": 3, "Pct_Puntos": 0.02459016393442623, "Pct_Acum_Puntos": 0.975409836065574, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.9666666666666666, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "TF-07", "Frecuencia": 1, "Puntos_Ponderados": 3, "Pct_Puntos": 0.02459016393442623, "Pct_Acum_Puntos": 1.0000000000000002, "Pct_Frecuencia": 0.03333333333333333, "Pct_Acum_Frecuencia": 0.9999999999999999, "Zona_Pareto": "Resto (20%)"}], "p_chart_units": {"p_bar": 0.5455, "rows": [{"Unidad": "UsuarioServiceImplTest", "n": 10, "defectos": 2, "p_j": 0.2, "p_bar": 0.5454545454545454, "sigma_j": 0.1574591643244434, "LCI_3sigma": 0.07307705248121521, "LCS_3sigma": 1.0, "LCI_2sigma": 0.2305362168056586, "LCS_2sigma": 0.8603728741034322, "Estado_Control": "Alerta (zona 2σ–3σ)"}, {"Unidad": "PrestamoServiceImplTest", "n": 16, "defectos": 7, "p_j": 0.4375, "p_bar": 0.5454545454545454, "sigma_j": 0.1244823994329923, "LCI_3sigma": 0.17200734715556854, "LCS_3sigma": 0.9189017437535223, "LCI_2sigma": 0.2964897465885608, "LCS_2sigma": 0.7944193443205301, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "LibroServiceImplTest", "n": 10, "defectos": 5, "p_j": 0.5, "p_bar": 0.5454545454545454, "sigma_j": 0.1574591643244434, "LCI_3sigma": 0.07307705248121521, "LCS_3sigma": 1.0, "LCI_2sigma": 0.2305362168056586, "LCS_2sigma": 0.8603728741034322, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "AutorServiceImplTest", "n": 4, "defectos": 2, "p_j": 0.5, "p_bar": 0.5454545454545454, "sigma_j": 0.2489647988659846, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.047524947722576205, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "EditorialServiceImplTest", "n": 2, "defectos": 1, "p_j": 0.5, "p_bar": 0.5454545454545454, "sigma_j": 0.35208939510976517, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.0, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "DtoBeanValidationUnitTest", "n": 2, "defectos": 2, "p_j": 1.0, "p_bar": 0.5454545454545454, "sigma_j": 0.35208939510976517, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.0, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "Controladores/Advice (@WebMvcTest)", "n": 6, "defectos": 6, "p_j": 1.0, "p_bar": 0.5454545454545454, "sigma_j": 0.20327890704543544, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.13889673136367453, "LCS_2sigma": 0.9520123595454163, "Estado_Control": "Alerta (zona 2σ–3σ)"}, {"Unidad": "Frontend React (Jest)", "n": 5, "defectos": 5, "p_j": 1.0, "p_bar": 0.5454545454545454, "sigma_j": 0.22268088570756164, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.10009277403942213, "LCS_2sigma": 0.9908163168696686, "Estado_Control": "Alerta (zona 2σ–3σ)"}]}, "p_chart_sub": {"p_bar": 0.5455, "rows": [{"Subcaracteristica": "Madurez / Ausencia de fallos", "n": 26, "defectos": 12, "p_j": 0.46153846153846156, "p_bar": 0.5454545454545454, "sigma_j": 0.09765202827810449, "LCI_3sigma": 0.25249846062023196, "LCS_3sigma": 0.8384106302888589, "LCI_2sigma": 0.35015048889833644, "LCS_2sigma": 0.7407586020107544, "Estado_Control": "Bajo control estadístico"}, {"Subcaracteristica": "Disponibilidad", "n": 4, "defectos": 4, "p_j": 1.0, "p_bar": 0.5454545454545454, "sigma_j": 0.2489647988659846, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.047524947722576205, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Subcaracteristica": "Tolerancia a fallos", "n": 19, "defectos": 9, "p_j": 0.47368421052631576, "p_bar": 0.5454545454545454, "sigma_j": 0.11423288407955333, "LCI_3sigma": 0.20275589321588544, "LCS_3sigma": 0.8881531976932053, "LCI_2sigma": 0.31698877729543873, "LCS_2sigma": 0.7739203136136521, "Estado_Control": "Bajo control estadístico"}, {"Subcaracteristica": "Recuperabilidad", "n": 6, "defectos": 5, "p_j": 0.8333333333333334, "p_bar": 0.5454545454545454, "sigma_j": 0.20327890704543544, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.13889673136367453, "LCS_2sigma": 0.9520123595454163, "Estado_Control": "Bajo control estadístico"}]}, "correlations": {"pearson_e1_edge_case": {"x_hours": [1.5, 1.5, 1.5, 1.5, 1.5], "mean_x": 1.5, "var_x": 0.0, "sd_x": 0.0, "r": null, "status": "No calculable (Varianza de X = 0; esfuerzo constante 1.5 h por los 5 integrantes)"}, "pearson_e2_status": "Calculado (53.5 h reales en Worklogs Jira SCRUM; r = 0.9193 — Verde)", "exploratory_suite_size_vs_defects": {"n_units": 8, "pearson_r": 0.6674, "pearson_p_value": 0.0706, "spearman_rho": 0.7268, "spearman_p_value": 0.0411}, "exploratory_suite_size_vs_fail_rate": {"pearson_r": -0.5047, "pearson_p_value": 0.2021, "spearman_rho": -0.5574, "spearman_p_value": 0.1512}}};
+    const SQA_DATA = {"cutoff_timestamp": "2026-12-06 20:30 -04:00", "historical_baseline_cutoff": "2026-12-05 19:08 -04:00", "jira_project": "Equipo 11 SQA (SCRUM) — 96 ítems / 53.5 h en Worklogs", "iddp_c_official": 18.86, "iddp_c_raw_8": 16.5, "unit_baseline_iddp_c": 17.43, "total_weighted_points": 132, "metrics": [{"entrega": "Entrega 1", "id": "CEE", "nombre": "Cobertura de Escenarios de Error", "tipo": "Producto", "valor": "40.00% (2/5)", "umbral": ">= 90.00%", "brecha": "-50.00 pp", "semaforo": "Rojo", "valor_num": 40.0, "umbral_num": 90.0, "nota": "60% de HU sin escenarios de error"}, {"entrega": "Entrega 1", "id": "IDDP", "nombre": "Densidad de Defectos Ponderada (DAS)", "tipo": "Producto", "valor": "2.88 (23/8)", "umbral": "<= 0.50", "brecha": "+2.38", "semaforo": "Rojo", "valor_num": 2.88, "umbral_num": 0.5, "nota": "2 Crít, 4 May, 1 Men en 8 vistas"}, {"entrega": "Entrega 1", "id": "INAR", "nombre": "Índice de No Ambigüedad de Requisitos", "tipo": "Producto", "valor": "25.00% (1/4)", "umbral": ">= 95.00%", "brecha": "-70.00 pp", "semaforo": "Rojo", "valor_num": 25.0, "umbral_num": 95.0, "nota": "75% de RS ambiguos/inverificables"}, {"entrega": "Entrega 1", "id": "CTF", "nombre": "Criterios de Tolerancia a Fallos (DAS)", "tipo": "Producto", "valor": "0.00% (0/4)", "umbral": "100.00%", "brecha": "-100.00 pp", "semaforo": "Rojo", "valor_num": 0.0, "umbral_num": 100.0, "nota": "0 de 4 criterios TF conformes en DAS"}, {"entrega": "Entrega 1", "id": "TERN-E1", "nombre": "Eficacia en Resolución de NC (E1)", "tipo": "Proceso", "valor": "0.00% (0/26)", "umbral": "100.00%", "brecha": "-100.00 pp", "semaforo": "Rojo", "valor_num": 0.0, "umbral_num": 100.0, "nota": "26 NC confirmadas abiertas (7 rechazadas not planned)"}, {"entrega": "Entrega 1", "id": "TR-IA-E1", "nombre": "Tasa de Rechazo de Hallazgos (E1)", "tipo": "Proceso", "valor": "21.21% (7/33)", "umbral": "10% - 30%", "brecha": "0.00 pp", "semaforo": "Verde", "valor_num": 21.21, "umbral_num": 20.0, "nota": "Filtro crítico humano activo en banda óptima"}, {"entrega": "Entrega 1", "id": "DENS-NC", "nombre": "Densidad de NC Documental (Global)", "tipo": "Proceso", "valor": "0.76 NC/pág.", "umbral": "<= 0.50", "brecha": "+0.26", "semaforo": "Rojo", "valor_num": 0.76, "umbral_num": 0.5, "nota": "Brief 0.50 | ERS 2.00 | DAS 0.35"}, {"entrega": "Entrega 1", "id": "SPI-SQA-E1", "nombre": "Desempeño del Cronograma SQA (Iter. 1)", "tipo": "Proyecto", "valor": "1.00 (13/13)", "umbral": ">= 1.00", "brecha": "0.00", "semaforo": "Verde", "valor_num": 1.0, "umbral_num": 1.0, "nota": "100% hitos E1 en plazo"}, {"entrega": "Entrega 1", "id": "PEARSON-E1", "nombre": "Correlación Esfuerzo vs. NC (Iter. 1)", "tipo": "Proyecto", "valor": "No calculable", "umbral": ">= 0.70", "brecha": "N/A", "semaforo": "N/A", "valor_num": null, "umbral_num": 0.7, "nota": "Caso borde Var(X)=0 (X=1.5h cte.)"}, {"entrega": "Entrega 2", "id": "ICCC-WT", "nombre": "Cumplimiento Confiabilidad Walkthrough", "tipo": "Producto", "valor": "2.44% (1/41)", "umbral": ">= 85.00%", "brecha": "-82.56 pp", "semaforo": "Rojo", "valor_num": 2.44, "umbral_num": 85.0, "nota": "Sin falla: 19.51% (8/41) | Falla: 80.49% (33/41)"}, {"entrega": "Entrega 2", "id": "ICCC-INS", "nombre": "Cumplimiento Inspección de Código", "tipo": "Producto", "valor": "0.00% (0/22)", "umbral": ">= 85.00%", "brecha": "-85.00 pp", "semaforo": "Rojo", "valor_num": 0.0, "umbral_num": 85.0, "nota": "0/22 criterios conformes; 29 hallazgos H-01..H-29"}, {"entrega": "Entrega 2", "id": "TAPD", "nombre": "Tasa de Aprobación Global Dinámica (85)", "tipo": "Producto", "valor": "43.53% (37/85)", "umbral": ">= 95.00%", "brecha": "-51.47 pp", "semaforo": "Rojo", "valor_num": 43.53, "umbral_num": 95.0, "nota": "PU 45.45% (25/55) | PI 35.00% (7/20) | E2E 50.00% (5/10)"}, {"entrega": "Entrega 2", "id": "CCLC", "nombre": "Cobertura de Código Frontend (Jest)", "tipo": "Producto", "valor": "20.70% (159/768)", "umbral": ">= 70.00%", "brecha": "-49.30 pp", "semaforo": "Rojo", "valor_num": 20.7, "umbral_num": 70.0, "nota": "Statements 20.70%, Branches 9.57%, Lines 20.64%"}, {"entrega": "Entrega 2", "id": "TTFA", "nombre": "Tasa de Tolerancia a Fallos (Negativos)", "tipo": "Producto", "valor": "52.63% (10/19)", "umbral": "100.00%", "brecha": "-47.37 pp", "semaforo": "Rojo", "valor_num": 52.63, "umbral_num": 100.0, "nota": "Unitaria 52.63% (10/19) | Capa API/UI 0.00%"}, {"entrega": "Entrega 2", "id": "IDDP-C", "nombre": "Densidad Ponderada de Defectos en Código", "tipo": "Producto", "valor": "18.86 (132/7)", "umbral": "<= 1.00", "brecha": "+17.86", "semaforo": "Rojo", "valor_num": 18.86, "umbral_num": 1.0, "nota": "32 DEF = 132/7 (18.86); 8 comp: 16.50; base 30 DEF: 17.43"}, {"entrega": "Entrega 2", "id": "TERN-G", "nombre": "Eficacia en Resolución Global (E1+E2)", "tipo": "Proceso", "valor": "0.00% (0/91)", "umbral": "100.00%", "brecha": "-100.00 pp", "semaforo": "Rojo", "valor_num": 0.0, "umbral_num": 100.0, "nota": "26 NC + 33 WT + 32 DEF = 91 abiertos (SUT intacto)"}, {"entrega": "Entrega 2", "id": "DRE", "nombre": "Eficiencia Remoción Defectos (Pre-Lib.)", "tipo": "Proceso", "valor": "100.00% (91/91)", "umbral": ">= 85.00%", "brecha": "+15.00 pp", "semaforo": "Verde", "valor_num": 100.0, "umbral_num": 85.0, "nota": "91 defectos aislados en SQA vs 0 en producción"}, {"entrega": "Entrega 2", "id": "TR-IA-E2", "nombre": "Tasa de Rechazo de Salidas IA (Iter. 2)", "tipo": "Proceso", "valor": "21.05% (8/38)", "umbral": "10% - 30%", "brecha": "0.00 pp", "semaforo": "Verde", "valor_num": 21.05, "umbral_num": 20.0, "nota": "Bitácora BRH-01..38 auditada; TIH-IA = 31.58% (12/38)"}, {"entrega": "Entrega 2", "id": "ITBED", "nombre": "Trazabilidad Bidireccional Estática–Dinámica", "tipo": "Proceso", "valor": "100.00% (32/32)", "umbral": "100.00%", "brecha": "0.00 pp", "semaforo": "Verde", "valor_num": 100.0, "umbral_num": 100.0, "nota": "100% DEF-01..32 trazados a criterios AF/DI/TF/RE y Jira SCRUM"}, {"entrega": "Entrega 2", "id": "SPI-SQA-E2", "nombre": "Desempeño del Cronograma SQA (Iter. 2)", "tipo": "Proyecto", "valor": "1.00 (5/5)", "umbral": ">= 1.00", "brecha": "0.00", "semaforo": "Verde", "valor_num": 1.0, "umbral_num": 1.0, "nota": "Estática, Dinámica 85 casos, Auditoría, Métricas y DevOp al día"}, {"entrega": "Entrega 2", "id": "ICEP", "nombre": "Cobertura Ejecución Plan Pruebas (85)", "tipo": "Proyecto", "valor": "100.00% (85/85)", "umbral": "100.00%", "brecha": "0.00 pp", "semaforo": "Verde", "valor_num": 100.0, "umbral_num": 100.0, "nota": "55 PU + 20 PI PostgreSQL + 10 PS Playwright Chrome"}, {"entrega": "Entrega 2", "id": "PEARSON-E2", "nombre": "Correlación Esfuerzo vs. Defectos (Iter. 2)", "tipo": "Proyecto", "valor": "0.9193 (r)", "umbral": ">= 0.70", "brecha": "+0.2193", "semaforo": "Verde", "valor_num": 91.93, "umbral_num": 70.0, "nota": "53.5 h Jira SCRUM (18 worklogs); p=0.0272; Var(X)=5.3250"}, {"entrega": "Entrega 2", "id": "CCLC-BACKEND", "nombre": "Cobertura de Código Backend (JaCoCo)", "tipo": "Producto", "valor": "60.36% (405/671)", "umbral": ">= 70.00%", "brecha": "-9.64 pp", "semaforo": "Rojo", "valor_num": 60.36, "umbral_num": 70.0, "nota": "70 pruebas BE: 60.36% líneas (40.76% ramas); PU solas: 50.37%"}], "e1_density": [{"artefacto": "Brief (6 págs)", "nc": 3, "densidad": 0.5}, {"artefacto": "ERS (8 págs)", "nc": 16, "densidad": 2.0}, {"artefacto": "DAS (20 págs)", "nc": 7, "densidad": 0.35}, {"artefacto": "Global E1 (34 págs)", "nc": 26, "densidad": 0.76}], "pareto_7_modules": [{"Modulo_Oficial_7": "Préstamo", "Frecuencia": 7, "Puntos_Ponderados": 35, "Pct_Puntos": 0.26515151515151514, "Pct_Acum_Puntos": 0.26515151515151514, "Pct_Frecuencia": 0.21875, "Pct_Acum_Frecuencia": 0.21875, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Libro", "Frecuencia": 6, "Puntos_Ponderados": 22, "Pct_Puntos": 0.16666666666666666, "Pct_Acum_Puntos": 0.43181818181818177, "Pct_Frecuencia": 0.1875, "Pct_Acum_Frecuencia": 0.40625, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Seguridad/Dashboard/Advice", "Frecuencia": 4, "Puntos_Ponderados": 20, "Pct_Puntos": 0.15151515151515152, "Pct_Acum_Puntos": 0.5833333333333333, "Pct_Frecuencia": 0.125, "Pct_Acum_Frecuencia": 0.53125, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Usuario", "Frecuencia": 5, "Puntos_Ponderados": 19, "Pct_Puntos": 0.14393939393939395, "Pct_Acum_Puntos": 0.7272727272727272, "Pct_Frecuencia": 0.15625, "Pct_Acum_Frecuencia": 0.6875, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Frontend", "Frecuencia": 5, "Puntos_Ponderados": 17, "Pct_Puntos": 0.12878787878787878, "Pct_Acum_Puntos": 0.856060606060606, "Pct_Frecuencia": 0.15625, "Pct_Acum_Frecuencia": 0.84375, "Zona_Pareto": "Vital Few (80%)"}, {"Modulo_Oficial_7": "Editorial", "Frecuencia": 2, "Puntos_Ponderados": 10, "Pct_Puntos": 0.07575757575757576, "Pct_Acum_Puntos": 0.9318181818181818, "Pct_Frecuencia": 0.0625, "Pct_Acum_Frecuencia": 0.90625, "Zona_Pareto": "Resto (20%)"}, {"Modulo_Oficial_7": "Autor", "Frecuencia": 3, "Puntos_Ponderados": 9, "Pct_Puntos": 0.06818181818181818, "Pct_Acum_Puntos": 1.0, "Pct_Frecuencia": 0.09375, "Pct_Acum_Frecuencia": 1.0, "Zona_Pareto": "Resto (20%)"}], "pareto_8_components": [{"Components": "Préstamo", "Frecuencia": 7, "Puntos_Ponderados": 35, "Pct_Puntos": 0.26515151515151514, "Pct_Acum_Puntos": 0.26515151515151514, "Pct_Frecuencia": 0.21875, "Pct_Acum_Frecuencia": 0.21875, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Libro", "Frecuencia": 6, "Puntos_Ponderados": 22, "Pct_Puntos": 0.16666666666666666, "Pct_Acum_Puntos": 0.43181818181818177, "Pct_Frecuencia": 0.1875, "Pct_Acum_Frecuencia": 0.40625, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Usuario", "Frecuencia": 5, "Puntos_Ponderados": 19, "Pct_Puntos": 0.14393939393939395, "Pct_Acum_Puntos": 0.5757575757575757, "Pct_Frecuencia": 0.15625, "Pct_Acum_Frecuencia": 0.5625, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Frontend", "Frecuencia": 5, "Puntos_Ponderados": 17, "Pct_Puntos": 0.12878787878787878, "Pct_Acum_Puntos": 0.7045454545454545, "Pct_Frecuencia": 0.15625, "Pct_Acum_Frecuencia": 0.71875, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Editorial", "Frecuencia": 2, "Puntos_Ponderados": 10, "Pct_Puntos": 0.07575757575757576, "Pct_Acum_Puntos": 0.7803030303030303, "Pct_Frecuencia": 0.0625, "Pct_Acum_Frecuencia": 0.78125, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "GlobalExceptionHandler", "Frecuencia": 2, "Puntos_Ponderados": 10, "Pct_Puntos": 0.07575757575757576, "Pct_Acum_Puntos": 0.8560606060606061, "Pct_Frecuencia": 0.0625, "Pct_Acum_Frecuencia": 0.84375, "Zona_Pareto": "Vital Few (80%)"}, {"Components": "Seguridad", "Frecuencia": 2, "Puntos_Ponderados": 10, "Pct_Puntos": 0.07575757575757576, "Pct_Acum_Puntos": 0.9318181818181819, "Pct_Frecuencia": 0.0625, "Pct_Acum_Frecuencia": 0.90625, "Zona_Pareto": "Resto (20%)"}, {"Components": "Autor", "Frecuencia": 3, "Puntos_Ponderados": 9, "Pct_Puntos": 0.06818181818181818, "Pct_Acum_Puntos": 1.0, "Pct_Frecuencia": 0.09375, "Pct_Acum_Frecuencia": 1.0, "Zona_Pareto": "Resto (20%)"}], "pareto_criteria": [{"Criterio_Principal": "AF-03", "Frecuencia": 8, "Puntos_Ponderados": 36, "Pct_Puntos": 0.2727272727272727, "Pct_Acum_Puntos": 0.2727272727272727, "Pct_Frecuencia": 0.25, "Pct_Acum_Frecuencia": 0.25, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "AF-02", "Frecuencia": 6, "Puntos_Ponderados": 26, "Pct_Puntos": 0.19696969696969696, "Pct_Acum_Puntos": 0.46969696969696967, "Pct_Frecuencia": 0.1875, "Pct_Acum_Frecuencia": 0.4375, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "AF-04", "Frecuencia": 3, "Puntos_Ponderados": 11, "Pct_Puntos": 0.08333333333333333, "Pct_Acum_Puntos": 0.553030303030303, "Pct_Frecuencia": 0.09375, "Pct_Acum_Frecuencia": 0.53125, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "TF-01", "Frecuencia": 3, "Puntos_Ponderados": 11, "Pct_Puntos": 0.08333333333333333, "Pct_Acum_Puntos": 0.6363636363636364, "Pct_Frecuencia": 0.09375, "Pct_Acum_Frecuencia": 0.625, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "DI-01", "Frecuencia": 2, "Puntos_Ponderados": 6, "Pct_Puntos": 0.045454545454545456, "Pct_Acum_Puntos": 0.6818181818181818, "Pct_Frecuencia": 0.0625, "Pct_Acum_Frecuencia": 0.6875, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "AF-05", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.03787878787878788, "Pct_Acum_Puntos": 0.7196969696969696, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 0.71875, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "AF-06", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.03787878787878788, "Pct_Acum_Puntos": 0.7575757575757575, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 0.75, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "DI-03", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.03787878787878788, "Pct_Acum_Puntos": 0.7954545454545453, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 0.78125, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "RE-01", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.03787878787878788, "Pct_Acum_Puntos": 0.8333333333333331, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 0.8125, "Zona_Pareto": "Vital Few (80%)"}, {"Criterio_Principal": "TF-02", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.03787878787878788, "Pct_Acum_Puntos": 0.871212121212121, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 0.84375, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "TF-06", "Frecuencia": 1, "Puntos_Ponderados": 5, "Pct_Puntos": 0.03787878787878788, "Pct_Acum_Puntos": 0.9090909090909088, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 0.875, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "DI-02", "Frecuencia": 1, "Puntos_Ponderados": 3, "Pct_Puntos": 0.022727272727272728, "Pct_Acum_Puntos": 0.9318181818181815, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 0.90625, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "RE-03", "Frecuencia": 1, "Puntos_Ponderados": 3, "Pct_Puntos": 0.022727272727272728, "Pct_Acum_Puntos": 0.9545454545454543, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 0.9375, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "TF-04", "Frecuencia": 1, "Puntos_Ponderados": 3, "Pct_Puntos": 0.022727272727272728, "Pct_Acum_Puntos": 0.977272727272727, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 0.96875, "Zona_Pareto": "Resto (20%)"}, {"Criterio_Principal": "TF-07", "Frecuencia": 1, "Puntos_Ponderados": 3, "Pct_Puntos": 0.022727272727272728, "Pct_Acum_Puntos": 0.9999999999999997, "Pct_Frecuencia": 0.03125, "Pct_Acum_Frecuencia": 1.0, "Zona_Pareto": "Resto (20%)"}], "p_chart_dynamic": {"p_bar": 0.5647, "rows": [{"Unidad": "UsuarioServiceImplTest", "n": 10, "defectos": 2, "p_j": 0.2, "p_bar": 0.5647058823529412, "sigma_j": 0.156784294107837, "LCI_3sigma": 0.09435300002943015, "LCS_3sigma": 1.0, "LCI_2sigma": 0.25113729413726715, "LCS_2sigma": 0.8782744705686152, "Estado_Control": "Alerta (zona 2σ–3σ)"}, {"Unidad": "PrestamoServiceImplTest", "n": 16, "defectos": 7, "p_j": 0.4375, "p_bar": 0.5647058823529412, "sigma_j": 0.12394886768062047, "LCI_3sigma": 0.19285927931107977, "LCS_3sigma": 0.9365524853948026, "LCI_2sigma": 0.31680814699170023, "LCS_2sigma": 0.8126036177141821, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "LibroServiceImplTest", "n": 10, "defectos": 5, "p_j": 0.5, "p_bar": 0.5647058823529412, "sigma_j": 0.156784294107837, "LCI_3sigma": 0.09435300002943015, "LCS_3sigma": 1.0, "LCI_2sigma": 0.25113729413726715, "LCS_2sigma": 0.8782744705686152, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "AutorServiceImplTest", "n": 4, "defectos": 2, "p_j": 0.5, "p_bar": 0.5647058823529412, "sigma_j": 0.24789773536124093, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.0689104116304593, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "EditorialServiceImplTest", "n": 2, "defectos": 1, "p_j": 0.5, "p_bar": 0.5647058823529412, "sigma_j": 0.3505803394294433, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.0, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "DtoBeanValidationUnitTest", "n": 2, "defectos": 2, "p_j": 1.0, "p_bar": 0.5647058823529412, "sigma_j": 0.3505803394294433, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.0, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "Controladores/Advice (@WebMvcTest)", "n": 6, "defectos": 6, "p_j": 1.0, "p_bar": 0.5647058823529412, "sigma_j": 0.20240765334217947, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.15989057566858222, "LCS_2sigma": 0.9695211890373001, "Estado_Control": "Alerta (zona 2σ–3σ)"}, {"Unidad": "Frontend React (Jest)", "n": 5, "defectos": 5, "p_j": 1.0, "p_bar": 0.5647058823529412, "sigma_j": 0.22172647509439525, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.12125293216415067, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "Integración (PI-01..20)", "n": 20, "defectos": 13, "p_j": 0.65, "p_bar": 0.5647058823529412, "sigma_j": 0.11086323754719762, "LCI_3sigma": 0.2321161697113483, "LCS_3sigma": 0.897295594994534, "LCI_2sigma": 0.3429794072585459, "LCS_2sigma": 0.7864323574473364, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "Sistema E2E (PS-01..10)", "n": 10, "defectos": 5, "p_j": 0.5, "p_bar": 0.5647058823529412, "sigma_j": 0.156784294107837, "LCI_3sigma": 0.09435300002943015, "LCS_3sigma": 1.0, "LCI_2sigma": 0.25113729413726715, "LCS_2sigma": 0.8782744705686152, "Estado_Control": "Bajo control estadístico"}]}, "p_chart_units": {"p_bar": 0.5455, "rows": [{"Unidad": "UsuarioServiceImplTest", "n": 10, "defectos": 2, "p_j": 0.2, "p_bar": 0.5454545454545454, "sigma_j": 0.1574591643244434, "LCI_3sigma": 0.07307705248121521, "LCS_3sigma": 1.0, "LCI_2sigma": 0.2305362168056586, "LCS_2sigma": 0.8603728741034322, "Estado_Control": "Alerta (zona 2σ–3σ)"}, {"Unidad": "PrestamoServiceImplTest", "n": 16, "defectos": 7, "p_j": 0.4375, "p_bar": 0.5454545454545454, "sigma_j": 0.1244823994329923, "LCI_3sigma": 0.17200734715556854, "LCS_3sigma": 0.9189017437535223, "LCI_2sigma": 0.2964897465885608, "LCS_2sigma": 0.7944193443205301, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "LibroServiceImplTest", "n": 10, "defectos": 5, "p_j": 0.5, "p_bar": 0.5454545454545454, "sigma_j": 0.1574591643244434, "LCI_3sigma": 0.07307705248121521, "LCS_3sigma": 1.0, "LCI_2sigma": 0.2305362168056586, "LCS_2sigma": 0.8603728741034322, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "AutorServiceImplTest", "n": 4, "defectos": 2, "p_j": 0.5, "p_bar": 0.5454545454545454, "sigma_j": 0.2489647988659846, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.047524947722576205, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "EditorialServiceImplTest", "n": 2, "defectos": 1, "p_j": 0.5, "p_bar": 0.5454545454545454, "sigma_j": 0.35208939510976517, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.0, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "DtoBeanValidationUnitTest", "n": 2, "defectos": 2, "p_j": 1.0, "p_bar": 0.5454545454545454, "sigma_j": 0.35208939510976517, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.0, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Unidad": "Controladores/Advice (@WebMvcTest)", "n": 6, "defectos": 6, "p_j": 1.0, "p_bar": 0.5454545454545454, "sigma_j": 0.20327890704543544, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.13889673136367453, "LCS_2sigma": 0.9520123595454163, "Estado_Control": "Alerta (zona 2σ–3σ)"}, {"Unidad": "Frontend React (Jest)", "n": 5, "defectos": 5, "p_j": 1.0, "p_bar": 0.5454545454545454, "sigma_j": 0.22268088570756164, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.10009277403942213, "LCS_2sigma": 0.9908163168696686, "Estado_Control": "Alerta (zona 2σ–3σ)"}]}, "p_chart_sub": {"p_bar": 0.5455, "rows": [{"Subcaracteristica": "Madurez / Ausencia de fallos", "n": 26, "defectos": 12, "p_j": 0.46153846153846156, "p_bar": 0.5454545454545454, "sigma_j": 0.09765202827810449, "LCI_3sigma": 0.25249846062023196, "LCS_3sigma": 0.8384106302888589, "LCI_2sigma": 0.35015048889833644, "LCS_2sigma": 0.7407586020107544, "Estado_Control": "Bajo control estadístico"}, {"Subcaracteristica": "Disponibilidad", "n": 4, "defectos": 4, "p_j": 1.0, "p_bar": 0.5454545454545454, "sigma_j": 0.2489647988659846, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.047524947722576205, "LCS_2sigma": 1.0, "Estado_Control": "Bajo control estadístico"}, {"Subcaracteristica": "Tolerancia a fallos", "n": 19, "defectos": 9, "p_j": 0.47368421052631576, "p_bar": 0.5454545454545454, "sigma_j": 0.11423288407955333, "LCI_3sigma": 0.20275589321588544, "LCS_3sigma": 0.8881531976932053, "LCI_2sigma": 0.31698877729543873, "LCS_2sigma": 0.7739203136136521, "Estado_Control": "Bajo control estadístico"}, {"Subcaracteristica": "Recuperabilidad", "n": 6, "defectos": 5, "p_j": 0.8333333333333334, "p_bar": 0.5454545454545454, "sigma_j": 0.20327890704543544, "LCI_3sigma": 0.0, "LCS_3sigma": 1.0, "LCI_2sigma": 0.13889673136367453, "LCS_2sigma": 0.9520123595454163, "Estado_Control": "Bajo control estadístico"}]}, "correlations": {"pearson_e1_edge_case": {"x_hours": [1.5, 1.5, 1.5, 1.5, 1.5], "mean_x": 1.5, "var_x": 0.0, "sd_x": 0.0, "r": null, "status": "No calculable (Varianza de X = 0; esfuerzo constante 1.5 h por los 5 integrantes)"}, "pearson_e2_r": 0.9193, "pearson_e2_status": "Calculado (53.5 h en Worklogs Jira SCRUM; r = 0.9193 — Verde)", "pearson_e2": {"n_roles": 5, "total_hours": 53.5, "mean_x": 10.7, "var_x": 5.325, "sd_x": 2.3076, "pearson_r": 0.9193, "pearson_p_value": 0.0272, "spearman_rho": 0.6708, "spearman_p_value": 0.2152, "roles": [{"role": "Líder General", "member": "Freddy Alejandro Fernández Tovar", "hours": 8.5, "worklog_tickets": ["SCRUM-8", "SCRUM-16", "SCRUM-17", "SCRUM-21"], "worklog_breakdown": {"SCRUM-8": 2.5, "SCRUM-16": 3.0, "SCRUM-17": 1.5, "SCRUM-21": 1.5}, "defects_unit": 5, "defects_total": 5, "notes": "Planificación, gestión Jira/SQA, revisión y seguimiento PACS"}, {"role": "Analista de Pruebas y Tester", "member": "Carlos Enrique Pinto Abreu", "hours": 14.5, "worklog_tickets": ["SCRUM-11", "SCRUM-12", "SCRUM-31", "SCRUM-32"], "worklog_breakdown": {"SCRUM-11": 3.0, "SCRUM-12": 4.5, "SCRUM-31": 4.0, "SCRUM-32": 3.0}, "defects_unit": 11, "defects_total": 12, "notes": "Casuística ISO 29119, 55 PU + 20 PI + 10 E2E; +DEF-31 (SCRUM-95)"}, {"role": "DevOp", "member": "Leonardo Enrique Chacón Agraz", "hours": 10.0, "worklog_tickets": ["SCRUM-13", "SCRUM-34", "SCRUM-35"], "worklog_breakdown": {"SCRUM-13": 3.0, "SCRUM-34": 3.5, "SCRUM-35": 3.5}, "defects_unit": 5, "defects_total": 6, "notes": "CI/CD GitHub Actions, ecosistema agéntico + MCP, UML; +DEF-32 (SCRUM-96)"}, {"role": "Líder de Métricas", "member": "Cristian Alejandro Barrios Arnedo", "hours": 11.0, "worklog_tickets": ["SCRUM-14", "SCRUM-37", "SCRUM-38"], "worklog_breakdown": {"SCRUM-14": 3.0, "SCRUM-37": 3.5, "SCRUM-38": 4.5}, "defects_unit": 5, "defects_total": 5, "notes": "Pipeline Python estadístico, Libro Maestro Excel, Dashboard HTML"}, {"role": "Escriba y Auditor", "member": "Naykarid Villegas", "hours": 9.5, "worklog_tickets": ["SCRUM-9", "SCRUM-10", "SCRUM-24", "SCRUM-26"], "worklog_breakdown": {"SCRUM-9": 3.0, "SCRUM-10": 2.5, "SCRUM-24": 2.0, "SCRUM-26": 2.0}, "defects_unit": 4, "defects_total": 4, "notes": "Inspección H-01..29, Walkthrough/Trazabilidad, Auditoría ISO/IA TR-IA-E2, Confluence"}]}, "pearson_e2_sensitivity_32def": {"pearson_r": 0.9148, "pearson_p_value": 0.0295, "spearman_rho": 0.6669, "spearman_p_value": 0.2189}, "exploratory_suite_size_vs_defects": {"n_units": 8, "pearson_r": 0.6674, "pearson_p_value": 0.0706, "spearman_rho": 0.7268, "spearman_p_value": 0.0411}, "exploratory_suite_size_vs_fail_rate": {"pearson_r": -0.5047, "pearson_p_value": 0.2021, "spearman_rho": -0.5574, "spearman_p_value": 0.1512}}, "dynamic_phase": {"total_dynamic_tests": 85, "passed": 37, "failed": 46, "errors": 2, "global_pass_rate_pct": 43.53, "unit_tests": {"total": 55, "passed": 25, "failed": 28, "errors": 2, "skipped": 0, "confirmed_defects": 30, "pass_rate_pct": 45.45, "defect_confirmation_rate_pct": 54.55}, "integration_tests": {"total": 20, "passed": 7, "failed": 13, "errors": 0, "skipped": 0, "pass_rate_pct": 35.0}, "system_e2e_tests": {"total": 10, "passed": 5, "failed": 5, "errors": 0, "pass_rate_pct": 50.0, "cases": [{"id": "PS-01", "title": "PS-01 | Login exitoso de bibliotecario, navegación al dashboard y cierre de sesión", "status": "PASS", "duration_ms": 1243.0}, {"id": "PS-02", "title": "PS-02 | Login rechazado por credenciales inválidas y rol sin privilegios de bibliotecario", "status": "PASS", "duration_ms": 1368.0}, {"id": "PS-03", "title": "PS-03 | Flujo E2E completo de Autor: crear, listar, consultar detalle y eliminar", "status": "PASS", "duration_ms": 1592.0}, {"id": "PS-04", "title": "PS-04 | Flujo E2E completo de Editorial y Libro: crear, listar y eliminar", "status": "PASS", "duration_ms": 2571.0}, {"id": "PS-05", "title": "PS-05 | Flujo E2E completo de Préstamo: registrar desde UI, listar y marcar como devuelto", "status": "PASS", "duration_ms": 1767.0}, {"id": "PS-06", "title": "PS-06 | Recuperabilidad UI tras HTTP 409 al eliminar libro con préstamo activo sin perder la vista (DEF-30 / RE-03)", "status": "FAIL", "duration_ms": 3880.0}, {"id": "PS-07", "title": "PS-07 | Doble clic rápido en Guardar de FormularioPrestamo debe evitar duplicación en BD (DEF-29 / TF-07)", "status": "FAIL", "duration_ms": 2772.0}, {"id": "PS-08", "title": "PS-08 | Error de red en /autores dentro de FormularioLibro debe permitir carga parcial y botón Reintentar (DEF-19 / DI-01 / RE-03)", "status": "FAIL", "duration_ms": 1225.0}, {"id": "PS-09", "title": "PS-09 | Contrato de error HTTP 409 en FormularioUsuario al crear correo duplicado debe mostrar mensaje exacto del servidor (DEF-27 / TF-06)", "status": "FAIL", "duration_ms": 4339.0}, {"id": "PS-10", "title": "PS-10 | Error HTTP 500 al eliminar usuario con préstamos activos en ListaUsuarios no debe destruir la vista (DEF-25 / RE-03)", "status": "FAIL", "duration_ms": 1609.0}]}, "total_confirmed_defects": 32, "new_defects_jira": {"DEF-31": "SCRUM-95", "DEF-32": "SCRUM-96"}}, "coverage": {"backend_jacoco_unit": {"classes": 44, "lines_covered": 338, "lines_total": 671, "lines_pct": 50.37, "branches_covered": 79, "branches_total": 211, "branches_pct": 37.44, "by_package": [{"package": "org.kalamo.backend", "classes": 1, "lines_covered": 1, "lines_total": 3, "lines_pct": 33.33, "branches_covered": 0, "branches_total": 0, "branches_pct": null}, {"package": "org.kalamo.backend.config", "classes": 3, "lines_covered": 30, "lines_total": 66, "lines_pct": 45.45, "branches_covered": 0, "branches_total": 6, "branches_pct": 0.0}, {"package": "org.kalamo.backend.controller", "classes": 7, "lines_covered": 28, "lines_total": 107, "lines_pct": 26.17, "branches_covered": 3, "branches_total": 10, "branches_pct": 30.0}, {"package": "org.kalamo.backend.entity", "classes": 4, "lines_covered": 60, "lines_total": 65, "lines_pct": 92.31, "branches_covered": 0, "branches_total": 0, "branches_pct": null}, {"package": "org.kalamo.backend.exception", "classes": 17, "lines_covered": 28, "lines_total": 74, "lines_pct": 37.84, "branches_covered": 0, "branches_total": 0, "branches_pct": null}, {"package": "org.kalamo.backend.exception.dto", "classes": 4, "lines_covered": 18, "lines_total": 28, "lines_pct": 64.29, "branches_covered": 0, "branches_total": 0, "branches_pct": null}, {"package": "org.kalamo.backend.service", "classes": 8, "lines_covered": 173, "lines_total": 328, "lines_pct": 52.74, "branches_covered": 76, "branches_total": 195, "branches_pct": 38.97}]}, "backend_jacoco_total": {"classes": 44, "lines_covered": 405, "lines_total": 671, "lines_pct": 60.36, "branches_covered": 86, "branches_total": 211, "branches_pct": 40.76, "by_package": [{"package": "org.kalamo.backend", "classes": 1, "lines_covered": 1, "lines_total": 3, "lines_pct": 33.33, "branches_covered": 0, "branches_total": 0, "branches_pct": null}, {"package": "org.kalamo.backend.config", "classes": 3, "lines_covered": 36, "lines_total": 66, "lines_pct": 54.55, "branches_covered": 3, "branches_total": 6, "branches_pct": 50.0}, {"package": "org.kalamo.backend.controller", "classes": 7, "lines_covered": 52, "lines_total": 107, "lines_pct": 48.6, "branches_covered": 4, "branches_total": 10, "branches_pct": 40.0}, {"package": "org.kalamo.backend.entity", "classes": 4, "lines_covered": 65, "lines_total": 65, "lines_pct": 100.0, "branches_covered": 0, "branches_total": 0, "branches_pct": null}, {"package": "org.kalamo.backend.exception", "classes": 17, "lines_covered": 40, "lines_total": 74, "lines_pct": 54.05, "branches_covered": 0, "branches_total": 0, "branches_pct": null}, {"package": "org.kalamo.backend.exception.dto", "classes": 4, "lines_covered": 18, "lines_total": 28, "lines_pct": 64.29, "branches_covered": 0, "branches_total": 0, "branches_pct": null}, {"package": "org.kalamo.backend.service", "classes": 8, "lines_covered": 193, "lines_total": 328, "lines_pct": 58.84, "branches_covered": 79, "branches_total": 195, "branches_pct": 40.51}]}, "frontend_jest": {"statements": {"total": 768, "covered": 159, "pct": 20.7}, "branches": {"total": 397, "covered": 38, "pct": 9.57}, "functions": {"total": 92, "covered": 13, "pct": 14.13}, "lines": {"total": 746, "covered": 154, "pct": 20.64}}}, "ai_governance": {"source_file": "docs/sqa/Informe_Auditoria_ISO_y_IA_Kalamo.md", "evaluated": 38, "accepted": 26, "modified": 4, "rejected": 8, "tr_ia_e2_pct": 21.05, "tih_ia_e2_pct": 31.58, "rejected_codes": ["CP-RECH-01", "CP-RECH-02", "CP-RECH-03", "CP-RECH-04", "CP-RECH-05", "CP-RECH-06", "CP-RECH-07", "CP-RECH-08"], "modified_codes": ["PI-12", "PI-20", "PS-02", "PS-07"]}};
 
     function badgeClass(sem) {
       if (sem === 'Verde') return 'b-Verde';
@@ -369,13 +453,18 @@
       const verde = m.filter(x => x.semaforo === 'Verde').length;
       const pend = m.filter(x => x.semaforo.startsWith('Pendiente')).length;
       const na = m.filter(x => x.semaforo === 'N/A').length;
+      const d = SQA_DATA.dynamic_phase;
+      const be = SQA_DATA.coverage.backend_jacoco_total;
+      const ai = SQA_DATA.ai_governance;
+      const r = SQA_DATA.correlations.pearson_e2_r;
+
       const items = [
-        { label: 'Catálogo SQA', val: m.length, sub: '9 Entrega 1 · 13 Entrega 2', color: '#38bdf8' },
-        { label: 'Semáforo Rojo', val: rojo + ' (' + (rojo/m.length*100).toFixed(1) + '%)', sub: '100% métricas Producto en Rojo', color: '#ef4444' },
-        { label: 'Semáforo Verde', val: verde + ' (' + (verde/m.length*100).toFixed(1) + '%)', sub: 'Incluye PEARSON-E2 y TR-IA-E2', color: '#22c55e' },
-        { label: 'Pendiente / N/A', val: pend + ' / ' + na, sub: '0 Pendientes · PEARSON-E1 N/A', color: '#4ade80' },
-        { label: 'CCLC Backend (JaCoCo)', val: '60.36%', sub: '405/671 líneas (50.37% PU)', color: '#f97316' },
-        { label: 'TAPD Dinámica (85 casos)', val: '43.53%', sub: '37 PASS · 46 FAIL · 2 ERROR', color: '#ef4444' },
+        { label: 'Catálogo SQA (0 Pend.)', val: m.length + ' KPIs', sub: verde + ' Verde · ' + rojo + ' Rojo · ' + na + ' N/A · ' + pend + ' Pend.', color: '#38bdf8' },
+        { label: 'TAPD Global (85 Casos)', val: d.global_pass_rate_pct.toFixed(2) + '%', sub: d.passed + ' PASS · ' + d.failed + ' FAIL · ' + d.errors + ' ERR', color: '#ef4444' },
+        { label: 'CCLC Backend (JaCoCo)', val: be.lines_pct.toFixed(2) + '%', sub: be.lines_covered + '/' + be.lines_total + ' líneas (Meta >= 70%)', color: '#f97316' },
+        { label: 'IDDP-C Oficial (32 DEF)', val: SQA_DATA.iddp_c_official.toFixed(2), sub: SQA_DATA.total_weighted_points + ' pts / 7 mód. (30 PU: ' + SQA_DATA.unit_baseline_iddp_c.toFixed(2) + ')', color: '#ef4444' },
+        { label: 'TR-IA-E2 (Auditoría IA)', val: ai.tr_ia_e2_pct.toFixed(2) + '%', sub: ai.rejected + '/' + ai.evaluated + ' rechazados · TIH ' + ai.tih_ia_e2_pct.toFixed(2) + '%', color: '#22c55e' },
+        { label: 'PEARSON-E2 (Jira 53.5h)', val: 'r = ' + r.toFixed(4), sub: 'Verde (Meta >= 0.70) · p = 0.0272', color: '#22c55e' },
       ];
       document.getElementById('summary-strip').innerHTML = items.map(i => `
         <div class="stat-box">
@@ -427,6 +516,31 @@
       `).join('');
     }
 
+    function renderLevels() {
+      if (typeof Chart === 'undefined') return;
+      const d = SQA_DATA.dynamic_phase;
+      new Chart(document.getElementById('chart-levels'), {
+        type: 'bar',
+        data: {
+          labels: ['Unitarias (55)', 'Integración PG16 (20)', 'Sistema E2E (10)'],
+          datasets: [
+            { label: 'PASS', data: [d.unit_tests.passed, d.integration_tests.passed, d.system_e2e_tests.passed], backgroundColor: 'rgba(34, 197, 94, 0.85)' },
+            { label: 'FAIL', data: [d.unit_tests.failed, d.integration_tests.failed, d.system_e2e_tests.failed], backgroundColor: 'rgba(239, 68, 68, 0.85)' },
+            { label: 'ERROR', data: [d.unit_tests.errors, d.integration_tests.errors || 0, d.system_e2e_tests.errors || 0], backgroundColor: 'rgba(249, 115, 22, 0.9)' }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: '#cbd5e1' } } },
+          scales: {
+            x: { stacked: true, ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+            y: { stacked: true, ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' }, title: { display: true, text: 'Casos de Prueba', color: '#cbd5e1' } }
+          }
+        }
+      });
+    }
+
     let paretoChart = null;
     function renderPareto(mode) {
       if (typeof Chart === 'undefined') return;
@@ -463,8 +577,8 @@
 
     function renderPChart() {
       if (typeof Chart === 'undefined') return;
-      const rows = SQA_DATA.p_chart_units.rows;
-      const labels = ['UsuarioSvc','PrestamoSvc','LibroSvc','AutorSvc','EditorialSvc','DTO Valid.','WebSlice','Frontend'];
+      const rows = SQA_DATA.p_chart_dynamic.rows;
+      const labels = ['UsuarioSvc','PrestamoSvc','LibroSvc','AutorSvc','EditorialSvc','DTO Valid.','WebSlice','Frontend','Integración PI','Sistema E2E'];
       const pj = rows.map(r => +(r.p_j * 100).toFixed(2));
       const pbar = rows.map(r => +(r.p_bar * 100).toFixed(2));
       const lcs3 = rows.map(r => +(r.LCS_3sigma * 100).toFixed(2));
@@ -475,10 +589,10 @@
       new Chart(document.getElementById('chart-p'), {
         type: 'line',
         data: {
-          labels,
+          labels: labels.slice(0, rows.length),
           datasets: [
             { label: 'p_j (%)', data: pj, borderColor: '#38bdf8', backgroundColor: ptColors, pointRadius: 6, borderWidth: 2.2 },
-            { label: 'Línea Central p̄ (54.55%)', data: pbar, borderColor: '#22c55e', pointRadius: 0, borderWidth: 1.8 },
+            { label: 'Línea Central p̄ (56.47%)', data: pbar, borderColor: '#22c55e', pointRadius: 0, borderWidth: 1.8 },
             { label: 'LCS (3σ)', data: lcs3, borderColor: '#ef4444', borderDash: [6, 4], stepped: 'middle', pointRadius: 0, borderWidth: 1.4 },
             { label: 'LCI (3σ)', data: lci3, borderColor: '#ef4444', borderDash: [6, 4], stepped: 'middle', pointRadius: 0, borderWidth: 1.4 },
             { label: 'Alerta (2σ)', data: lcs2, borderColor: '#eab308', borderDash: [3, 3], stepped: 'middle', pointRadius: 0, borderWidth: 1.3 }
@@ -504,8 +618,8 @@
         data: {
           labels: mods.map(m => m.Modulo_Oficial_7),
           datasets: [
-            { label: 'Puntos Ponderados E2 (5C+3M+1m)', data: mods.map(m => m.Puntos_Ponderados), backgroundColor: mods.map(m => m.Puntos_Ponderados >= 17 ? 'rgba(239,68,68,0.85)' : 'rgba(249,115,22,0.85)') },
-            { type: 'line', label: 'IDDP-C Oficial (17.43)', data: mods.map(() => 17.43), borderColor: '#38bdf8', borderDash: [5, 4], pointRadius: 0, borderWidth: 2 },
+            { label: 'Puntos Ponderados E2 (32 DEF)', data: mods.map(m => m.Puntos_Ponderados), backgroundColor: mods.map(m => m.Puntos_Ponderados >= SQA_DATA.iddp_c_official ? 'rgba(239,68,68,0.85)' : 'rgba(249,115,22,0.85)') },
+            { type: 'line', label: 'IDDP-C Oficial (' + SQA_DATA.iddp_c_official.toFixed(2) + ')', data: mods.map(() => SQA_DATA.iddp_c_official), borderColor: '#38bdf8', borderDash: [5, 4], pointRadius: 0, borderWidth: 2 },
             { type: 'line', label: 'IDDP E1 DAS (2.88)', data: mods.map(() => 2.88), borderColor: '#eab308', borderDash: [3, 3], pointRadius: 0, borderWidth: 1.8 }
           ]
         },
@@ -521,36 +635,64 @@
       });
     }
 
-    function renderCorr() {
+    let corrChart = null;
+    function renderCorr(mode) {
       if (typeof Chart === 'undefined') return;
-      const rows = SQA_DATA.p_chart_units.rows;
-      new Chart(document.getElementById('chart-corr'), {
-        type: 'scatter',
-        data: {
-          datasets: [{
-            label: 'Unidades PU (X = casos n, Y = defectos d)',
-            data: rows.map(r => ({ x: r.n, y: r.defectos, name: r.Unidad })),
-            backgroundColor: '#38bdf8',
-            pointRadius: 6
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { labels: { color: '#cbd5e1' } },
-            tooltip: {
-              callbacks: {
-                label: ctx => `${ctx.raw.name}: n=${ctx.raw.x}, d=${ctx.raw.y}`
-              }
-            }
+      document.getElementById('btn-corr-jira').classList.toggle('active', mode === 'jira');
+      document.getElementById('btn-corr-units').classList.toggle('active', mode === 'units');
+      if (corrChart) corrChart.destroy();
+
+      if (mode === 'jira') {
+        const roles = SQA_DATA.correlations.pearson_e2.roles;
+        corrChart = new Chart(document.getElementById('chart-corr'), {
+          type: 'scatter',
+          data: {
+            datasets: [{
+              label: 'Roles SQA (X = Horas Worklog Jira, Y = Defectos DEF-01..30 | r = 0.9193)',
+              data: roles.map(r => ({ x: r.hours, y: r.defects_unit, name: r.role + ' (' + r.member.split(' ')[0] + ')' })),
+              backgroundColor: '#22c55e',
+              pointRadius: 7
+            }]
           },
-          scales: {
-            x: { title: { display: true, text: 'Tamaño de Suite (n)', color: '#cbd5e1' }, ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } },
-            y: { title: { display: true, text: 'Defectos Confirmados (d)', color: '#cbd5e1' }, ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#cbd5e1' } },
+              tooltip: { callbacks: { label: ctx => `${ctx.raw.name}: ${ctx.raw.x}h, ${ctx.raw.y} defectos` } }
+            },
+            scales: {
+              x: { title: { display: true, text: 'Horas Reales en Worklogs Jira (h)', color: '#cbd5e1' }, ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+              y: { title: { display: true, text: 'Defectos Confirmados (Y)', color: '#cbd5e1' }, ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+            }
           }
-        }
-      });
+        });
+      } else {
+        const rows = SQA_DATA.p_chart_units.rows;
+        corrChart = new Chart(document.getElementById('chart-corr'), {
+          type: 'scatter',
+          data: {
+            datasets: [{
+              label: 'Unidades PU (X = casos n, Y = defectos d | r = 0.6674, ρ = 0.7268)',
+              data: rows.map(r => ({ x: r.n, y: r.defectos, name: r.Unidad })),
+              backgroundColor: '#38bdf8',
+              pointRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { labels: { color: '#cbd5e1' } },
+              tooltip: { callbacks: { label: ctx => `${ctx.raw.name}: n=${ctx.raw.x}, d=${ctx.raw.y}` } }
+            },
+            scales: {
+              x: { title: { display: true, text: 'Tamaño de Suite (n)', color: '#cbd5e1' }, ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } },
+              y: { title: { display: true, text: 'Defectos Confirmados (d)', color: '#cbd5e1' }, ticks: { color: '#cbd5e1' }, grid: { color: 'rgba(148,163,184,0.12)' } }
+            }
+          }
+        });
+      }
     }
 
     renderSummary();
@@ -560,10 +702,11 @@
     if (typeof Chart === 'undefined') {
       document.getElementById('offline-banner').style.display = 'block';
     } else {
+      renderLevels();
       renderPareto('modules');
       renderPChart();
       renderDensity();
-      renderCorr();
+      renderCorr('jira');
     }
   </script>
 </body>

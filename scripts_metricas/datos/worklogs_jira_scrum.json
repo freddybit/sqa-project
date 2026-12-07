@@ -1,0 +1,60 @@
+{
+  "project_key": "SCRUM",
+  "project_name": "Equipo 11 SQA",
+  "jira_url": "https://freddyfernandezat.atlassian.net/jira/software/projects/SCRUM/boards/1",
+  "verified_at": "2026-12-06",
+  "total_hours": 53.5,
+  "total_worklogs": 18,
+  "roles": [
+    {
+      "role": "Líder General",
+      "member": "Freddy Alejandro Fernández Tovar",
+      "hours": 8.5,
+      "worklog_tickets": ["SCRUM-8", "SCRUM-16", "SCRUM-17", "SCRUM-21"],
+      "worklog_breakdown": {"SCRUM-8": 2.5, "SCRUM-16": 3.0, "SCRUM-17": 1.5, "SCRUM-21": 1.5},
+      "defects_unit": 5,
+      "defects_total": 5,
+      "notes": "Planificación, gestión Jira/SQA, revisión y seguimiento PACS"
+    },
+    {
+      "role": "Analista de Pruebas y Tester",
+      "member": "Carlos Enrique Pinto Abreu",
+      "hours": 14.5,
+      "worklog_tickets": ["SCRUM-11", "SCRUM-12", "SCRUM-31", "SCRUM-32"],
+      "worklog_breakdown": {"SCRUM-11": 3.0, "SCRUM-12": 4.5, "SCRUM-31": 4.0, "SCRUM-32": 3.0},
+      "defects_unit": 11,
+      "defects_total": 12,
+      "notes": "Casuística ISO 29119, 55 PU + 20 PI + 10 E2E; +DEF-31 (SCRUM-95)"
+    },
+    {
+      "role": "DevOp",
+      "member": "Leonardo Enrique Chacón Agraz",
+      "hours": 10.0,
+      "worklog_tickets": ["SCRUM-13", "SCRUM-34", "SCRUM-35"],
+      "worklog_breakdown": {"SCRUM-13": 3.0, "SCRUM-34": 3.5, "SCRUM-35": 3.5},
+      "defects_unit": 5,
+      "defects_total": 6,
+      "notes": "CI/CD GitHub Actions, ecosistema agéntico + MCP, UML; +DEF-32 (SCRUM-96)"
+    },
+    {
+      "role": "Líder de Métricas",
+      "member": "Cristian Alejandro Barrios Arnedo",
+      "hours": 11.0,
+      "worklog_tickets": ["SCRUM-14", "SCRUM-37", "SCRUM-38"],
+      "worklog_breakdown": {"SCRUM-14": 3.0, "SCRUM-37": 3.5, "SCRUM-38": 4.5},
+      "defects_unit": 5,
+      "defects_total": 5,
+      "notes": "Pipeline Python estadístico, Libro Maestro Excel, Dashboard HTML"
+    },
+    {
+      "role": "Escriba y Auditor",
+      "member": "Naykarid Villegas",
+      "hours": 9.5,
+      "worklog_tickets": ["SCRUM-9", "SCRUM-10", "SCRUM-24", "SCRUM-26"],
+      "worklog_breakdown": {"SCRUM-9": 3.0, "SCRUM-10": 2.5, "SCRUM-24": 2.0, "SCRUM-26": 2.0},
+      "defects_unit": 4,
+      "defects_total": 4,
+      "notes": "Inspección H-01..29, Walkthrough/Trazabilidad, Auditoría ISO/IA TR-IA-E2, Confluence"
+    }
+  ]
+}

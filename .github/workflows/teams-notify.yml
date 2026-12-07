@@ -11,22 +11,57 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Enviar Adaptive Card a Teams
+        env:
+          TEAMS_WEBHOOK_URL: ${{ secrets.TEAMS_WEBHOOK_URL }}
+          REPO_SLUG: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          ACTOR: ${{ github.actor }}
+          REF_NAME: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          curl -H "Content-Type: application/json" -X POST -d '{
-            "type": "AdaptiveCard",
-            "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
-            "version": "1.4",
-            "body": [
-              {
-                "type": "TextBlock",
-                "text": "🐙 Evento en GitHub: ${{ github.repository }}",
-                "weight": "Bolder",
-                "size": "Medium"
-              },
-              {
-                "type": "TextBlock",
-                "text": "Acción: ${{ github.event_name }} por ${{ github.actor }}",
-                "wrap": true
-              }
-            ]
-          }' "${{ secrets.TEAMS_WEBHOOK_URL }}"
+          if [ -z "$TEAMS_WEBHOOK_URL" ]; then
+            echo "TEAMS_WEBHOOK_URL no configurado; omitiendo notificación Teams."
+            exit 0
+          fi
+          python3 - << 'PYEOF'
+          import json, os, urllib.request
+          payload = {
+              "type": "message",
+              "attachments": [{
+                  "contentType": "application/vnd.microsoft.card.adaptive",
+                  "contentUrl": None,
+                  "content": {
+                      "$schema": "http://adaptivecards.io/schemas/adaptive-card.json",
+                      "type": "AdaptiveCard",
+                      "version": "1.4",
+                      "body": [
+                          {
+                              "type": "TextBlock",
+                              "text": f"🐙 Evento en GitHub: {os.environ['REPO_SLUG']}",
+                              "weight": "Bolder",
+                              "size": "Medium"
+                          },
+                          {
+                              "type": "TextBlock",
+                              "text": f"Acción: {os.environ['EVENT_NAME']} en rama {os.environ['REF_NAME']} por {os.environ['ACTOR']}",
+                              "wrap": True
+                          }
+                      ],
+                      "actions": [
+                          {"type": "Action.OpenUrl", "title": "Dashboard Métricas Live", "url": "https://freddybit.github.io/sqa-project/"},
+                          {"type": "Action.OpenUrl", "title": "Confluence PACS", "url": "https://freddyfernandezat.atlassian.net/wiki/spaces/SCRUM/pages/3670018"},
+                          {"type": "Action.OpenUrl", "title": "Jira SCRUM", "url": "https://freddyfernandezat.atlassian.net/jira/software/projects/SCRUM/boards/1"},
+                          {"type": "Action.OpenUrl", "title": "GitHub Actions", "url": os.environ["RUN_URL"]}
+                      ]
+                  }
+              }]
+          }
+          req = urllib.request.Request(
+              os.environ["TEAMS_WEBHOOK_URL"],
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              print("Teams notify status:", resp.status)
+          PYEOF
