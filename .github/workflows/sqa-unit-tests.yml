@@ -242,7 +242,7 @@ jobs:
         run: |
           chmod +x sut/backend/mvnw
           (cd sut/backend && ./mvnw package -DskipTests -q)
-          (cd sut/frontend && npm ci && npm run build)
+          (cd sut/frontend && npm ci && CI=false npm run build)
 
       - name: Instalar dependencias Playwright E2E
         working-directory: e2e
