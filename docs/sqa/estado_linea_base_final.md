@@ -48,13 +48,13 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
   * **Limpieza previa:** `SCRUM-3`, `SCRUM-4` y `SCRUM-7` en estado `Rechazado`.
   * **30 Defectos de Pruebas Unitarias (`DEF-01` a `DEF-30`):** Creados como tipo `Error` en **`SCRUM-43` a `SCRUM-72`**, redistribuidos entre los 5 roles y etiquetados con **`sin-remediar-linea-base`**.
     * **Nota de flujo de trabajo Jira:** El estado `Aprobado` en el workflow Team-Managed de `SCRUM` no tiene transiciones salientes (`transitions: []`), por lo que la API no permite reabrir `SCRUM-43..72` sin agregar primero una transición global/de reapertura en *Configuración del proyecto → Flujo de trabajo*. La etiqueta `sin-remediar-linea-base` permite filtrar con exactitud los 30 defectos abiertos por JQL para `TERN-G`.
-    * **Trazabilidad `DEF-07` (`SCRUM-49`):** Pendiente de revisión por Escriba-Auditor para depurar cualquier referencia a `NC-09` (rechazada en E1, `#12`).
+    * **Trazabilidad `DEF-07` (`SCRUM-49`):** **Auditada y depurada** por Escriba-Auditor (`Informe_Auditoria_ISO_y_IA_Kalamo.md` §4.2 y `Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md` §5 `BT-01`): verificado en vivo que `SCRUM-49` está libre de `NC-09` (rechazada en E1, `#12`) y trazado correctamente a `H-05 / AF-03 / RE-01 / NC-16 / NC-21`.
   * **22 Criterios de Inspección de Código (`AF-01` a `RE-04`):** **CREADOS** en Jira como tipo `Error` en **`SCRUM-73` a `SCRUM-94`** (estado inicial `Por hacer`, sprint `Fase dinamica`, prioridades según severidad) con **`38` enlaces de trazabilidad (`Relates`)** hacia `SCRUM-43`..`SCRUM-72`:
     * `AF-01..AF-06` → `SCRUM-73`..`SCRUM-78`
     * `DI-01..DI-04` → `SCRUM-79`..`SCRUM-82`
     * `TF-01..TF-08` → `SCRUM-83`..`SCRUM-90`
     * `RE-01..RE-04` → `SCRUM-91`..`SCRUM-94`
-  * **29 Hallazgos Estáticos (`H-01` a `H-29`):** Los `15` códigos `H-xx` trazados en el informe de PU (`H02, H03, H06–H16, H23, H24`) ya quedan cubiertos por el enlace `SCRUM-73..94 ↔ SCRUM-43..72`; los `14` restantes del rango `H-01..H-29` requieren consolidar el listado fuente completo de inspección estática si se desean como tickets separados.
+  * **29 Hallazgos Estáticos (`H-01` a `H-29`):** Catálogo completo `H-01..H-29` y los `22` criterios diligenciados ya consolidados y verificados línea por línea en `docs/sqa/Informe_Inspeccion_Codigo_Kalamo.md` y enlazados bidireccionalmente en `docs/sqa/Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`, cubiertos en Jira mediante `SCRUM-73..94` ↔ `SCRUM-43..72, 95, 96`.
 
 * **Redistribución aplicada entre los 5 roles + Worklogs registrados (`53.5 h` totales) — `PEARSON-E2` DESTRABADO:**
   1. **Analista de Pruebas y Tester — `Carlos Enrique Pinto Abreu`:** `22` tickets (`8` tareas + `11` DEF + `3` criterios) — **`14.5 h`** registradas (`SCRUM-11`: 3h, `SCRUM-12`: 4.5h, `SCRUM-31`: 4h, `SCRUM-32`: 3h).
@@ -85,8 +85,8 @@ Al iniciar el Bloque 1, `origin/main` (`65da831`, PR #37) y `origin/develop` (`b
 - [x] Cierre documentado como `not planned` de las **7 NC rechazadas de Entrega 1** en GitHub Issues (`#12, #14, #21, #29, #30, #31, #35`) con trazabilidad a la sesión del `24/10/2026`.
 - [x] Instrumentos estáticos de Entrega 1 (`Kalamo_SQA_Fase_Estatica.xlsx`, Apéndice 1) y Entrega 2 (`docs/apendices/Walkthrough.pdf`, `docs/apendices/Instrumento de inspección de código — Confiabilidad (Sistema Kálamo).pdf`).
 - [x] Tickets asignados (`19` ítems) y Worklogs registrados (`9.5 h`) en Jira `SCRUM`.
-- [ ] Auditar la referencia `NC-09` en `DEF-07` (`SCRUM-49`) y consolidar el informe de auditoría ISO 29119 / ISO 15289 validando formalmente la bitácora `TR-IA-E2 = 21.05%` (`8/38`).
-- [ ] Publicar los anexos verificables en Confluence.
+- [x] Auditar la referencia `NC-09` en `DEF-07` (`SCRUM-49`), consolidar el informe completo de inspección (`docs/sqa/Informe_Inspeccion_Codigo_Kalamo.md`), la matriz de trazabilidad bidireccional (`docs/sqa/Matriz_Trazabilidad_Estatica_Dinamica_Kalamo.md`) y el informe de auditoría ISO 29119 / ISO 15289 / ISO 25059 / ISO 42001 (`docs/sqa/Informe_Auditoria_ISO_y_IA_Kalamo.md`) validando formalmente la bitácora `TR-IA-E2 = 21.05%` (`8/38`).
+- [x] Publicar los anexos verificables de Fase Estática y Auditoría en Confluence: Anexo A (`3702785`), Anexo B (`3735553`), Anexo C (`3768321`) e índice PACS (`3670018`). *(Pendiente sincronización final de Anexo D integral y Anexo E métricas)*
 
 ### 3.4 Líder de Métricas — *Cristian Alejandro Barrios Arnedo*
 - [x] Pipeline reproducible en Python (`scripts_metricas/procesar_metricas_sqa.py`, `generar_dashboard_sqa.py`) integrado en `main` y `develop`.
